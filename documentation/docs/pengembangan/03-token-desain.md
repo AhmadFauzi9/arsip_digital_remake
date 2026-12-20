@@ -10,7 +10,7 @@ File diimpor pada root layout agar berlaku pada semua menu dan portal dialog.
 
 | Elemen | Token | Nilai |
 | --- | --- | --- |
-| Kartu/container utama | `--radius-card`, `--radius-container` | 24px |
+| Kartu/container utama | `--radius-card`, `--radius-container` | 20px |
 | Panel di dalam kartu | `--radius-inset` | 12px |
 | Dropdown/popover | `--radius-popover` | 12px |
 | Kontrol form | `--radius-control` | 10px |

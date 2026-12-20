@@ -29,7 +29,7 @@
   kebutuhan yang sama. Ekstrak pemakaian bersama ketika benar-benar dibutuhkan;
   DRY bukan alasan membuat abstraksi tanpa kebutuhan.
 - Gunakan token `frontend/src/styles/design-tokens.css` untuk radius UI semua
-  menu baru/perubahan: kartu/container utama `--radius-card` (24px), panel
+  menu baru/perubahan: kartu/container utama `--radius-card` (20px), panel
   bersarang `--radius-inset` (12px), popover `--radius-popover` (12px).
   Gunakan kelas bersama `ui-card`, `ui-container`, `ui-inset` atau token pada
   CSS modul; jangan menambah angka radius kartu tersendiri. Login asli dan

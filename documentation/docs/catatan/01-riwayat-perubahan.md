@@ -285,3 +285,9 @@ Build frontend (termasuk lint) dan Docusaurus lulus. Pemeriksaan repository
 sebelum push memastikan source/aset/dokumentasi terpilih tanpa folder generated
 atau environment. Whitespace bawaan dua aset SVG dan lisensi Rubik dipertahankan
 untuk menjaga salinan sumber; tidak memengaruhi build.
+
+## Radius akhir pilihan operator: 20px
+
+Operator mengembalikan `--radius-card` dari 24px menjadi 20px setelah mencoba
+langsung. Nilai tersebut dipertahankan dan dokumentasi/token acuan menu baru
+diselaraskan. Posisi toast kanan bawah dan token radius lain tidak diubah.

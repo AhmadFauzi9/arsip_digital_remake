@@ -59,7 +59,7 @@ komponen dilepas. Aktivitas memakai daftar kosong, bukan riwayat unggahan penggu
 
 ## Cara memeriksa
 
-Radius banner, kartu statistik dan panel mengikuti `--radius-card` (24px);
+Radius banner, kartu statistik dan panel mengikuti `--radius-card` (20px);
 container grafik di dalam panel memakai `--radius-inset` (12px). Nilai ini
 dibagi dengan menu akun melalui token desain global.
 
