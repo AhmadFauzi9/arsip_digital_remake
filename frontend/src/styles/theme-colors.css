@@ -1,0 +1,28 @@
+/* Shared SI-MATSAMA colors; no layout or behavior rules. */
+:root {
+  --simatsama-50: #ecfdf5;
+  --simatsama-50-rgb: 236 253 245;
+  --simatsama-100: #dff1e7;
+  --simatsama-100-rgb: 223 241 231;
+  --simatsama-200: #b8d9ca;
+  --simatsama-200-rgb: 184 217 202;
+  --simatsama-300: #9bd1b8;
+  --simatsama-300-rgb: 155 209 184;
+  --simatsama-400: #14835e;
+  --simatsama-400-rgb: 20 131 94;
+  --simatsama-500: #087c51;
+  --simatsama-500-rgb: 8 124 81;
+  --simatsama-600: #075443;
+  --simatsama-600-rgb: 7 84 67;
+  --simatsama-700: #064e3b;
+  --simatsama-700-rgb: 6 78 59;
+  --simatsama-800: #064737;
+  --simatsama-800-rgb: 6 71 55;
+  --simatsama-900: #073b32;
+  --simatsama-900-rgb: 7 59 50;
+  --simatsama-950: #092c25;
+  --simatsama-950-rgb: 9 44 37;
+  --simatsama-primary: var(--simatsama-600);
+  --simatsama-primary-hover: var(--simatsama-700);
+  --simatsama-soft: var(--simatsama-50);
+}

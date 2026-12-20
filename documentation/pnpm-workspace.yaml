@@ -1,0 +1,11 @@
+packages:
+  - '.'
+
+# Docusaurus 3.9.2 memakai webpackbar yang belum cocok dengan Webpack >=5.106.
+overrides:
+  webpack: 5.105.0
+
+# Kedua postinstall hanya menampilkan pesan donasi; tidak dibutuhkan untuk build.
+allowBuilds:
+  core-js: false
+  core-js-pure: false

@@ -1,0 +1,44 @@
+[
+  {
+    "source": "src/components/account/ProfilePage.jsx",
+    "target": "src/modules/account/views/ProfileView.jsx",
+    "sourceSha256": "6DF24C4AA42764453D9D8FBCDC93C4DCA04FE5196987FCF14789FF1042B2A7FE",
+    "targetSha256": "B5671DE9B15D1BD3B67A8CBF67AB8B08F15A8AF0700BAE325697E33BC0543271",
+    "adapted": true
+  },
+  {
+    "source": "src/components/account/HistoryPage.jsx",
+    "target": "src/modules/account/views/HistoryView.jsx",
+    "sourceSha256": "062B4EE107027A78ED5EC3BD5424E6E370AAB83FBE29942327E726E8E7F7656F",
+    "targetSha256": "DC7357962C5D3201AB5E6864C6E8E798E0577EBF7B5840FB7FA5D74FAA4026F3",
+    "adapted": true
+  },
+  {
+    "source": "src/components/account/SecurityPage.jsx",
+    "target": "src/modules/account/views/SecurityView.jsx",
+    "sourceSha256": "44E63AEB57127F178E23CB3E162137F0335127051C7421E7D688DD2675ABF112",
+    "targetSha256": "25213813F7F173D44AFE5A224CCDC379201C7F13FCDF24383FE462E0865ACD90",
+    "adapted": true
+  },
+  {
+    "source": "src/components/account/AccountLayout.jsx",
+    "target": "src/modules/account/components/AccountLayout.jsx",
+    "sourceSha256": "0D62F56CDD1584972492410E7AE6241AF8D811623F174003C9E8F87D7BA07D98",
+    "targetSha256": "23A1CD0414697E22E3AFFBFD98A16D5C2A63E6AB4D8293A87CD38B44B8B23D8E",
+    "adapted": true
+  },
+  {
+    "source": "src/styles/account.css",
+    "target": "src/styles/account.css",
+    "sourceSha256": "ADF179BCB6C1374AEF54E8131DA2B5C236082CD446AB4BDCE07D6BDE6603D810",
+    "targetSha256": "ADF179BCB6C1374AEF54E8131DA2B5C236082CD446AB4BDCE07D6BDE6603D810",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/arrow-right.svg",
+    "target": "public/icons/arrow-right.svg",
+    "sourceSha256": "8F9EDC3F66BE0546466D12EAFDF36C023A17F44E8A9F4AF27B2BCCE2AC085443",
+    "targetSha256": "8F9EDC3F66BE0546466D12EAFDF36C023A17F44E8A9F4AF27B2BCCE2AC085443",
+    "adapted": false
+  }
+]

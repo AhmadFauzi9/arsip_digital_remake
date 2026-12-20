@@ -1,0 +1,16 @@
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.npm-cache/
+frontend/.pnpm-store/
+documentation/node_modules/
+documentation/.docusaurus/
+documentation/build/
+frontend/.env*
+!frontend/.env.example
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+documentation/.pnpm-store/

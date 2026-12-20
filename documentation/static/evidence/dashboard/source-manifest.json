@@ -1,0 +1,352 @@
+[
+  {
+    "source": "src/components/dashboard/DashboardOverview.jsx",
+    "target": "src/modules/dashboard/views/DashboardView.jsx",
+    "sourceSha256": "50994DC54631444E00DDA69D9455B46E7012F5FBAFC6FF40B7BB130753D97331",
+    "targetSha256": "B49231037B635D1EAB35512518386D7D42393B81FF2DB851FE125C51A5C83003",
+    "adapted": true
+  },
+  {
+    "source": "src/components/dashboard/StatsCards.jsx",
+    "target": "src/modules/dashboard/components/StatsCards.jsx",
+    "sourceSha256": "0FCDA9284E497FCA3AC4202B6B43E5288F7400F427CDD09EF9C1E1D6623215D5",
+    "targetSha256": "0FCDA9284E497FCA3AC4202B6B43E5288F7400F427CDD09EF9C1E1D6623215D5",
+    "adapted": false
+  },
+  {
+    "source": "src/components/dashboard/BerkasCompleteness.jsx",
+    "target": "src/modules/dashboard/components/BerkasCompleteness.jsx",
+    "sourceSha256": "E4DD71CD87206901D3155475FFE227AE240854E639FC177CA59818BAB67E389E",
+    "targetSha256": "FA28BECD532129FE56785A81F04950445A9BFCF2910182091A3296A0BEA4FA01",
+    "adapted": true
+  },
+  {
+    "source": "src/components/dashboard/RaportCompleteness.jsx",
+    "target": "src/modules/dashboard/components/RaportCompleteness.jsx",
+    "sourceSha256": "A207627B387A8050BF0EEF58DF745CA2DF702CAC699FDB34668B2987A3B71281",
+    "targetSha256": "A8FF9715C5A605AE73E6CFB8FBC2F3FF0B25B443028D4A363B622B18087CF229",
+    "adapted": true
+  },
+  {
+    "source": "src/components/dashboard/IjazahCollectionChart.jsx",
+    "target": "src/modules/dashboard/components/IjazahCollectionChart.jsx",
+    "sourceSha256": "016716138AB550B9D8E272C407B436691B4ABB89F23AE031AB00DDF167C6DEF4",
+    "targetSha256": "9F7B19FF2E60E13D149A7A54C23AF01B39C14688D904F8A84BF248F035007488",
+    "adapted": true
+  },
+  {
+    "source": "src/components/Sidebar.jsx",
+    "target": "src/modules/shell/views/Sidebar.jsx",
+    "sourceSha256": "D0B189E733B73DBB713264356033B265DC0C2B982C3EB2D2EA391453664F2169",
+    "targetSha256": "1125EFE8A28A8239B0FC01FC726834CD8FE03C8C438C3E6FD8B8B22840DD29D0",
+    "adapted": true
+  },
+  {
+    "source": "src/components/TopNavbar.jsx",
+    "target": "src/modules/shell/views/TopNavbar.jsx",
+    "sourceSha256": "6F613DE56B98C13E9063D38C7832ACFF68E4CC33272CC61C495449110EB6A29E",
+    "targetSha256": "A12781BD595DC664C424793E369D3E45C71A7B9A27CD860B4CEC93EEB5011DD7",
+    "adapted": true
+  },
+  {
+    "source": "src/components/ui/Breadcrumb.jsx",
+    "target": "src/components/ui/Breadcrumb.jsx",
+    "sourceSha256": "D0F43BC1D9AE1D4F08B752421B492E7AA117B0E4E0A7D084D8FB8A4C50F9A70B",
+    "targetSha256": "D0F43BC1D9AE1D4F08B752421B492E7AA117B0E4E0A7D084D8FB8A4C50F9A70B",
+    "adapted": false
+  },
+  {
+    "source": "src/components/Modal.jsx",
+    "target": "src/components/ui/Modal.jsx",
+    "sourceSha256": "3B3FF8D55880F42197C805283F2BEEC7669104EE8FC10152DDDF4BD1BB244069",
+    "targetSha256": "77CE23C7B14A4C2435C7151B56BCCF62AB1711ED32D4213BD2FB70A79E5887E5",
+    "adapted": true
+  },
+  {
+    "source": "src/styles/dashboard-overview.css",
+    "target": "src/styles/dashboard-overview.css",
+    "sourceSha256": "FD46207A0CFB699C68639DBFC3792C1DEF053A7FD48C0FEEF866D103DC625440",
+    "targetSha256": "CA2C6BAFBF50045E250FB79C8079167A875A4159245659545315AF1F2B329D15",
+    "adapted": true
+  },
+  {
+    "source": "src/styles/dashboard-compact.css",
+    "target": "src/styles/dashboard-compact.css",
+    "sourceSha256": "50A8FAD158021EA6574823D71E0E02B3872E095278A95E523CCB7A59B4B688D9",
+    "targetSha256": "50A8FAD158021EA6574823D71E0E02B3872E095278A95E523CCB7A59B4B688D9",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/layout/wrapper.css",
+    "target": "src/styles/layout/wrapper.css",
+    "sourceSha256": "FA9BA6EE639860C688860F7C3C1D9C61F4818498B4E438A9E1C726A81C573381",
+    "targetSha256": "FA9BA6EE639860C688860F7C3C1D9C61F4818498B4E438A9E1C726A81C573381",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/layout/sidebar-grouped.css",
+    "target": "src/styles/layout/sidebar-grouped.css",
+    "sourceSha256": "575C88EBDC1A850B850A7FE6B9AF048E435E481DA54FC4D5F5BA39CF3CA18882",
+    "targetSha256": "F0B2F58D3A2B314662671A24D996D98BD55D2D802DDB833B57FEE427E94D93C6",
+    "adapted": true
+  },
+  {
+    "source": "src/styles/layout/top-navbar.css",
+    "target": "src/styles/layout/top-navbar.css",
+    "sourceSha256": "32CEF418D5986B8DD1A4B0CF7456F4174F82F11F616B2431F8E1526694FEC181",
+    "targetSha256": "7D147E3B0DEE884751BBCA24D8DD73DDB7AA49621263D13EA99BE549F62D0D8E",
+    "adapted": true
+  },
+  {
+    "source": "src/styles/page-heading.css",
+    "target": "src/styles/page-heading.css",
+    "sourceSha256": "D91A96F95E0DF64D507457FE3D9468FA8B7A060E73553833A941CC9637C74C7C",
+    "targetSha256": "D91A96F95E0DF64D507457FE3D9468FA8B7A060E73553833A941CC9637C74C7C",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/theme-colors.css",
+    "target": "src/styles/theme-colors.css",
+    "sourceSha256": "8D82718E5C15675ED21C6C02A3468F1202EBBBE200D5FBF5EE74A9F3F59CC84A",
+    "targetSha256": "8D82718E5C15675ED21C6C02A3468F1202EBBBE200D5FBF5EE74A9F3F59CC84A",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/components/breadcrumbs.css",
+    "target": "src/styles/components/breadcrumbs.css",
+    "sourceSha256": "E9A8FD8B3F20D9265984D6A2277D625AE5AC78DA46F21432D5D48BB110A29416",
+    "targetSha256": "E9A8FD8B3F20D9265984D6A2277D625AE5AC78DA46F21432D5D48BB110A29416",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/components/modal.css",
+    "target": "src/styles/components/modal.css",
+    "sourceSha256": "C85784AEB3A2056FDA84D982BCD84278FFF87F31FE5795F6FA540258375F2E1B",
+    "targetSha256": "C85784AEB3A2056FDA84D982BCD84278FFF87F31FE5795F6FA540258375F2E1B",
+    "adapted": false
+  },
+  {
+    "source": "src/styles/components/modal-theme.css",
+    "target": "src/styles/components/modal-theme.css",
+    "sourceSha256": "4BB05986EE1731B79681722B98054E7DAB4978F5EE8B8AD879066C738EBE9A02",
+    "targetSha256": "4BB05986EE1731B79681722B98054E7DAB4978F5EE8B8AD879066C738EBE9A02",
+    "adapted": false
+  },
+  {
+    "source": "src/theme/palette.cjs",
+    "target": "src/theme/palette.cjs",
+    "sourceSha256": "3A7654EFDE2241A72B182D120E15DC1A79B184E6A6AD7AB604DFAC34FB24C89D",
+    "targetSha256": "3A7654EFDE2241A72B182D120E15DC1A79B184E6A6AD7AB604DFAC34FB24C89D",
+    "adapted": false
+  },
+  {
+    "source": "public/logos/SI-MATSAMA_logo_putih.svg",
+    "target": "public/logos/SI-MATSAMA_logo_putih.svg",
+    "sourceSha256": "D6C1A762B0F3E185AD4469F725FE368E14CEA8E58D02D881D4CAA6F4588BBFFB",
+    "targetSha256": "D6C1A762B0F3E185AD4469F725FE368E14CEA8E58D02D881D4CAA6F4588BBFFB",
+    "adapted": false
+  },
+  {
+    "source": "public/logos/SI-MATSAMA_icon_putih.svg",
+    "target": "public/logos/SI-MATSAMA_icon_putih.svg",
+    "sourceSha256": "786FFAFB6021045089314810E2EB6533848AD24E75B2815AD2AE42B2BD6B7641",
+    "targetSha256": "786FFAFB6021045089314810E2EB6533848AD24E75B2815AD2AE42B2BD6B7641",
+    "adapted": false
+  },
+  {
+    "source": "public/illustrations/green-login-divider.svg",
+    "target": "public/illustrations/green-login-divider.svg",
+    "sourceSha256": "1C17B295E8BBE9F450013F25425684F97DC94DCAC03B99165B2B6096B16D4482",
+    "targetSha256": "1C17B295E8BBE9F450013F25425684F97DC94DCAC03B99165B2B6096B16D4482",
+    "adapted": false
+  },
+  {
+    "source": "public/illustrations/Halaman Kampus Hijau untuk Arsip Digital.png",
+    "target": "public/illustrations/Halaman Kampus Hijau untuk Arsip Digital.png",
+    "sourceSha256": "7FCCB47C46DC9A4789FD4C49048E6D58D4DFCEC723B1E7470AE1ECE226577E0A",
+    "targetSha256": "7FCCB47C46DC9A4789FD4C49048E6D58D4DFCEC723B1E7470AE1ECE226577E0A",
+    "adapted": false
+  },
+  {
+    "source": ".next/static/media/0a86735c6520d94f-s.p.woff2",
+    "target": "public/vendor/rubik/rubik-latin.woff2",
+    "sourceSha256": "99EC7CCB40CF143F977C893649DEECE6CC2DCC7C0FF82EBF84B6584090F207EA",
+    "targetSha256": "99EC7CCB40CF143F977C893649DEECE6CC2DCC7C0FF82EBF84B6584090F207EA",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/add-profile-white.svg",
+    "target": "public/icons/add-profile-white.svg",
+    "sourceSha256": "4C3537A817E63F96EE5FC5219A079A42426405B559BFF83871EE14C706D9CCC8",
+    "targetSha256": "4C3537A817E63F96EE5FC5219A079A42426405B559BFF83871EE14C706D9CCC8",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/book-white.svg",
+    "target": "public/icons/book-white.svg",
+    "sourceSha256": "3146BA27CA9397BB597D771AD3501CCD5D1EDB95DCBD856D28616A482A1697FD",
+    "targetSha256": "3146BA27CA9397BB597D771AD3501CCD5D1EDB95DCBD856D28616A482A1697FD",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/double-document-white.svg",
+    "target": "public/icons/double-document-white.svg",
+    "sourceSha256": "CE0F44017D62602488289F0304E795F47DEAC1C5170C4400448A672FBA813298",
+    "targetSha256": "CE0F44017D62602488289F0304E795F47DEAC1C5170C4400448A672FBA813298",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/event-date-&-time.svg",
+    "target": "public/icons/event-date-&-time.svg",
+    "sourceSha256": "BAA970629701DDB060A5893D754C772748A1D7B2011982A875CDA781004E054F",
+    "targetSha256": "BAA970629701DDB060A5893D754C772748A1D7B2011982A875CDA781004E054F",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/file-certificate-white.svg",
+    "target": "public/icons/file-certificate-white.svg",
+    "sourceSha256": "4EAC708444C42E5EA074A6B3AA04B51218AC4B346257F3BDD91F5339284D3631",
+    "targetSha256": "4EAC708444C42E5EA074A6B3AA04B51218AC4B346257F3BDD91F5339284D3631",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/graduate.svg",
+    "target": "public/icons/graduate.svg",
+    "sourceSha256": "3ADAF4399E3C06A8534694342363F11E36FF80FD5C29C383B4F9DC18F368F4DC",
+    "targetSha256": "3ADAF4399E3C06A8534694342363F11E36FF80FD5C29C383B4F9DC18F368F4DC",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/home-alt.svg",
+    "target": "public/icons/home-alt.svg",
+    "sourceSha256": "E5FC582A9B5A1EC8A8045D61D3F347F248B7BCD4C8CE972C2AF855C5C6322AA5",
+    "targetSha256": "E5FC582A9B5A1EC8A8045D61D3F347F248B7BCD4C8CE972C2AF855C5C6322AA5",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/info-circle.svg",
+    "target": "public/icons/info-circle.svg",
+    "sourceSha256": "83219E0C74E278CA93763982C2342B18D979344BB46263D8B8412AB97D4DBAC9",
+    "targetSha256": "83219E0C74E278CA93763982C2342B18D979344BB46263D8B8412AB97D4DBAC9",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/layout-4-white.svg",
+    "target": "public/icons/layout-4-white.svg",
+    "sourceSha256": "C16F231A5FF49C537176BFDCA2200D3DFD6AAACC8C5FD476D38CE8212B92C86A",
+    "targetSha256": "C16F231A5FF49C537176BFDCA2200D3DFD6AAACC8C5FD476D38CE8212B92C86A",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/list.svg",
+    "target": "public/icons/list.svg",
+    "sourceSha256": "A4D57AA505D8EB4A7DFCD5D3BB763D99926D565331BBD5B0EF4FFC52F61E37A8",
+    "targetSha256": "A4D57AA505D8EB4A7DFCD5D3BB763D99926D565331BBD5B0EF4FFC52F61E37A8",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/list-check-2-white.svg",
+    "target": "public/icons/list-check-2-white.svg",
+    "sourceSha256": "C73652B9C52BB617863A1869A18F6CE3120B508F11244E53CD9E8E57D3CDDCD2",
+    "targetSha256": "C73652B9C52BB617863A1869A18F6CE3120B508F11244E53CD9E8E57D3CDDCD2",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/log-white.svg",
+    "target": "public/icons/log-white.svg",
+    "sourceSha256": "D96E7D3E5619950B415D205C4C53A64294CB8EFD8F35AF3E07887D61828C94A2",
+    "targetSha256": "D96E7D3E5619950B415D205C4C53A64294CB8EFD8F35AF3E07887D61828C94A2",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/note.svg",
+    "target": "public/icons/note.svg",
+    "sourceSha256": "32D18C1DBA0381A6B97CD843ACAF466038896416F96E643351EF4A778E299DBE",
+    "targetSha256": "32D18C1DBA0381A6B97CD843ACAF466038896416F96E643351EF4A778E299DBE",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/notebook.svg",
+    "target": "public/icons/notebook.svg",
+    "sourceSha256": "E96C44FE23B5EB90FF1900EAA0958F55800021080D4F9633429F157587F88866",
+    "targetSha256": "E96C44FE23B5EB90FF1900EAA0958F55800021080D4F9633429F157587F88866",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/notification-bell.svg",
+    "target": "public/icons/notification-bell.svg",
+    "sourceSha256": "06DC0CE6DBDC6338127728063BC998F1528F4BE75175659B1BEF674D0D6D8164",
+    "targetSha256": "06DC0CE6DBDC6338127728063BC998F1528F4BE75175659B1BEF674D0D6D8164",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/report.svg",
+    "target": "public/icons/report.svg",
+    "sourceSha256": "F47E37434C7B64C2F29E251A95E7A387A7F68BBC47DFB65474F7A1CC8579D2A9",
+    "targetSha256": "F47E37434C7B64C2F29E251A95E7A387A7F68BBC47DFB65474F7A1CC8579D2A9",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/setting-1.svg",
+    "target": "public/icons/setting-1.svg",
+    "sourceSha256": "4FD512993EA7CCCA405626880BAAAF892505361BAC407F8E237C18FD2DF93C15",
+    "targetSha256": "4FD512993EA7CCCA405626880BAAAF892505361BAC407F8E237C18FD2DF93C15",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/sidebar-left-alt.svg",
+    "target": "public/icons/sidebar-left-alt.svg",
+    "sourceSha256": "FA412E19709D29C8F93002FEC80287CBC550C09650C87C5119F2F022145C22EA",
+    "targetSha256": "FA412E19709D29C8F93002FEC80287CBC550C09650C87C5119F2F022145C22EA",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/toga.svg",
+    "target": "public/icons/toga.svg",
+    "sourceSha256": "15B976AD0D071DC4F2543217CB90B499ECA2B57D32A5D65520DB0CC2DE19FD56",
+    "targetSha256": "15B976AD0D071DC4F2543217CB90B499ECA2B57D32A5D65520DB0CC2DE19FD56",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/trash-white.svg",
+    "target": "public/icons/trash-white.svg",
+    "sourceSha256": "786AF00309B9DB505348C76CA4DA5178F359A57B986C30CE6DB612A22A7D7672",
+    "targetSha256": "786AF00309B9DB505348C76CA4DA5178F359A57B986C30CE6DB612A22A7D7672",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/user-card.svg",
+    "target": "public/icons/user-card.svg",
+    "sourceSha256": "68A8DF5A40218FF71477A9631CE31F1C754C8C412FA0B65897D928AAB7E08CB0",
+    "targetSha256": "68A8DF5A40218FF71477A9631CE31F1C754C8C412FA0B65897D928AAB7E08CB0",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/white-archive-bookfile.svg",
+    "target": "public/icons/white-archive-bookfile.svg",
+    "sourceSha256": "FBBD33C1840D07F199E0D8FE478FE4EC92AC3EAE8FB576A5ED7A509512919F2B",
+    "targetSha256": "FBBD33C1840D07F199E0D8FE478FE4EC92AC3EAE8FB576A5ED7A509512919F2B",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/add-profile-blue.svg",
+    "target": "public/icons/add-profile-blue.svg",
+    "sourceSha256": "EC07C4352A0559079C2391B3F7B56FDE5A25D29BCF296ABE9BEEE5460B8977B7",
+    "targetSha256": "EC07C4352A0559079C2391B3F7B56FDE5A25D29BCF296ABE9BEEE5460B8977B7",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/sign-out.svg",
+    "target": "public/icons/sign-out.svg",
+    "sourceSha256": "ADA421C79F2F9502845B4495D9BA56F37F2EC814DB1823406C86F48B9C9427C1",
+    "targetSha256": "ADA421C79F2F9502845B4495D9BA56F37F2EC814DB1823406C86F48B9C9427C1",
+    "adapted": false
+  },
+  {
+    "source": "public/icons/check-gray-bold.svg",
+    "target": "public/icons/check-gray-bold.svg",
+    "sourceSha256": "D30950A56996DB50E0F1F27BEAB78631BD905B4EC537E4972A3CAA5CF298F843",
+    "targetSha256": "D30950A56996DB50E0F1F27BEAB78631BD905B4EC537E4972A3CAA5CF298F843",
+    "adapted": false
+  }
+]

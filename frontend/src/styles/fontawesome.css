@@ -1,0 +1,71 @@
+/* Font Awesome Free 6.4.0 by Fonticons, Inc. Fonts: SIL OFL 1.1;
+   icon mappings: CC BY 4.0. See public/vendor/fontawesome/LICENSE.txt. */
+@font-face {
+  font-family: "SI-MATSAMA Font Awesome";
+  src: url("/vendor/fontawesome/webfonts/fa-solid-900.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "SI-MATSAMA Font Awesome Brands";
+  src: url("/vendor/fontawesome/webfonts/fa-brands-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+/* Keep the established icon-mask hook for existing sizes and colors.
+   A size container lets the glyph follow the actual 14/16/20/24px icon box. */
+.icon-mask.simatsama-fa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  background: transparent !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  container-type: size;
+}
+.simatsama-fa > .simatsama-fa-glyph {
+  display: inline-block;
+  font-family: "SI-MATSAMA Font Awesome" !important;
+  font-weight: 900;
+  font-style: normal;
+  font-size: min(100cqw, 100cqh);
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.simatsama-fa > .simatsama-fa-brands {
+  font-family: "SI-MATSAMA Font Awesome Brands" !important;
+  font-weight: 400;
+}
+
+:where(.icon-mask.simatsama-fa) { width: 1em; height: 1em; }
+
+@font-face {
+  font-family: "SI-MATSAMA Font Awesome Regular";
+  src: url("/vendor/fontawesome/webfonts/fa-regular-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+.simatsama-fa > .simatsama-fa-regular {
+  font-family: "SI-MATSAMA Font Awesome Regular" !important;
+  font-weight: 400;
+}
+.icon-mask.simatsama-svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+:where(.icon-mask.simatsama-svg) { width: 1em; height: 1em; }

@@ -1,0 +1,39 @@
+/* All authenticated menu headings use the existing Arsip Ijazah dimensions.
+   Explicit markers keep modal titles, navbar and page content untouched. */
+.dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:8px; min-width:0; margin:0 0 var(--dash-section-gap,16px); padding:0;
+  border:0; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none;
+}
+.dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] > div:has(h1) { flex:1; min-width:0; }
+.dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] h1 {
+  margin:0; color:#183040; font-size:var(--page-heading-size,clamp(16px,1.6vw,20px)); font-weight:700; line-height:1.2;
+  overflow-wrap:anywhere; white-space:normal; letter-spacing:normal;
+}
+.dashboard-compact [data-page-heading="ijazah"] .breadcrumb-nav .breadcrumb-link { color:#587084; font-size:11px; font-weight:400; }
+.dashboard-compact [data-page-heading="ijazah"] a.breadcrumb-link:hover { color:#075443; }
+.dashboard-compact [data-page-heading="ijazah"] :is(.simatsama-page-icon,.ijazah-page-icon),
+.dashboard-compact [data-page-heading="ijazah"] > div > .w-10 {
+  display:grid; flex:0 0 34px; width:34px; height:34px; padding:0; margin:0;
+  place-items:center; border:0; border-radius:8px; background:#075443;
+  box-shadow:0 2px 4px #18304026; color:#fff;
+}
+.dashboard-compact [data-page-heading="ijazah"] .simatsama-page-icon img { width:24px; height:24px; margin:0; filter:brightness(0) invert(1); }
+.dashboard-compact [data-page-heading="ijazah"] > div > .w-10 .icon-mask { color:#fff; }
+@media(max-width:639px) {
+ .dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] { align-items:flex-start; }
+ .dashboard-compact [data-page-heading="ijazah"] > :last-child:not(:has(h1)):not(.simatsama-page-icon) { max-width:100%; }
+}
+
+.dashboard-compact [data-page-heading="ijazah"] :is(.simatsama-page-icon,.ijazah-page-icon,.w-10) > .icon-mask { width:20px; height:20px; margin:0; color:#fff; }
+
+/* Existing category labels sit beside the title, using the Master Data badge palette. */
+.dashboard-compact [data-page-heading="ijazah"] .page-heading-title-row {
+  display:flex; align-items:center; gap:8px; min-width:0;
+}
+.dashboard-compact [data-page-heading="ijazah"] .page-heading-title-row h1 { min-width:0; }
+.dashboard-compact [data-page-heading="ijazah"] .page-heading-category {
+  display:inline-block; flex-shrink:0; padding:4px 7px; border-radius:8px;
+  background:#e5f2ec; color:#075443; font-size:10px; font-weight:700;
+  line-height:1.2; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap;
+}

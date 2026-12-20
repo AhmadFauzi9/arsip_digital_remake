@@ -1,0 +1,11 @@
+Font Awesome Free 6.4.0 — Copyright 2023 Fonticons, Inc.
+https://fontawesome.com/license/free
+
+Icons: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Fonts: SIL Open Font License 1.1 (SIL OFL 1.1).
+https://openfontlicense.org/open-font-license-official-text/
+Code: MIT License.
+https://opensource.org/license/mit/
+
+Font files copied unchanged from the existing RADISTER vendor assets.

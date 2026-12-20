@@ -1,0 +1,33 @@
+{
+  "root": true,
+  "extends": ["next/core-web-vitals"],
+  "ignorePatterns": [".next/", "node_modules/", ".npm-cache/", ".pnpm-store/"],
+  "overrides": [
+    {
+      "files": ["src/modules/auth/views/LoginView.jsx"],
+      "rules": { "@next/next/no-img-element": "off" }
+    },
+    {
+      "files": ["src/app/**/*.{js,jsx}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["@/modules/*/*"],
+            "message": "Gunakan index.js publik modul melalui @/modules/<fitur>."
+          }]
+        }]
+      }
+    },
+    {
+      "files": ["src/components/**/*.{js,jsx}", "src/utils/**/*.{js,mjs}"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [{
+            "group": ["@/modules/**", "@/app/**"],
+            "message": "Kode bersama tidak boleh bergantung pada modul fitur atau routing."
+          }]
+        }]
+      }
+    }
+  ]
+}

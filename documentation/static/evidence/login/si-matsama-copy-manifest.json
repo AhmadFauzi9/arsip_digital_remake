@@ -1,0 +1,66 @@
+[
+  {
+    "path": "src/styles/login-reference.css",
+    "sha256": "EB4B1F368B95977875AFFC1C73CE288E2072803991A5AA19907DFFFC4868AEBC"
+  },
+  {
+    "path": "src/styles/fontawesome.css",
+    "sha256": "43FE805A3855EB7526DF5A0A7F591C3E48D4C6025B4202001780BDC550EEF2D1"
+  },
+  {
+    "path": "src/components/ui/Icon.jsx",
+    "sha256": "2E1A9EA6E7BAC8A5E0C13C2EB6B927D505314770D35888CD943E968E35764AC1"
+  },
+  {
+    "path": "src/utils/fontAwesome.mjs",
+    "sha256": "645B0043077535F44EE9156DCDC6508CB3612E2B71CFCFFD682FE4C399E11960"
+  },
+  {
+    "path": "public/logos/SI-MATSAMA_logo_hijau.svg",
+    "sha256": "AFEF2233611592B47EB22EEA6E79557D82AE190E614CEE02F96455C2E480F679"
+  },
+  {
+    "path": "public/illustrations/Background.png",
+    "sha256": "F640B14C6CB5F90586598C52AA65A0BAEBE91EA623580AF4DECA56A14CC31A90"
+  },
+  {
+    "path": "public/illustrations/Background Arsip-Digital-Illustration.png",
+    "sha256": "B99022263760939709E19FD0F7099B65F9B9F71475E441D57F70604E45DAE517"
+  },
+  {
+    "path": "public/illustrations/Arsip-Digital-Illustration.png",
+    "sha256": "1C62601A8655114B92C3D35D3217DE7CCC2434BD88206851372F1874B6E5157C"
+  },
+  {
+    "path": "public/illustrations/login-divider.svg",
+    "sha256": "CB3C55488B8BE511805681FB40B1A10D10281F406EF878C3DF5C7B21777CB1C1"
+  },
+  {
+    "path": "public/icons/medsos.svg",
+    "sha256": "383A3F8FE72400CB8AAA36A330679C5AEB1DE11DC477965181EE2DD08CFD1314"
+  },
+  {
+    "path": "public/vendor/fontawesome/LICENSE.txt",
+    "sha256": "E067825E0532EDB50BE66201999E1A893D2AA715CEE8949146B9F8294FD4DC30"
+  },
+  {
+    "path": "public/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "sha256": "7152A6933EE3D690EC2AF3D09DA9D701723D16AA3410A6D80F28FF8866F3B880"
+  },
+  {
+    "path": "public/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+    "sha256": "8E7E5EA1B15F62AB14DBD41768E8FBCD21CC859A4EA5DA812457EE714299FB35"
+  },
+  {
+    "path": "public/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+    "sha256": "748332090C4B8E20F95D0FF59F0BE20FA9C889359D3B36D4B886D73376054207"
+  },
+  {
+    "path": "public/icons/lock-white.svg",
+    "sha256": "29F8F8119EE01C527347A18A86DBB6E0E87231D21FE18EDF0A78F4B7D9CCC1B6"
+  },
+  {
+    "path": "src/app/favicon.ico",
+    "sha256": "0A2E35FD41064E140C5F9646DFB57AD57F43DAB7E4841B7BC9A1368C08D97D7C"
+  }
+]

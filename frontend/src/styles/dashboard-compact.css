@@ -1,0 +1,60 @@
+/* Dashboard-only tokens. A1 controls content width; B synchronizes the sidebar and its menu sizing. */
+.dashboard-compact {
+  --dash-font-base: 13px;
+  --dash-font-small: 12px;
+  --dash-sidebar-width: 224px;
+  --dash-sidebar-collapsed-width: 64px;
+  --dash-header-min-height: 64px;
+  --dash-content-padding: 16px;
+  --dash-content-max-width: 1600px;
+  --dash-card-padding: 16px;
+  --dash-table-padding-x: 8px;
+  --dash-table-padding-y: 4px;
+  --dash-table-row-min-height: 32px;
+  --dash-control-height: 32px;
+  --dash-icon-size: 20px;
+  --dash-section-gap: 16px;
+}
+
+.dashboard-compact .dashboard-content-wrapper {
+  min-width: 0;
+  max-width: var(--dash-content-max-width);
+}
+
+/* Match the existing Tailwind lg breakpoint; retain mobile/tablet padding. */
+@media (min-width: 1024px) {
+  .dashboard-compact .dashboard-content-wrapper {
+    padding-left: var(--dash-content-padding);
+    padding-right: var(--dash-content-padding);
+  }
+}
+
+/* Keep the existing logo size within the compact expanded sidebar. */
+.dashboard-compact #sidebar:not(.collapsed) .header {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Direct children only: submenu typography and icons retain their sizes. */
+.dashboard-compact #sidebar .main-header > .list-item > a,
+.dashboard-compact #sidebar .main-header > .list-item > .disabled-link {
+  font-size: var(--dash-font-base);
+  padding: 8px 10px;
+}
+
+.dashboard-compact #sidebar .main-header > .list-item > a > .icon,
+.dashboard-compact #sidebar .main-header > .list-item > .disabled-link > .icon {
+  width: var(--dash-icon-size);
+  height: var(--dash-icon-size);
+  margin-right: 10px;
+}
+
+/* Match RADISTER's compact content scale; heading and statistic hierarchy stays explicit. */
+.dashboard-compact .dashboard-content-wrapper { font-size: 12px; line-height: 1.5; }
+.dashboard-compact .dashboard-content-wrapper :is(p,label,td,th,input,select,textarea,button,.text-sm,.text-base) {
+  font-size: 12px;
+}
+.dashboard-compact .dashboard-content-wrapper :is(.text-xs,small) { font-size: 11px; }
+.dashboard-compact .dashboard-content-wrapper :is(button,a,label) > .icon-mask {
+  width: 16px; height: 16px; flex-shrink: 0;
+}

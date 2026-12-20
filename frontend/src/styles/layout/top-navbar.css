@@ -1,0 +1,338 @@
+.dashboard-top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e8eee9;
+  background: #fff;
+}
+
+.top-navbar-start,
+.top-navbar-end,
+.top-navbar-user {
+  display: flex;
+  align-items: center;
+}
+
+.top-navbar-start,
+.top-navbar-end {
+  gap: 10px;
+}
+
+.top-navbar-menu-wrap {
+  position: relative;
+}
+
+.top-navbar-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
+  margin-inline: 8px auto;
+  padding-right: 8px;
+}
+
+.navbar-search-results{position:absolute;top:calc(100% + 8px);left:0;right:8px;min-width:220px;padding:8px;border:1px solid #dce8e3;border-radius:var(--radius-popover);background:#fff;box-shadow:0 12px 28px #073b3226;z-index:60}
+.navbar-search-hint,.navbar-search-empty{margin:0;padding:8px;color:#587084;font-size:11px}
+.navbar-search-results ul{list-style:none;margin:0;padding:0}
+.navbar-search-results a{display:block;padding:9px 10px;border-radius:8px;color:#183040;font-size:12px}
+.navbar-search-results a:hover,.navbar-search-results a:focus-visible{background:#e7f5ed;color:#075443;outline:0}
+@media(max-width:640px){.top-navbar-search input{height:34px;padding-inline:10px;font-size:11px}.top-navbar-start,.top-navbar-end{gap:2px}.dashboard-top-navbar{padding-inline:8px}.navbar-search-results{max-width:calc(100vw - 32px)}}
+
+.top-navbar-search:empty {
+  display: none;
+}
+
+.top-navbar-search input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f0f3f5;
+  color: #183040;
+  font-size: var(--dash-font-small, 12px);
+  text-overflow: ellipsis;
+}
+
+.top-navbar-search input::placeholder {
+  color: #587084;
+}
+
+.top-navbar-toggle {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.top-navbar-toggle:hover {
+  background: #f0f5f1;
+}
+
+.top-navbar-toggle:focus-visible,
+.top-navbar-search input:focus-visible,
+.top-navbar-settings:focus-visible,
+.top-navbar-account-button:focus-visible,
+.top-navbar-dropdown-link:focus-visible {
+  outline: 3px solid rgba(53, 125, 83, 0.35);
+  outline-offset: 2px;
+}
+
+.top-navbar-toggle .top-navbar-menu-icon {
+  width: 21px;
+  height: 21px;
+  color: #244d3d;
+}
+
+.top-navbar-settings {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.top-navbar-settings:hover {
+  background: #f3f6f8;
+}
+
+.top-navbar-settings .icon-mask {
+  width: 21px;
+  height: 21px;
+  color: #075443;
+}
+
+.top-navbar-account-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.top-navbar-account-button:hover,
+.top-navbar-account-button[aria-expanded="true"] {
+  background: #f2f6f3;
+}
+
+.top-navbar-user {
+  min-width: 0;
+  gap: 10px;
+}
+
+.top-navbar-avatar {
+  flex: 0 0 auto;
+  width: 31px;
+  height: 31px;
+  border: 0;
+  border-radius: 50%;
+}
+
+.top-navbar-dropdown-identity .top-navbar-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.top-navbar-user-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.top-navbar-username {
+  max-width: 180px;
+  overflow: hidden;
+  color: #24352c;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-navbar-role {
+  color: #7b8980;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.top-navbar-chevron {
+  width: 6px;
+  height: 6px;
+  margin: -4px 1px 0 0;
+  border-right: 1.5px solid #75847a;
+  border-bottom: 1.5px solid #75847a;
+  transform: rotate(45deg);
+}
+
+.top-navbar-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1100;
+  width: min(160px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid #e5ece7;
+  border-radius: var(--radius-popover);
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(20, 53, 37, 0.16);
+}
+
+.top-navbar-settings-dropdown {
+  width: max-content;
+  min-width: min(200px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  margin-top: 4px;
+}
+
+.top-navbar-settings-dropdown .top-navbar-dropdown-link {
+  white-space: nowrap;
+}
+
+.top-navbar-dropdown-link {
+  display: flex;
+  width: 100%;
+  min-height: 30px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #293b31;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.top-navbar-dropdown-link:hover {
+  background: #0b8b57;
+  color: #fff;
+}
+
+.top-navbar-dropdown-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 9px 12px;
+  border-bottom: 1px solid #edf1ee;
+  margin-bottom: 6px;
+}
+
+.top-navbar-logout {
+  color: #a33a3a;
+}
+
+.top-navbar-logout:hover {
+  background: #0b8b57;
+  color: #fff;
+}
+
+.top-navbar-logout .icon-mask {
+  width: 17px;
+  height: 17px;
+  color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .dashboard-top-navbar {
+    min-height: 62px;
+    padding: 0 14px;
+  }
+
+  .top-navbar-end {
+    gap: 10px;
+  }
+
+  .top-navbar-account-button > .top-navbar-user-copy {
+    display: none;
+  }
+
+  .top-navbar-dropdown {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .top-navbar-search {
+    margin-left: 4px;
+    padding-right: 4px;
+  }
+
+  .top-navbar-search:not(:empty) + .top-navbar-end {
+    gap: 2px;
+  }
+}
+
+/* Font Awesome Free 6.4.0 by @fontawesome (Fonticons, Inc., 2023).
+   Font copied unchanged from RADISTES. Fonts: SIL OFL 1.1;
+   icon mappings: CC BY 4.0; code: MIT. https://fontawesome.com/license/free
+   Scoped subset avoids changing other modules' icon styles. */
+.top-navbar-settings-dropdown .settings-fa {
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  text-align: center;
+  font-family: "SI-MATSAMA Font Awesome";
+  font-style: normal;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.top-navbar-settings-dropdown .settings-fa-gear::before { content: "\f013"; }
+.top-navbar-settings-dropdown .settings-fa-school::before { content: "\f549"; }
+.top-navbar-settings-dropdown .settings-fa-calendar-days::before { content: "\f073"; }
+.top-navbar-settings-dropdown .settings-fa-user-plus::before { content: "\f234"; }
+.top-navbar-settings-dropdown .top-navbar-dropdown-link[aria-current="page"],
+.top-navbar-settings-dropdown .top-navbar-dropdown-link[data-active="true"] {
+  background: #e5f2ec;
+  color: #075443;
+  font-weight: 600;
+}
+.top-navbar-settings-dropdown .top-navbar-dropdown-link:active {
+  background: #075443;
+  color: #fff;
+}
+
+.top-navbar-initials { display:grid; place-items:center; flex-shrink:0; background:#e7f1eb; color:#075443; font-size:12px; font-weight:700; }
+
+/* Compact account menu: retain all destinations with consistent action sizing. */
+.top-navbar-account-dropdown { width: min(190px, calc(100vw - 24px)); }
+.top-navbar-account-dropdown .top-navbar-dropdown-link {
+  min-height: 32px;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.top-navbar-account-dropdown .top-navbar-dropdown-link .icon-mask {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}

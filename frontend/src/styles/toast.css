@@ -1,0 +1,8 @@
+.app-toast-stack{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:11000;display:grid;gap:10px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;pointer-events:none;font:13px/1.5 Arial,Helvetica,sans-serif}
+.app-toast{display:flex;align-items:flex-start;gap:10px;padding:16px;border:1px solid #a7d9bf;border-left:5px solid #0b8b57;border-radius:var(--radius-toast);background:#e7f5ed;color:#075443;box-shadow:0 12px 32px #0f172a33;pointer-events:auto;overflow-wrap:anywhere}
+.app-toast p{flex:1;min-width:0;margin:0;font:inherit}
+.app-toast-symbol{display:grid;place-items:center;flex:0 0 20px;height:20px;border:1.5px solid currentColor;border-radius:50%;color:#0b8b57;font-weight:700}
+.app-toast button{flex:0 0 24px;height:24px;margin:-3px -4px 0 0;border:0;border-radius:5px;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.app-toast button:hover{background:#0f172a0d}.app-toast button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.app-toast-error{background:#fff1f2;color:#881337;border-color:#fda4af;border-left-color:#e11d48}.app-toast-error .app-toast-symbol{color:#be123c}
+@media(max-width:640px){.app-toast-stack{bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}}

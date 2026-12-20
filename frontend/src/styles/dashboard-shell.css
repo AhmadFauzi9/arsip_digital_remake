@@ -1,0 +1,51 @@
+@import "./theme-colors.css";
+@import "./dashboard-compact.css";
+@import "./layout/wrapper.css";
+@import "./layout/sidebar-grouped.css";
+@import "./layout/top-navbar.css";
+@import "./page-heading.css";
+@import "./components/breadcrumbs.css";
+
+@font-face {
+  font-family: "Rubik";
+  src: url("/vendor/rubik/rubik-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+.dashboard-compact {
+  --font-rubik: "Rubik";
+  font-family: "Rubik", system-ui, sans-serif;
+  font-size: 13px;
+  color: #183040;
+}
+
+.preview-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b8b57;
+  font-family: "Rubik", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-modal-panel {
+  font-family: "Rubik", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.sidebar-grouped-tooltip {
+  background: #073b32;
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px #0003;
+}
+
+@keyframes fadeInSubitem {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}

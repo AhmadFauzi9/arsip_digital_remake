@@ -1,0 +1,163 @@
+/* Account pages only. Card layout follows RADISTER Profil; header uses Ijazah. */
+.account-page { color:#183040; min-width:0; }
+.account-page *, .account-page *::before, .account-page *::after { box-sizing:border-box; }
+.account-page p { margin:0; font-size:12px; line-height:1.6; }
+
+/* Grid follows RADISTER profile.module.css: single column <1024px, 240..320px + fluid >=1024px. */
+.account-profile-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; min-width:0; }
+
+/* Cards follow RADISTER profile card tokens. */
+.account-card { min-width:0; padding:20px; border:1px solid #e2e8f0b3; border-radius:var(--radius-card); background:#fff; box-shadow:0 1px 2px #0f172a0d; }
+.account-page > .account-card + .account-card,
+.account-page > .account-security-grid + .account-card,
+.account-page > .account-card + .account-security-grid,
+.account-page > .account-feedback + .account-card,
+.account-page > .account-feedback + .account-security-grid { margin-top:20px; }
+
+.account-card h2 { font-size:16px; font-weight:700; color:#183040; margin:0; padding:0; }
+.account-card h3 { font-size:14px; font-weight:700; color:#183040; margin:16px 0 8px; }
+.account-card > h2,
+.account-card-title { margin:0 0 18px; padding-bottom:14px; border-bottom:1px solid #edf2f7; }
+
+/* Left profile summary card (RADISTER cover + overlapping 96px green avatar + role panel). */
+.account-summary { padding:0; overflow:hidden; box-shadow:0 24px 48px -34px #0f172a99; }
+.account-cover { isolation:isolate; overflow:hidden; position:relative; height:128px; margin:10px; border-radius:var(--radius-inset); background:radial-gradient(ellipse at 77% 106%,var(--simatsama-50) 0%,transparent 63%),radial-gradient(ellipse at 12% -24%,var(--simatsama-300) 0%,transparent 67%),linear-gradient(118deg,var(--simatsama-100) 12%,var(--simatsama-100) 85%); }
+.account-cover::before,
+.account-cover::after { content:""; position:absolute; width:24rem; height:10rem; border:1px solid #fff9; border-radius:50%; transform:rotate(-24deg); pointer-events:none; }
+.account-cover::before { top:-2rem; right:-6rem; box-shadow:0 0 0 10px #ffffff24,0 0 0 24px #ffffff1f; }
+.account-cover::after { bottom:-7rem; left:-7rem; box-shadow:0 0 0 12px #ffffff24; }
+.account-summary-body { position:relative; display:flex; flex-direction:column; align-items:center; margin-top:-56px; padding:0 20px 24px; text-align:center; }
+.account-avatar { width:96px; height:96px; margin:0; border:5px solid #fff; border-radius:50%; object-fit:cover; background:var(--simatsama-100); color:var(--simatsama-700); box-shadow:0 4px 6px #0f172a1a; flex-shrink:0; }
+.account-initials { display:grid; place-items:center; font-size:28px; font-weight:700; }
+.account-summary h2 { margin:14px 0 0; padding:0; border:0; font-size:20px; font-weight:700; line-height:1.25; color:#183040; max-width:100%; overflow-wrap:anywhere; }
+.account-summary .account-summary-handle { margin:4px 0 0; font-size:12px; color:#587084; max-width:100%; overflow-wrap:anywhere; }
+.account-role { width:100%; margin:20px 0 0; padding:12px 14px; border:1px solid #edf2f7; border-radius:var(--radius-inset); background:#f8fafc; }
+.account-role > div { display:flex; flex-direction:column; gap:2px; }
+.account-role dt { order:1; font-size:11px; color:#587084; font-weight:400; }
+.account-role dd { margin:0; font-size:13px; font-weight:700; color:#183040; text-transform:capitalize; overflow-wrap:anywhere; }
+
+/* Right edit form sections and controls (isolated from legacy form.css). */
+.account-section-divider { margin-top:20px; padding-top:20px; border-top:1px solid #edf2f7; }
+.account-section-title { margin:0; font-size:16px; font-weight:700; color:#183040; }
+.account-section-subtitle { margin:4px 0 14px !important; font-size:12px; color:#587084; line-height:1.5; }
+
+.account-form-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px 16px; }
+.account-field-full { grid-column:1 / -1; }
+
+.account-page form label,
+.account-page label,
+.account-field-label { display:grid; gap:6px; margin:0; color:#475569; font-size:12px; font-weight:600; min-width:0; }
+
+.account-page form :is(input,select).account-input,
+.account-page .account-input,
+.account-forgot .account-input { width:100%; min-width:0; height:38px; margin:0; padding:7px 12px; border:1px solid #dbe4f0; border-radius:12px; background:#fff; color:#183040; font-size:12px; line-height:1.4; box-shadow:none; transition:border-color .15s ease,box-shadow .15s ease; }
+.account-page form :is(input,select).account-input:focus,
+.account-page .account-input:focus,
+.account-forgot .account-input:focus { outline:none !important; border-color:var(--simatsama-500); box-shadow:0 0 0 3px rgb(var(--simatsama-500-rgb) / 0.14118); transform:none; }
+.account-page .account-input:disabled,
+.account-forgot .account-input:disabled { background:#f8fafc; color:#64748b; }
+
+/* Foto Profil picker matching RADISTER button + hint inside dashed card. */
+.account-photo-section { margin-top:16px; display:grid; gap:6px; }
+.account-photo-field { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:12px 14px; border:1px dashed #cbd5e1; border-radius:var(--radius-inset); background:#f8fafc; margin:0; font-size:12px; }
+.account-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.account-page form label.account-photo-btn,
+.account-photo-btn { display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:6px 12px; margin:0; border:1px solid #dbe4f0; border-radius:10px; background:#fff; color:#183040; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; transition:background-color .15s ease,border-color .15s ease; }
+.account-photo-btn:hover { background:#f1f5f9; border-color:#cbd5e1; }
+.account-photo-btn[aria-disabled="true"] { opacity:.5; cursor:not-allowed; pointer-events:none; }
+.account-file-input:focus-visible + .account-photo-btn { outline:2px solid var(--simatsama-500); outline-offset:2px; }
+.account-photo-hint { color:#64748b; font-size:12px; flex:1 1 180px; min-width:0; overflow-wrap:anywhere; }
+.account-page form button.account-photo-remove { margin-left:auto; }
+
+/* Password input with inline eye toggle inside the right edge (RADISTER style). */
+.account-password-field { position:relative; display:flex; align-items:center; }
+.account-page form input.account-input-password { padding-right:38px; }
+.account-page form button.account-eye-btn { position:absolute; right:4px; top:50%; transform:translateY(-50%); display:inline-grid; place-items:center; width:30px; min-width:30px; height:30px; min-height:30px; margin:0; padding:0; border:0; border-radius:8px; background:transparent; color:#64748b; }
+.account-page form button.account-eye-btn:hover:not(:disabled) { background:#f1f5f9; color:#183040; }
+
+.account-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; padding-top:16px; margin-top:20px; border-top:1px solid #edf2f7; }
+
+.account-page button,
+.account-page form button,
+.account-forgot button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:36px; margin:0; padding:8px 14px; border:1px solid #dbe4f0; border-radius:12px; font-size:12px; font-weight:600; line-height:1.2; cursor:pointer; background:#fff; color:#183040; transition:background-color .15s ease,border-color .15s ease; }
+.account-page button:hover:not(:disabled),
+.account-forgot button:hover:not(:disabled) { background:#f8fafc; }
+.account-page button:disabled,
+.account-forgot button:disabled { opacity:.5; cursor:not-allowed; }
+.account-page .account-primary,
+.account-page form button.account-primary,
+.account-forgot .account-primary { background:var(--simatsama-600); color:#fff; border-color:transparent !important; font-weight:700; padding:8px 16px; }
+.account-page .account-primary:hover:not(:disabled),
+.account-forgot .account-primary:hover:not(:disabled) { background:var(--simatsama-700); }
+.account-page :is(button,input,select):focus-visible,
+.account-forgot :is(button,input,select):focus-visible { outline:2px solid var(--simatsama-500) !important; outline-offset:2px; transform:none; }
+
+.account-feedback { padding:12px 14px; margin:0 0 16px; border:1px solid #cbd5e1; border-radius:var(--radius-inset); background:#fff; font-size:12px; overflow-wrap:anywhere; }
+.account-feedback[role=alert] { border-color:#fecaca; color:#9f1239; background:#fff1f2; }
+.account-page .account-help { font-size:12px; color:#587084; line-height:1.5; margin:10px 0 0; }
+.account-security-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.account-security-grid .account-card { display:flex; flex-direction:column; gap:10px; }
+.account-security-grid .account-card > h2 { margin:0; padding-bottom:10px; }
+.account-security-grid .account-card > .account-help { margin:0; flex:1; }
+.account-security-grid .account-card > button { align-self:flex-start; margin-top:4px; }
+.account-code { overflow-wrap:anywhere; word-break:break-word; font-family:monospace; padding:12px; background:#f0f3f5; border-radius:10px; margin:8px 0 12px; }
+.account-table-wrap { overflow:auto; margin-top:12px; }
+.account-page table { width:100%; font-size:12px; border-collapse:collapse; margin:0; }
+.account-page th { background:var(--simatsama-100); color:var(--simatsama-600); text-align:left; padding:10px; border:0; border-bottom:1px solid #e2e8f0; }
+.account-page td { padding:10px; border:0; border-bottom:1px solid #edf2f7; }
+.account-busy { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:#0f172a66; }
+.account-busy > div { background:#fff; padding:24px; border-radius:var(--radius-card); }
+.account-forgot { width:min(520px,calc(100% - 32px)); margin:24px auto; padding:24px; background:#fff; border:1px solid #e2e8f0; border-radius:var(--radius-card); }
+.account-forgot label { display:grid; gap:6px; font-size:12px; margin:12px 0; }
+
+@media(min-width:640px) {
+ .account-cover { height:144px; }
+ .account-card { padding:24px; }
+ .account-summary { padding:0; }
+ .account-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(min-width:768px) {
+ .account-form-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(min-width:1024px) {
+ .account-profile-grid { grid-template-columns:minmax(240px,320px) minmax(0,1fr); gap:24px; }
+}
+@media(max-width:900px) {
+ .account-security-grid { grid-template-columns:1fr; }
+}
+@media(max-width:639px) {
+ .account-card { padding:16px; border-radius:var(--radius-card); }
+ .account-summary { padding:0; }
+ .account-page form button.account-photo-remove { margin-left:0; }
+}
+
+/* Keep the three password fields aligned despite legacy form grid rules. */
+.account-page form .account-password-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px 16px; min-width:0; }
+@media(min-width:768px) {
+ .account-page form .account-password-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Recovery settings follow RADISTER's single card with three nested methods. */
+.account-page .account-recovery { padding:20px; border-radius:var(--radius-card); }
+.account-recovery .account-security-grid { gap:12px; }
+.account-recovery-method { display:flex; flex-direction:column; min-width:0; padding:16px; border:1px solid #e2e8f0; border-radius:var(--radius-inset); background:#fff; }
+.account-recovery-method-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.account-recovery-icon { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border-radius:12px; background:#ecfdf5; color:#075443; }
+.account-recovery-badge { display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:4px 9px; border:1px solid #e2e8f0; border-radius:999px; font-size:11px; line-height:1.3; color:#334155; background:#f1f5f9; }
+.account-recovery-badge > span { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.account-recovery-badge.ready { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.account-recovery-badge.pending { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+.account-recovery-method h3 { margin:12px 0 4px; font-size:14px; font-weight:700; color:#183040; }
+.account-page .account-recovery-detail { font-size:12px; line-height:1.6; color:#587084; overflow-wrap:anywhere; }
+.account-recovery-action { margin-top:auto; padding-top:16px; }
+.account-page .account-recovery-action button { display:inline-flex; max-width:100%; gap:8px; padding:8px 12px; min-height:34px; border:1px solid #b8d9ca; border-radius:8px; background:#ecfdf5; color:#075443; font-size:12px; text-align:left; line-height:1.4; }
+.account-page .account-recovery-action button:hover:not(:disabled) { background:#d1fae5; }
+.account-recovery-action button > span { flex-shrink:0; }
+@media(min-width:640px) and (max-width:1023px) { .account-recovery .account-security-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:1024px) { .account-recovery .account-security-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:639px) { .account-page .account-recovery { padding:16px; } }
+
+.account-page .account-security-sessions th { background:#ecfdf5; color:#075443; }
+.account-page form.account-security-form button.account-primary { background:#075443; }
+.account-page form.account-security-form button.account-primary:hover:not(:disabled) { background:#064e3b; }
+.account-page :is(.account-recovery,.account-security-form,.account-security-sessions) :is(button,input):focus-visible { outline-color:#059669 !important; }

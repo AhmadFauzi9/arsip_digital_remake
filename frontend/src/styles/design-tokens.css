@@ -1,0 +1,14 @@
+/* Sumber tunggal radius UI. Menu baru wajib memakai token atau kelas bersama. */
+:root {
+  --radius-card: 24px;
+  --radius-container: var(--radius-card);
+  --radius-inset: 12px;
+  --radius-popover: 12px;
+  --radius-control: 10px;
+  --radius-menu: 8px;
+  --radius-toast: 18px;
+}
+
+.ui-card,
+.ui-container { border-radius: var(--radius-card); }
+.ui-inset { border-radius: var(--radius-inset); }

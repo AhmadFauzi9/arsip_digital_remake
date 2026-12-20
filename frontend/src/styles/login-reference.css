@@ -1,0 +1,798 @@
+/* Hybrid Tailwind: utilities pada JSX; CSS ini menjaga geometri Figma dan breakpoint zoom yang sudah disetujui. */
+.sim-page,
+.sim-page * {
+  box-sizing: border-box;
+}
+.sim-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow-x: clip;
+  background: #e8eeeb;
+  color: #07513f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.sim-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/illustrations/Background.png") center / cover no-repeat;
+}
+.sim-layout {
+  width: 100%;
+  max-width: 1440px;
+  padding: 28px 22px 22px;
+  margin: auto;
+}
+.sim-card-shell {
+  position: relative;
+  width: min(1220px, 100%);
+  margin-inline: auto;
+  isolation: isolate;
+}
+.sim-card {
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: 100%;
+  aspect-ratio: auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 34px;
+  background: #f8f9f8;
+  box-shadow: 0 20px 55px rgba(25, 48, 36, 0.22);
+}
+.sim-form-panel {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 49%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    #f1f3f2 0%,
+    #f9faf9 35%,
+    #fff 74%,
+    #fff 100%
+  );
+}
+.sim-form-content {
+  width: min(350px, calc(100% - 36px));
+  margin-inline: auto;
+  /* padding: 24px 0; */
+  padding: 0;
+}
+.sim-logo {
+  display: block;
+  height: auto;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 53px;
+}
+.sim-heading {
+  color: #084e3e;
+  margin: 0 !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 2.7vw, 40px) !important;
+  line-height: 1.1 !important;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+.sim-heading span {
+  color: #db9c12;
+}
+.sim-subheading {
+  max-width: 390px;
+  margin: 17px 0 28px;
+  color: #7c8e8b;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.sim-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+.sim-input-wrap {
+  display: flex !important;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  height: 55px;
+  margin: 0 !important;
+  padding: 0 16px;
+  border: 1px solid #d1dfd9;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: none;
+  font-weight: 400 !important;
+}
+.sim-input-wrap:focus-within {
+  border-color: #159368;
+  box-shadow: 0 0 0 3px rgba(12, 132, 89, 0.1);
+}
+.sim-page .sim-input {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-size: 16px !important;
+  line-height: normal;
+  font-family: inherit;
+  color: #164d42;
+}
+.sim-input::placeholder {
+  color: #95a3a0;
+  opacity: 1;
+}
+.sim-page .sim-eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: 0 !important;
+  padding: 4px !important;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+  color: #77848e;
+  cursor: pointer;
+}
+.sim-page .sim-submit {
+  height: 53px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2px 0 0 !important;
+  padding: 0 12px !important;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #00523b, #079569) !important;
+  color: #fff;
+  font:
+    600 18px Arial,
+    Helvetica,
+    sans-serif !important;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+.sim-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.sim-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.sim-forgot {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  margin: 17px 7px 23px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sim-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-top: 20px;
+  border-top: 1px solid #d8e0dc;
+  color: #80908d;
+  font-size: 12px;
+}
+.sim-access :is(svg, .simatsama-fa, .simatsama-svg) {
+  color: #07513f;
+}
+.sim-art-panel {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 46.7%;
+  overflow: hidden;
+  background: #076047;
+}
+.sim-art-stage {
+  object-fit: cover;
+  object-position: 62% center;
+
+  /* Skala background panggung */
+  transform: scale(1.1);
+  transform-origin: center center;
+}
+/* Object 3D berdiri sebagai layer bebas, sehingga dapat melewati divider. */
+.sim-art-foreground {
+  position: absolute;
+  z-index: 5;
+  top: 10%;
+  bottom: 7%;
+  left: 50%;
+  right: -10%;
+  pointer-events: none;
+}
+/* Ilustrasi Arsip-Digital - Object 3D berdiri sebagai layer bebas, sehingga dapat melewati divider. */
+.sim-art-objects {
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1.05) translateX(-1.6%) translateY(0);
+  transform-origin: center center;
+}
+/* Path asli SVG berukuran 349x748. Pertahankan rasio tanpa melonjorkan bentuk. */
+.sim-divider {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 47%;
+  width: 28.7%;
+  pointer-events: none;
+}
+.sim-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #005240;
+}
+
+/* Zoom-safe: CSS viewport berubah ketika browser zoom. */
+.sim-medsos-icon {
+  display: block;
+  width: 113px;
+  height: 20px;
+  flex: 0 0 113px;
+  background-color: #07513f;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Desktop luas: card dan footer adalah satu kelompok di tengah.
+   Konten form dipusatkan di dalam panel, bukan berdasarkan margin-left
+   dari lebar viewport. */
+@media (min-width: 1101px) and (min-height: 550px),
+  (min-width: 768px) and (max-height: 650px) {
+  .sim-page {
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .sim-layout {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    padding: 12px 22px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+  }
+  .sim-card-shell {
+    flex: none;
+    width: min(1220px, calc((100dvh - 105px) * 1220 / 710), 100%);
+    margin-inline: auto;
+  }
+  .sim-card {
+    height: min(710px, calc(100dvh - 105px), calc((100vw - 44px) * 710 / 1220));
+    min-height: 0;
+    width: 100%;
+  }
+  .sim-form-content {
+    width: min(320px, calc(100% - 66px));
+    margin-inline: auto;
+  }
+  .sim-footer {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 22px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 22px;
+    z-index: 8;
+  }
+}
+
+/* Viewport desktop ekstra lebar (misalnya browser zoom 80% ke bawah):
+   gunakan ruang form yang tersedia tanpa mengubah lebar panel/divider. */
+@media (min-width: 1400px) and (min-height: 550px) {
+  .sim-form-content {
+    width: min(470px, calc(100% - 36px));
+    padding-left: 5%;
+    margin-inline: auto;
+  }
+  .sim-heading {
+    font-size: clamp(35px, 2.6vw, 42px) !important;
+  }
+  .sim-heading span {
+    white-space: nowrap;
+  }
+}
+.sim-logo {
+  margin-bottom: 33px;
+}
+
+/* Viewport lebih pendek: kurangi jarak antar elemen agar form tetap utuh. */
+@media (min-width: 1101px) and (min-height: 550px) and (max-height: 850px),
+  (min-width: 768px) and (max-height: 650px) {
+  .sim-logo {
+    margin-bottom: clamp(14px, 3vh, 53px);
+  }
+  .sim-heading {
+    font-size: clamp(28px, 2.5vw, 40px) !important;
+  }
+  .sim-subheading {
+    margin: 12px 0 16px;
+    font-size: 15px;
+  }
+  .sim-input-wrap {
+    height: 42px;
+  }
+  .sim-page .sim-submit {
+    height: 42px;
+  }
+  .sim-forgot {
+    margin-block: 11px 15px;
+  }
+  .sim-access {
+    padding-top: 12px;
+  }
+}
+
+/* Satu kolom untuk layar sempit atau tablet dengan ruang vertikal cukup. */
+@media (width < 768px), (max-width: 1100px) and (height > 650px) {
+  .sim-page {
+    --sim-mobile-art-height: clamp(260px, 72vw, 310px);
+  }
+  html:has(.sim-page),
+  body:has(.sim-page) {
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .sim-page {
+    height: auto !important;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: clip;
+    overflow-y: visible !important;
+  }
+  .sim-layout {
+    width: 100%;
+    max-width: 680px;
+    max-height: none !important;
+    min-height: auto;
+    margin: auto;
+    padding: 24px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .sim-card-shell {
+    width: min(520px, 100%);
+    margin-inline: auto;
+  }
+  .sim-card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 26px;
+    overflow: hidden;
+  }
+  /* Pada tablet dan ponsel, ilustrasi menjadi header kartu seperti referensi. */
+  .sim-art-panel {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 100%;
+    height: var(--sim-mobile-art-height);
+    overflow: hidden;
+    background: #07513f;
+  }
+  .sim-art-stage {
+    object-fit: cover;
+    object-position: 62% center;
+    transform: none;
+  }
+  .sim-form-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 2% auto 0;
+    flex: none;
+    min-height: 0;
+    padding: clamp(26px, 4vw, 38px) clamp(22px, 5vw, 42px);
+    background: linear-gradient(180deg, #fff 0%, #f5f7f6 100%);
+  }
+  .sim-form-content {
+    width: min(370px, 100%);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+  }
+  .sim-logo {
+    margin: 0 auto 14px;
+    max-width: 370px;
+  }
+  .sim-heading {
+    font-size: clamp(28px, 4.5vw, 38px) !important;
+  }
+  .sim-subheading {
+    margin: 8px 0 16px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .sim-form {
+    gap: 13px;
+  }
+  .sim-input-wrap {
+    height: 40px;
+  }
+  .sim-page .sim-submit {
+    height: 40px;
+  }
+  .sim-forgot {
+    margin: 14px 5px 18px;
+  }
+  .sim-access {
+    padding-top: 17px;
+  }
+  .sim-art-foreground {
+    position: absolute;
+    z-index: 2;
+    top: 3px;
+    right: 3px;
+    bottom: auto;
+    left: 3px;
+    height: var(--sim-mobile-art-height);
+    overflow: hidden;
+    border-radius: 22px 22px 0 0;
+    pointer-events: none;
+  }
+  .sim-art-objects {
+    object-fit: cover;
+    object-position: center 52%;
+    transform: none;
+  }
+  .sim-divider {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    top: calc(var(--sim-mobile-art-height) - 30px);
+    right: auto;
+    bottom: auto;
+    left: 0;
+    width: 56px;
+    height: 100cqw;
+    transform: translateY(56px) rotate(-90deg);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+  .sim-divider img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+  .sim-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 8px;
+    line-height: 1.45;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* Ponsel kecil atau viewport sangat sempit saat zoom diperbesar. */
+@media (max-width: 440px) {
+  .sim-page {
+    /* Lebar dalam kartu 336px pada viewport acuan 390px (padding 48px, border 6px).
+       Skala seluruh geometri header bersama, termasuk offset yang sengaja naik. */
+    --sim-mobile-art-unit: calc((100cqw - 6px) / 336);
+    --sim-mobile-art-height: calc(280.8 * var(--sim-mobile-art-unit));
+  }
+  .sim-card-shell {
+    container-type: inline-size;
+  }
+  .sim-card {
+    /* Header dan foreground (saudara kartu) memakai container yang sama. */
+    container-type: normal;
+  }
+  .sim-layout {
+    padding: 0 24px;
+    margin-top: 24px;
+  }
+  .sim-form-panel {
+    padding: 26px 18px 24px;
+  }
+  .sim-art-panel,
+  .sim-art-foreground {
+    height: var(--sim-mobile-art-height);
+  }
+  .sim-divider {
+    width: 48%;
+    height: calc(100cqw - 6px);
+    top: calc(var(--sim-mobile-art-height) - 30 * var(--sim-mobile-art-unit));
+    transform: translateY(calc(56 * var(--sim-mobile-art-unit))) rotate(-90deg);
+  }
+  .sim-divider img {
+    display: block;
+    width: 100%;
+    transform: scaleY(-1);
+    height: 100%;
+    object-fit: fill;
+  }
+  .sim-logo {
+    max-width: 100%;
+  }
+  .sim-heading {
+    font-size: clamp(25px, 6.5vw, 34px) !important;
+    letter-spacing: -0.8px;
+  }
+  .sim-form-content {
+    text-align: center;
+  }
+  .sim-input-wrap {
+    padding-inline: 13px;
+    gap: 10px;
+  }
+  .sim-input {
+    min-width: 0;
+  }
+  .sim-footer {
+    font-size: 12px;
+  }
+  .sim-art-stage {
+    object-fit: cover;
+    object-position: 62% center;
+
+    /* Skala background panggung */
+    transform: scale(1.1);
+    transform-origin: center center;
+  }
+  /* Pertahankan posisi ilustrasi di atas divider dengan proporsi acuan 390px. */
+  .sim-art-foreground {
+    top: calc(-20 * var(--sim-mobile-art-unit));
+    height: calc(
+      var(--sim-mobile-art-height) + 20 * var(--sim-mobile-art-unit)
+    );
+    overflow: visible;
+  }
+  /* Ilustrasi Arsip-Digital - Object 3D berdiri sebagai layer bebas, sehingga dapat melewati divider. */
+  .sim-art-objects {
+    object-fit: contain;
+    object-position: center;
+    transform: scale(1) translateX(-10%) translateY(-2%);
+    transform-origin: center center;
+  }
+}
+
+/* Tablet vertikal; viewport lebar dan pendek memakai dua kolom. */
+@media (min-width: 441px) and (max-width: 1100px) and (min-height: 550px) and (height > 650px),
+  (min-width: 441px) and (width < 768px) and (min-height: 550px) {
+  .sim-page {
+    /* Geometri header mengikuti lebar dalam kartu, seperti acuan HP 336px. */
+    --sim-mobile-art-unit: calc((100cqw - 6px) / 336);
+    --sim-mobile-art-height: calc(280.8 * var(--sim-mobile-art-unit));
+  }
+  .sim-layout {
+    max-width: none;
+    padding-inline: 24px;
+  }
+  .sim-card-shell {
+    container-type: inline-size;
+    width: min(100%, clamp(520px, 68vw, 748px));
+  }
+  .sim-card {
+    /* Foreground dan isi kartu memakai container pengukuran yang sama. */
+    container-type: normal;
+  }
+  .sim-art-foreground {
+    top: calc(-20 * var(--sim-mobile-art-unit));
+    height: calc(
+      var(--sim-mobile-art-height) + 20 * var(--sim-mobile-art-unit)
+    );
+  }
+  .sim-art-objects {
+    object-fit: contain;
+    object-position: center;
+    transform: translateX(-10%) translateY(-2%);
+  }
+  .sim-divider {
+    /* Rasio SVG asli 349:748, lalu diputar untuk membentang selebar kartu. */
+    width: calc((100cqw - 6px) * 349 / 748);
+    height: calc(100cqw - 6px);
+    top: calc(var(--sim-mobile-art-height) - 30 * var(--sim-mobile-art-unit));
+    transform: translateY(calc(56 * var(--sim-mobile-art-unit))) rotate(-90deg);
+  }
+  .sim-divider img {
+    object-fit: contain;
+    transform: scaleY(-1);
+  }
+  .sim-form-content {
+    width: min(500px, 100%);
+  }
+  .sim-logo {
+    max-width: 408px;
+  }
+  .sim-input-wrap,
+  .sim-page .sim-submit {
+    height: clamp(44px, 7cqw, 52px);
+  }
+}
+
+/* Perbaikan jarak atas-bawah form pada viewport zoom 110% */
+@media (min-width: 1101px) and (max-width: 1300px) and (min-height: 550px) and (max-height: 650px) {
+  .sim-layout {
+    padding-top: 20px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+  }
+  .sim-card-shell {
+    width: min(1220px, calc((100dvh - 115px) * 1220 / 710), 100%);
+  }
+  .sim-card {
+    height: min(710px, calc(100dvh - 115px));
+  }
+  .sim-form-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  /* Perkecil logo sedikit */
+  .sim-logo {
+    width: 94%;
+    margin-bottom: 10px;
+  }
+
+  /* Judul */
+  .sim-heading {
+    font-size: 32px !important;
+    line-height: 1.08 !important;
+  }
+
+  /* Deskripsi */
+  .sim-subheading {
+    margin: 8px 0 11px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* Form */
+  .sim-form {
+    gap: 9px;
+  }
+
+  .sim-input-wrap {
+    height: 43px;
+  }
+
+  .sim-page .sim-submit {
+    height: 43px;
+  }
+
+  /* Lupa password */
+  .sim-forgot {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+
+  /* Keterangan bagian bawah */
+  .sim-access {
+    padding-top: 10px;
+  }
+}
+
+/* Landscape/zoom: tinggi form menentukan card; scroll halaman menjaga akses keyboard. */
+@media (min-width: 768px) and (max-height: 650px) {
+  html:has(.sim-page),
+  body:has(.sim-page) {
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .sim-page {
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+  .sim-layout {
+    max-height: none !important;
+    padding: 20px 22px;
+  }
+  .sim-card-shell {
+    /* Rasio desktop tetap sama; batas tinggi minimum memberi ruang form
+       dan membiarkan halaman scroll, bukan menggeser ilustrasi saat zoom. */
+    width: min(
+      1220px,
+      calc(max(480px, calc(100dvh - 105px)) * 1220 / 710),
+      100%
+    );
+  }
+  .sim-card {
+    display: grid;
+    grid-template-columns: 49% 51%;
+    height: auto;
+    aspect-ratio: 1220 / 710;
+    min-height: 480px;
+  }
+  .sim-form-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    padding: 24px 0;
+  }
+  .sim-form-content {
+    width: min(320px, calc(100% - 48px));
+  }
+}
+
+/* Background utama khusus orientasi portrait */
+@media (orientation: portrait) {
+  .sim-background {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+
+    /* Tukar lebar dan tinggi sebelum diputar */
+    width: 100dvh;
+    height: 100vw;
+
+    /* Rotasi 90 derajat + balik kanan-kiri */
+    transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
+    transform-origin: center center;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+}

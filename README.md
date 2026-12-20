@@ -1,0 +1,79 @@
+# Arsip Digital
+
+Repository: [arsip_digital_remake](https://github.com/AhmadFauzi9/arsip_digital_remake).
+
+Pembuatan ulang SI-MATSAMA dengan frontend Next.js, JSX, dan Tailwind CSS.
+Backend direncanakan memakai Go dengan MySQL. Saat ini tersedia frontend login,
+dashboard, profil, aktivitas dan keamanan akun pratinjau, serta dokumentasi
+Docusaurus; backend belum dibuat.
+
+## Menjalankan frontend
+
+Gunakan Node.js 20.9 atau lebih baru dan pnpm 12.23.0:
+
+```powershell
+cd E:\xampp\htdocs\arsip_digital\frontend
+pnpm install
+pnpm dev
+```
+
+Buka http://localhost:3000/login. Halaman utama `/` mengarah ke `/login`.
+Isi form dengan teks contoh lalu tekan MASUK untuk membuka `/home`.
+Dashboard juga dapat dibuka langsung; belum ada autentikasi nyata.
+Jalankan `pnpm build` untuk build produksi dan `pnpm lint` untuk pemeriksaan kode.
+Frontend berjalan melalui Next.js, bukan langsung melalui Apache XAMPP.
+
+Jika port 3000 dipakai SI-MATSAMA sumber, jalankan proyek baru dengan
+`pnpm dev --hostname 127.0.0.1 --port 3100` lalu buka http://127.0.0.1:3100.
+Pratinjau pekerjaan akun saat ini memakai port 3100.
+
+## Dokumentasi
+
+Jalankan dari akar proyek `E:\xampp\htdocs\arsip_digital`:
+
+```powershell
+pnpm --dir documentation install --frozen-lockfile
+pnpm --dir documentation start
+```
+
+Buka http://localhost:3003. Dokumentasi utama berada di `documentation/docs/`:
+
+- [Mulai di sini](documentation/docs/01-mulai-di-sini.md)
+- [Menjalankan proyek](documentation/docs/02-menjalankan-proyek.md)
+- [Panduan login](documentation/docs/panduan-menu/01-login.md)
+- [Panduan dashboard](documentation/docs/panduan-menu/02-dashboard.md)
+- [Profil](documentation/docs/panduan-menu/03-profil.md),
+  [Aktivitas Akun](documentation/docs/panduan-menu/04-aktivitas-akun.md),
+  [Keamanan Akun dan Logout](documentation/docs/panduan-menu/05-keamanan-akun-dan-logout.md)
+- [Modular, MVC dan DRY](documentation/docs/pengembangan/01-arsitektur-modular.md)
+- [Aturan dokumentasi](documentation/docs/pengembangan/02-pola-dokumentasi.md)
+- [Riwayat perubahan](documentation/docs/catatan/01-riwayat-perubahan.md)
+
+Setiap perubahan wajib memperbarui dokumentasi terkait pada pekerjaan yang sama.
+Aturan tetap pengembangan dicatat di [AGENTS.md](AGENTS.md).
+
+## Struktur modular dengan MVC
+
+```text
+frontend/
+  public/              Logo, ilustrasi, ikon, font lokal
+  src/
+    app/               Routing dan layout Next.js
+    modules/auth/      Modul login: models, controllers, views dan index publik
+    modules/dashboard/ Isi dashboard dan data contoh
+    modules/shell/     Layout, sidebar, navbar dan interaksi navigasi
+    modules/account/   Profil, aktivitas, keamanan simulasi dan state akun bersama
+    components/ui/     Komponen UI bersama
+    styles/            CSS sumber yang mempertahankan tampilan
+    utils/             Pemetaan ikon lokal
+    hooks/             Hook bersama, termasuk pengelolaan URL foto sementara
+documentation/         Docusaurus: panduan, catatan teknis, bukti dan riwayat
+backend/               Disediakan untuk tahap Go berikutnya
+```
+
+## Acuan teknis
+
+Konfigurasi Next.js 14 mengikuti [panduan resmi versi 14](https://nextjs.org/docs/pages/guides/upgrading/version-14).
+Next.js **14.2.35** dan React/React DOM **18.3.1** disamakan dengan versi terpasang
+dan lockfile RADISTER di `E:\xampp\htdocs\radister\frontend`.
+Dependensi dikelola dengan pnpm dan dikunci di `frontend/pnpm-lock.yaml`.

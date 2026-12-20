@@ -1,0 +1,19 @@
+.account-page .account-preview-notice {
+  border-color: #b8d9ca;
+  background: #ecfdf5;
+  color: #075443;
+}
+.account-preview-qr {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  width: min(200px, 100%);
+  min-height: 200px;
+  padding: 20px;
+  border: 1px dashed #b8d9ca;
+  border-radius: var(--radius-inset);
+  background: #f8fafc;
+  color: #587084;
+  text-align: center;
+}
+.account-preview-qr .icon-mask { width: 44px; height: 44px; color: #075443; }

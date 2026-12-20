@@ -1,0 +1,31 @@
+/* Compact activity page: one card, one toolbar, consistent regular typography. */
+.account-page .activity-history{padding:0;overflow:hidden;border:1px solid #e3ebe6;border-radius:var(--radius-card);background:#fff;box-shadow:0 1px 3px #18304006}
+.activity-heading{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;gap:10px}
+.account-page .activity-heading h2{display:flex;align-items:center;gap:8px;margin:0;border:0;padding:0;font-size:13px;font-weight:600}
+.activity-heading h2 span{min-width:20px;padding:1px 6px;border-radius:6px;background:#edf4ef;color:#557266;font-size:10px;font-weight:500;text-align:center}
+.activity-preview{font-size:10px;color:#8b956f}
+.activity-toolbar{display:flex;align-items:center;gap:10px;padding:0 18px 14px}
+.account-page .activity-search{display:flex;align-items:center;gap:8px;flex:1;max-width:380px;min-width:120px;height:34px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:#f3f6f4;color:#87958e}
+.activity-search>svg{width:16px;height:16px;flex:0 0 16px}
+.account-page .activity-search input{display:block;width:100%;min-width:0;height:100%;padding:0;border:0;outline:none;background:transparent;box-shadow:none;font-family:inherit;font-size:12px;font-weight:400;line-height:1.4;color:#294b3c}
+.activity-search input::placeholder{color:#87958e;font-weight:400}
+.account-page .activity-search:focus-within{border-color:#9bcbb0;background:#fff;box-shadow:0 0 0 2px #0b8b5710}
+.account-page .activity-search input:focus-visible{outline:none!important;box-shadow:none;outline-offset:0}
+.activity-filters{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+.account-page .activity-filters select,.account-page .activity-pagination select{height:32px;max-width:160px;min-width:0;padding:0 28px 0 11px;border:1px solid #e5ece7;border-radius:10px;background-color:#fff;color:#587064;font-family:inherit;font-size:11px;font-weight:400;cursor:pointer;box-shadow:none}
+.account-page .activity-filters select:hover{background-color:#f5f9f6;border-color:#c9dcd0}
+.account-page .activity-reset{min-height:30px;margin:0;padding:4px 6px;border:0;background:transparent;color:#08734e;font-size:11px;font-weight:500}
+.account-page .activity-table-wrap{margin:0}
+.account-page .activity-table th{padding:9px 18px;border-bottom:1px solid #e9eeeb;background:#f8faf9;color:#839089;font-size:10px;font-weight:500;white-space:nowrap}
+.activity-zone{margin-left:4px;font-size:9px;font-weight:400;color:#98a39d}
+.account-page .activity-table td{height:46px;padding:10px 18px;border-bottom:1px solid #f0f3f1;font-size:12px;font-weight:400;color:#304a3d;vertical-align:middle}
+.activity-table tbody tr:last-child td{border-bottom:0}.activity-table tbody tr:hover{background:#f9fbfa}
+.activity-event{display:flex;align-items:center;gap:10px;min-width:190px}.activity-event>svg{width:16px;height:16px;flex:0 0 16px;color:#659780}.activity-event>span{font-size:12px;font-weight:400}
+.activity-table time{white-space:nowrap;font-size:11px;color:#819087;font-variant-numeric:tabular-nums}
+.activity-source{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:10px;color:#8c9891}.activity-source i{width:5px;height:5px;border-radius:50%;background:#afbab3}.activity-source.is-simulated{color:#55856b}.activity-source.is-simulated i{background:#5ba477}
+.activity-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-top:1px solid #edf2ee;font-size:10px;color:#8a968e}
+.activity-pagination>div,.activity-pagination nav{display:flex;align-items:center;gap:10px}.account-page .activity-pagination select{height:28px;width:58px;padding:0 6px;border-radius:8px;font-size:10px}
+.account-page .activity-pagination button{display:grid;place-items:center;min-width:28px;min-height:28px;padding:0;border:0;border-radius:8px;background:#f2f6f3;color:#557465;font-size:18px;font-weight:400}.account-page .activity-pagination button:disabled{opacity:.35}.activity-pagination nav>span{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.activity-empty{padding:30px 16px;text-align:center;color:#869b8e}.activity-empty>svg{width:24px;height:24px}.account-page .activity-empty p{margin:8px 0;font-size:12px;color:#87968c}.account-page .activity-empty button{min-height:28px;padding:4px 8px;border:0;background:#eef6f0;color:#08734e;font-size:11px;font-weight:400}
+.activity-about{margin:12px 2px 0;color:#8b9890;font-size:10px}.activity-about summary{width:fit-content;cursor:pointer}.account-page .activity-about p{max-width:650px;margin:7px 0 0;font-size:11px;color:#829087}
+@media(max-width:640px){.activity-heading{padding:13px 14px 10px}.activity-toolbar{flex-wrap:wrap;gap:8px;padding:0 14px 12px}.account-page .activity-search{flex:1 1 100%;max-width:none}.activity-filters{width:100%;margin-left:0}.account-page .activity-filters select{flex:1;max-width:none;width:0;padding-left:9px}.account-page .activity-table th,.account-page .activity-table td{padding-left:14px;padding-right:14px}.activity-pagination{padding:10px 14px;gap:8px}.activity-pagination>div,.activity-pagination nav{gap:7px}}
