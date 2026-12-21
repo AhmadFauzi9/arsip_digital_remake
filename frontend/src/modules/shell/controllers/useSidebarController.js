@@ -99,7 +99,7 @@ export default function useSidebarController() {
   };
   const handleNavigation = (event, item) => {
     navigate();
-    if (item.href !== "/home" && item.href !== "/dashboard") {
+    if (!["/home", "/dashboard", "/guru/data", "/guru/koordinator", "/guru/riwayat-penugasan", "/wali-kelas", "/guru/wali-kelas"].includes(item.href)) {
       event.preventDefault();
       showPreview(`${item.label} belum dibuat pada tahap frontend dashboard ini.`);
     }

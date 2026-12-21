@@ -3,6 +3,1107 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## 21 Desember 2026 - Kolom NIY di Riwayat Penugasan
+
+NIY dipindahkan dari bawah nama guru ke kolom tersendiri setelah Guru.
+Data tetap membaca identitas guru yang sama. Lebar kolom disesuaikan dengan
+gulir lokal pada ponsel; keadaan kosong mencakup delapan kolom tabel.
+
+## 21 Desember 2026 - Salin penugasan ke tahun aktif
+
+Riwayat Penugasan menyediakan checkbox per guru/tahun, pilihan halaman atau
+semua hasil filter, dan toolbar Salin ke Tahun Aktif. Pratinjau memisahkan wali
+kelas dan setiap jabatan agar dapat diteruskan sebagian. Tahun sumber harus satu
+dan lebih lama dari tahun aktif. Pemeriksaan menolak duplikat, guru nonaktif,
+sumber berubah, kelas/jabatan hilang dan konflik wali tanpa menimpa data tujuan.
+Semua pilihan divalidasi sebelum perubahan lintas provider diterapkan. Riwayat
+sumber tetap utuh, hasil langsung muncul pada menu penugasan dan Detail Guru.
+Data masih memori frontend; belum ada backend atau penguncian tahun.
+
+Verifikasi: lint/build frontend dan build Docusaurus berhasil. Planner diuji untuk
+salin sebagian/semua, multi-jabatan/multi-guru, guru nonaktif, tahun tidak valid,
+kelas terisi, guru sudah wali, duplikat, sumber/kelas/jabatan hilang dan input
+yang tidak termutasi. Uji browser mencakup Batal, tanpa pilihan, campuran tahun,
+tahun aktif, pilihan tiap penugasan, konflik tanpa penyimpanan, pengulangan,
+semua hasil lintas halaman, hasil terhubung di Wali Kelas/Koordinator, aktivasi
+2027/2028 lalu salin dari 2026/2027, sumber tetap utuh dan modal ponsel.
+
+## 21 Desember 2026 - Ringkasan jabatan, detail dan ekspor riwayat
+
+Tabel Riwayat Penugasan memakai lebar kolom tetap. Jabatan ditampilkan satu
+baris dengan ellipsis dan badge jumlah tambahan; daftar lengkap tersedia melalui
+klik ringkasan atau dropdown Aksi → Detail. Toolbar Ekspor mengunduh semua hasil
+filter ke Excel dengan nama jabatan lengkap. Data kosong menampilkan validasi.
+Katalog hak akses menambahkan tindakan Ekspor; izin masih prototipe. Perubahan
+penugasan tetap melalui Wali Kelas/Koordinator.
+
+Verifikasi: lint/build frontend dan build Docusaurus berhasil. Uji browser
+memastikan tinggi baris tetap ringkas, nama jabatan sangat panjang tidak
+melebarkan tabel, dua pemicu detail berfungsi, dan modal muat pada ponsel.
+File Excel hasil unduhan dibaca kembali: ekspor tanpa filter mencakup 16 baris
+data meskipun halaman hanya menampilkan 10; filter satu guru/tahun menghasilkan
+satu baris dengan jabatan lengkap. Hasil kosong membuka modal validasi.
+
+## 21 Desember 2026 - Contoh riwayat penugasan lintas tahun
+
+Ditambahkan fixture bersama berisi 16 pasangan guru/tahun pada 2024/2025 dan
+2025/2026: 12 relasi wali dan 9 relasi koordinator. Mencakup perpindahan kelas,
+beberapa jabatan untuk satu guru, beberapa guru untuk satu jabatan, dan guru
+yang hanya menjadi koordinator. Riwayat memakai relasi yang sama dengan menu
+penugasan; tahun aktif awal tetap kosong. Data hanya memori frontend.
+
+Pemeriksaan: lint dan build frontend serta build Docusaurus berhasil. Uji browser
+memastikan 16 baris, delapan per tahun, pencarian/reset, tahun aktif kosong,
+lebar halaman ponsel normal, serta perubahan wali tahun lama langsung terbaca
+di riwayat tanpa menghapus jabatan koordinator guru tersebut.
+
+## 21 Desember 2026 - Kolom akun guru nonaktif dikosongkan
+
+Tabel Data Guru mengosongkan sel Username dan Password saat akun nonaktif,
+termasuk tombol mata/reset. Kredensial contoh tetap tersimpan dan ditampilkan
+kembali setelah akun diaktifkan. Perubahan hanya pada tampilan tabel Data Guru.
+
+## 21 Desember 2026 - Aksi master kembali berupa tombol langsung
+
+Master Kelas memakai ikon Edit/Hapus dan Master Tahun Ajaran memakai
+Aktifkan/Edit/Hapus langsung pada kolom Aksi, melalui MasterRowActions bersama.
+Ini pengecualian aturan dropdown atas permintaan pengguna; menu lain tetap
+dropdown. Tooltip dan kondisi disabled/perlindungan tahun aktif dipertahankan.
+
+## 21 Desember 2026 - Warna header dan pilihan tabel dipisahkan
+
+Header dibuat hijau lebih tegas; baris terpilih lebih terang dan memiliki garis
+pemisah inset agar memilih banyak baris tidak menyatu dengan header. Seluruh
+palet header/zebra/hover/seleksi dipusatkan pada --table-* di design-tokens.css
+dan table-theme.css bersama. Palet khusus modul/master/akun/modal dibersihkan.
+Ukuran baris, kolom, fungsi checkbox dan warna status/error dipertahankan.
+Perubahan token yang sama berlaku pada seluruh tabel halaman dan modal.
+
+Chrome memeriksa header delapan halaman dan membuktikan perubahan token root
+langsung diikuti seluruh headernya. Token pilihan diperiksa pada Data Guru,
+Wali Kelas dan Koordinator; header modal Edit Terpilih mengikuti token yang sama.
+Header dan pilihan berbeda, pemisah terlihat tanpa mengubah tinggi baris,
+serta tabel ponsel tetap digulir lokal. Tidak ada pageerror.
+Bukti: [desktop](/evidence/teachers/table-selected-theme-desktop.png) dan
+[ponsel](/evidence/teachers/table-selected-theme-mobile.png).
+
+## 21 Desember 2026 - Fokus form seragam di seluruh aplikasi
+
+Fokus input, select dan textarea dipusatkan di design-tokens.css: border hijau
+tipis dan halo 3px lembut mengikuti contoh pencarian Data Guru. Pencarian,
+login dan unggah memakai ui-focus-shell untuk satu permukaan fokus tanpa kotak
+kedua di dalam. Aturan fokus field lama pada modul/modal dibersihkan, sedangkan
+indikator tombol, status invalid dan kontrol disabled tetap sesuai fungsinya.
+Token serta aturan pengembangan berikutnya dicatat pada AGENTS.md dan panduan
+token desain. Warna latar, ukuran dan radius kontrol tetap mengikuti tema.
+
+Chrome memeriksa 65 kontrol terlihat pada Data Guru, Wali Kelas, Koordinator,
+Riwayat Penugasan, Profil, Keamanan/Aktivitas Akun, Master Kelas/Tahun, Hak Akses,
+login dan form Tambah Guru. Border/halo terhitung sama tanpa garis kedua pada
+wrapper. Fokus invalid tetap merah, unggah mendapat halo pada pembungkus,
+efek hilang setelah blur, dan modal/pencarian ponsel tidak overflow.
+Tidak ada pageerror. Bukti: [form modal](/evidence/teachers/unified-focus-modal.png),
+[pencarian](/evidence/teachers/unified-focus-search.png) dan
+[ponsel](/evidence/teachers/unified-focus-mobile.png).
+
+## 21 Desember 2026 - Badge tahun aktif pada Detail Guru
+
+Tahun aktif di samping judul Penugasan diberi badge hijau lembut dengan teks
+hijau tua, radius token menu dan padding ringkas. Ikon informasi tetap di dekatnya.
+
+## 21 Desember 2026 - Kalimat informasi penugasan diperjelas
+
+InfoHint Detail Guru kini menjelaskan pengaturan jabatan dan koordinator
+melalui menu Koordinator, serta informasi yang mengikuti tahun ajaran aktif.
+Perubahan hanya redaksi, tanpa mengubah perilaku penugasan.
+
+## 21 Desember 2026 - Judul penugasan dan jarak panah dropdown
+
+Tahun aktif dirapatkan ke judul Penugasan Tahun Aktif. InfoHint menjelaskan
+pengaturan wali melalui Wali Kelas dan jabatan melalui Koordinator, tanpa link
+atau pilihan tahun di modal. Semua select tunggal memakai indikator panah SVG
+bersama dengan inset kanan 12px dan ruang teks 34px melalui design-tokens.css.
+Aturan mencakup filter, jumlah baris, form halaman dan modal; select multiple/
+listbox dikecualikan, mode forced-colors tetap memakai indikator native.
+
+Chrome memeriksa style panah/ruang teks pada Data Guru, Wali Kelas, Koordinator,
+Riwayat Penugasan, Profil, Aktivitas Akun, Master Kelas/Tahun dan Hak Akses,
+termasuk select dalam modal. Kesembilan halaman tetap dalam lebar layar 390px.
+Tahun berdampingan dengan judul pada desktop/ponsel dan InfoHint menjelaskan
+kedua menu pengaturan. Pilihan select tetap bekerja; tidak ada pageerror.
+Bukti: [judul dan tahun](/evidence/teachers/detail-assignment-heading-inline.png).
+
+## 21 Desember 2026 - Detail Guru ringkas dan Riwayat Penugasan terpisah
+
+Tombol Kelola Wali Kelas/Koordinator dan pilihan tahun di Detail Guru dihapus.
+Detail kini menampilkan penugasan tahun aktif dengan label tahun berupa teks.
+Menu Riwayat Penugasan ditambahkan di kelompok Data Guru, navbar search dan
+katalog akses Lihat. Tabel hanya baca mengelompokkan guru/tahun, dengan filter
+tahun, pencarian, dan jumlah baris atas/bawah tersinkron. Tidak ada log edit
+atau snapshot identitas; data mengikuti penugasan per tahun yang masih tersedia.
+
+Panduan: [Riwayat Penugasan](../panduan-menu/13-riwayat-penugasan.md).
+
+Chrome memeriksa Detail Guru tanpa link/pilihan tahun dan hanya tahun aktif,
+halaman riwayat kosong/terisi, pengelompokan guru/tahun, filter tahun/pencarian,
+sinkronisasi jumlah baris, navigasi sidebar/navbar serta lebar ponsel normal.
+Tidak ada pageerror. Bukti: [detail](/evidence/teachers/detail-active-assignments.png),
+[riwayat desktop](/evidence/teachers/assignment-history-desktop.png) dan
+[riwayat ponsel](/evidence/teachers/assignment-history-mobile.png).
+
+## 21 Desember 2026 - Susunan modal Wali Kelas mengikuti referensi
+
+Kelas/tahun dipindahkan ke subjudul header. Isi dimulai dari Pilih Wali Kelas,
+lalu kartu guru terpilih dengan avatar/nama dan identitas dua kolom di bawah
+pemisah. FormDialog mendapat subtitle opsional; modal lain tanpa subtitle tetap
+memakai header semula. Warna terang/hijau, radius token dan gaya kontrol aplikasi
+dipertahankan. Tidak ada perubahan aturan atau penyimpanan penugasan.
+
+Chrome memeriksa subjudul, avatar/nama/identitas mengikuti pilihan guru,
+identitas dua kolom pada ponsel tanpa overflow, dan simpan tetap kelas asal.
+Tidak ada pageerror. Bukti: [desktop](/evidence/wali-edit-reference-layout-desktop.png)
+dan [ponsel](/evidence/wali-edit-reference-layout-mobile.png).
+
+## 21 Desember 2026 - Edit Guru tanpa Email
+
+Email juga dihapus dari form Edit Guru dan kolom Edit Guru Terpilih melalui
+konfigurasi field bersama. Tambah/Edit kembali memakai daftar field yang sama.
+Nilai email lama tetap dipertahankan saat simpan; impor/ekspor dan detail tidak
+diubah.
+
+## 21 Desember 2026 - Tambah Guru tanpa Email
+
+Isian Email dihapus khusus dari modal Tambah Guru melalui konfigurasi
+TEACHER_CREATE_FIELDS. Edit tunggal/massal, detail serta format impor/ekspor
+tetap memakai field yang sudah ada. Penugasan awal tidak berubah.
+
+## 21 Desember 2026 - Ikon informasi Penugasan Awal dirapatkan
+
+Ikon i diposisikan sejajar judul Penugasan Awal di kanan, tanpa mengambil baris
+tersendiri. Area klik informasi terpisah dari summary agar tidak menutup/membuka
+bagian penugasan. CSS summary dibatasi ke disclosure utama sehingga tidak
+mengubah ukuran tombol InfoHint.
+
+## 21 Desember 2026 - Kolom akun Wali Kelas mengikuti Data Guru
+
+TeacherAccountCells menyatukan tampilan Username/Password di Data Guru dan
+Wali Kelas. Keduanya memakai akun guru yang sama melalui teacherId. Guru aktif
+menampilkan username yang sama, akun nonaktif mengosongkan kedua sel/kontrol
+sandi, dan kelas tanpa wali memakai —. Akun wali terpisah tidak dibuat.
+
+## 21 Desember 2026 - Penugasan awal saat Tambah/Impor Guru
+
+Tambah Guru memiliki bagian Penugasan Awal opsional: tahun, kelas wali dan
+beberapa jabatan/koordinator. Impor memakai Data Guru dan Penugasan Awal yang
+dihubungkan Kode Guru, dengan lembar Referensi/Petunjuk. File biodata lama
+tetap diterima. Seluruh biodata/penugasan diperiksa sebelum commit bersama;
+kelas terisi tidak ditimpa dan validasi gagal tidak menyimpan sebagian.
+
+Detail Guru menampilkan hubungan wali/koordinator per tahun serta tautan kelola.
+Edit Guru tetap biodata; penugasan selanjutnya melalui menu masing-masing.
+Komponen multiselect dipakai bersama form awal dan bulk Koordinator. Aturan,
+struktur dan batas prototipe: [Penugasan awal guru](../frontend/13-penugasan-awal-guru.md).
+
+Chrome memeriksa tambah manual dengan/tanpa penugasan, Batal tanpa mutasi/ID,
+jabatan custom dari katalog, detail per tahun dan tautan Kelola. Template baru,
+impor lama tanpa kode, impor beberapa guru/tahun, satu koordinator beberapa guru,
+bentrok kelas tanpa partial save, koordinator berulang dan kode tidak dikenal
+telah diperiksa. Perubahan wali/rename jabatan dari menu masing-masing langsung
+tercermin di detail. Bulk Koordinator tetap menyimpan dan menolak pilihan guru
+ganda. Form ponsel tidak melebar keluar layar. Lint dan build frontend serta
+build Docusaurus berhasil.
+
+Bukti: [Tambah desktop](/evidence/teachers/initial-assignments-create-desktop.png),
+[Tambah ponsel](/evidence/teachers/initial-assignments-create-mobile.png) dan
+[Detail per tahun](/evidence/teachers/initial-assignments-detail.png).
+
+## 21 Desember 2026 - Modal Edit Wali Kelas dipadatkan
+
+Lebar modal menjadi 520px. Kelas/tahun dikelompokkan pada panel informasi
+hijau lembut di atas pilihan wali. NIP/NIY dan nomor HP hanya muncul sesudah
+guru dipilih, dengan pemisah tipis. Tidak ada lagi ruang identitas kosong
+sebelum memilih guru; informasi tetap berupa teks, bukan input disabled.
+
+## 21 Desember 2026 - Informasi tetap form edit menjadi teks
+
+Kelas, tahun, NIP/NIY dan nomor HP pada Edit Wali Kelas serta tahun pada form
+Koordinator kini tampil sebagai label/nilai teks melalui StaticField bersama.
+Kotak input disabled untuk informasi tetap dihapus. Identitas tetap mengikuti
+guru pilihan dan target simpan tetap kelas dari baris asal. Aturan ini juga
+dicatat pada AGENTS.md untuk pengembangan berikutnya.
+
+Chrome memeriksa empat informasi Wali Kelas tanpa input, identitas yang
+mengikuti pilihan guru, simpan tetap pada kelas asal, tahun Koordinator berupa
+teks dan nama tetap editable. Modal ponsel tidak melebar keluar layar.
+Bukti: [desktop](/evidence/wali-edit-static-desktop.png) dan
+[ponsel](/evidence/wali-edit-static-mobile.png).
+
+## 21 Desember 2026 - Edit Wali Kelas dan kontrol terkunci
+
+Aksi Edit pada kelas kosong/terisi selalu membuka Edit Wali Kelas. Kelas dan
+tahun terkunci; penyimpanan memakai kelas dari baris asal. Dropdown pemindah
+kelas/cabang Tambah lama dihapus. ClearableInput readonly kini disabled native,
+tidak menerima klik/fokus Tab atau kursor teks. Aturan cursor disabled berlaku
+global untuk input/select/textarea; AGENTS.md menetapkannya untuk form berikutnya.
+
+Chrome memeriksa judul Edit pada kelas kosong/terisi, penyimpanan/penggantian
+wali tetap pada baris asal, empat isian terkunci tanpa fokus klik/program,
+serta tahun Koordinator terkunci sementara nama tetap dapat diedit.
+Tidak ada pageerror. Lint frontend berhasil.
+
+## 21 Desember 2026 - Nama Koordinator dapat diedit pada penugasan
+
+Form Edit Penugasan menampilkan input Nama Koordinator yang dapat diubah.
+Validasi nama wajib/200 karakter/duplikat dipakai bersama dengan Tambah.
+Nama dan pilihan guru disimpan setelah seluruh rencana valid. ID jabatan tetap,
+sehingga pergantian nama berlaku lintas tahun tanpa memutus penugasan lama.
+Jabatan kosong boleh diganti namanya tanpa wajib menambahkan guru.
+
+Chrome memeriksa rename/normalisasi spasi, duplikat yang menahan perubahan
+nama dan guru, Batal, penugasan pada dua tahun tetap terhubung, serta rename
+jabatan kosong. Tidak ada pageerror.
+
+## 21 Desember 2026 - Lebar kolom edit Koordinator
+
+Kolom penugasan diperkecil dengan pilihan Tambah guru maksimal 320px. Nama
+jabatan mendapat ruang tersisa dan tetap satu baris. Jika tabel melebihi layar,
+area gulir modal menampungnya tanpa memotong nama.
+
+## 21 Desember 2026 - Modal edit Koordinator lebih ringkas
+
+Teks Belum ditugaskan dihapus dari modal Edit Koordinator Terpilih. Jika belum
+ada guru yang dipilih, area nama dibiarkan kosong; pilihan Tambah guru tetap ada.
+
+## 21 Desember 2026 - Edit beberapa Koordinator Terpilih
+
+Edit toolbar menerima minimal satu jabatan, termasuk lintas halaman. Beberapa
+pilihan membuka tabel penugasan lebar, satu jabatan per baris, dengan pilihan
+tambah guru dan tombol lepas per nama. Guru dapat mengisi beberapa jabatan;
+opsi nonaktif/duplikat dalam baris ditahan. Simpan Semua memakai validasi/mutasi
+batch atomik yang sama dengan provider. Kosongkan guru untuk melepas penugasan
+tahun ini; jabatan lain/tahun lain tetap tersedia. Satu pilihan dan Edit baris
+tetap memakai form tunggal.
+
+Chrome memeriksa syarat pilihan, banyak jabatan/guru, Batal, simpan dan pelepasan,
+isolasi tahun, pilihan lintas halaman, serta modal 390px tanpa overflow halaman.
+Tidak ada pageerror. Bukti: [desktop](/evidence/coordinator-bulk-edit-desktop.png)
+dan [ponsel](/evidence/coordinator-bulk-edit-mobile.png).
+
+## 21 Desember 2026 - Aksi Wali Kelas kembali memakai Edit
+
+Item Tambah pada dropdown Aksi Wali Kelas diganti menjadi Edit dengan ikon pena.
+Perilaku form tetap: mengatur wali pada kelas kosong atau mengganti wali pada
+kelas terisi. Toolbar tetap tanpa tombol Tambah.
+
+## 21 Desember 2026 - Layout tabel untuk Edit Guru Terpilih
+
+Dropdown pemilih guru diganti tabel input, mengikuti pola bulk edit Arsip Ijazah
+SI-MATSAMA yang dibaca dari sumber WSL. Modal lebar, satu guru per baris,
+header tabel tetap saat digulir, area gulir lokal dan footer Simpan Semua/Batal.
+Field input dipakai bersama dengan form tunggal. Validasi atomik dipertahankan;
+baris bermasalah ditandai tanpa menghilangkan draft.
+
+Chrome memeriksa sepuluh baris/delapan kolom, perubahan beberapa guru,
+validasi NIP duplikat dan draft tetap, penandaan baris gagal, gulir lokal serta
+modal 390px tanpa overflow halaman. Tidak ada pageerror.
+Bukti: [desktop](/evidence/teachers/edit-selected-table-desktop.png) dan
+[ponsel](/evidence/teachers/edit-selected-table-mobile.png).
+
+## 21 Desember 2026 - Data Guru tanpa kolom Jabatan
+
+Kolom Jabatan, pilihan jabatan pada tambah/edit tunggal/massal dan informasi
+Jabatan pada detail dihapus. Placeholder dan pencarian hanya memakai identitas
+guru/akun. Template impor dan ekspor juga tidak lagi memuat Jabatan; kolom lama
+diabaikan. Penugasan tetap melalui Koordinator dan Wali Kelas, tanpa menghapus
+hubungan penugasan yang sudah ada. CSS dan handler pilihan jabatan dibersihkan.
+
+## 21 Desember 2026 - Warna header tabel Data Guru
+
+Warna dasar header data-table disamakan dengan Wali Kelas, Koordinator dan
+master: latar hijau muda #e7f3ec dan teks hijau tua #11624d. Ukuran teks,
+padding, kolom dan fungsi tabel dipertahankan.
+
+## 21 Desember 2026 - Edit Guru Terpilih menerima beberapa guru
+
+Batas tepat satu guru pada Edit Terpilih dihapus. Beberapa pilihan membuka
+form bersama dengan selector guru dan Simpan Semua. Isian bertahan saat berpindah
+guru; validasi seluruh hasil akhir mendahului satu pembaruan state. Kesalahan
+mengarahkan ke guru bermasalah, tanpa menyimpan sebagian. Batal membuang seluruh
+draft; satu pilihan dan aksi Edit per baris tetap memakai form tunggal.
+
+Chrome memeriksa dua guru, pilih semua sepuluh guru, pilihan lintas halaman,
+draft bertahan saat berpindah, pembatalan, penolakan duplikat tanpa simpan
+sebagian, pertukaran NIP yang hasilnya unik, dan status akun tetap. Modal 390px
+tidak melebar keluar layar. Edit tunggal tetap berjalan dan tidak ada pageerror.
+Lint dan build frontend serta build dokumentasi berhasil.
+
+## 21 Desember 2026 - Dropdown Aksi untuk seluruh tabel
+
+Wali Kelas, Koordinator, Master Kelas dan Master Tahun Ajaran kini memakai
+RowActionMenu bersama seperti Data Guru. Wali Kelas berisi Tambah/Hapus;
+Koordinator dan Master Kelas Edit/Hapus; Master Tahun Edit/Aktifkan/Hapus.
+Perilaku penugasan, validasi, konfirmasi dan editor tetap mengikuti fitur.
+Simpan/Batal editor tahun tetap kontrol form langsung. Komponen ikon aksi
+langsung yang sudah tidak dipakai dihapus. AGENTS.md menetapkan dropdown ini
+sebagai acuan menu berikutnya.
+
+Chrome memeriksa isi dropdown pada kelima halaman, navigasi End/Escape dan
+pengembalian fokus, pembukaan form/detail/editor, validasi hapus kelas kosong,
+serta posisi menu pada layar 390px. Tidak ada pageerror. Lint dan build frontend
+serta build Docusaurus berhasil.
+
+## 21 Desember 2026 - Penugasan Wali Kelas dari aksi baris
+
+Tombol Tambah di toolbar Wali Kelas dihapus. Ikon Edit pada kolom Aksi diganti
+Tambah (+), dengan tooltip Tambah penugasan. Form tetap mengikuti kelas/tahun
+baris tersebut; kelas terisi dapat diganti walinya. Toolbar Edit massal,
+Impor, Ekspor dan Hapus dipertahankan. Ikon Edit pada menu lain tetap sama.
+
+Chrome memeriksa urutan toolbar tanpa Tambah, ikon + membuka form, penyimpanan
+wali dan pembukaan ulang kelas terisi, serta tooltip Edit Koordinator tetap.
+Tidak ada pageerror. Lint frontend dan build dokumentasi berhasil.
+
+## 21 Desember 2026 - Tambah Koordinator sebagai input jabatan
+
+Tombol Tambah pada toolbar Koordinator kini membuka form Nama Koordinator,
+contohnya Koordinator BP/BK 2. Simpan menambahkan jabatan kosong ke katalog
+lintas tahun, tanpa memilih atau menugaskan guru. Edit pada baris tetap untuk
+pengaturan guru. Validasi menolak nama kosong, terlalu panjang dan duplikat,
+termasuk padanan awalan Koord./Koordinator. Jabatan baru langsung terlihat dan
+ikut dalam template; perubahan tetap sementara di frontend.
+
+Pemeriksaan Chrome: form hanya berisi satu input, nama duplikat ditolak,
+jabatan baru belum ditugaskan, dan Edit dapat menghubungkannya ke guru.
+Modal pada lebar 390px tidak melampaui layar; tidak ada pageerror.
+Lint, build frontend dan build dokumentasi berhasil.
+Bukti: [form tambah pada ponsel](/evidence/coordinator-add-role-mobile.png).
+
+## 21 Desember 2026 - Ringkasan guru pada tabel Koordinator
+
+Tabel menampilkan satu nama dengan badge +N guru. Nama panjang memakai elipsis,
+dan jumlah guru tidak menambah tinggi baris. Klik badge membuka daftar nama
+lengkap/NIP pada modal, dengan pintasan Atur Penugasan. Lebar kolom dibatasi;
+data penugasan dan ekspor tetap lengkap. Komponen identitas guru dipakai ulang
+pada ringkasan dan modal.
+
+Chrome memeriksa satu/enam guru dengan tinggi baris sama, badge +5, nama panjang
+berelipsis, daftar lengkap nama/NIP, keyboard/pengembalian fokus dan pintasan
+ke form. Ekspor tetap berisi keenam guru. Modal ponsel tidak melebar keluar
+viewport. Bukti: [ringkasan](/evidence/coordinator-summary-desktop.png) dan
+[daftar guru ponsel](/evidence/coordinator-members-mobile.png).
+
+## 21 Desember 2026 - Koordinator berdasarkan jabatan dan guru
+
+Alur diubah menjadi katalog 30 jabatan unik dari Excel, dengan penugasan awal
+kosong seperti daftar kelas Wali Kelas. Pengguna memilih satu atau beberapa
+guru dari Data Guru untuk jabatan/tahun tertentu; satu guru boleh memegang
+beberapa jabatan. Identitas mengikuti ID guru, tanpa pencocokan nama Excel.
+Perubahan/hapus Data Guru ikut tercermin; guru nonaktif tidak menerima tugas baru.
+
+Edit mengatur centang guru. Hapus hanya melepas penugasan dan mempertahankan
+jabatan/tahun lain. Filter serta template/impor/ekspor diubah ke alur ini.
+Template memakai Jabatan/Tahun Ajaran/Username; JP/Sumber tidak menjadi isian.
+Referensi Master Tahun mengikuti penugasan aktual, bukan daftar jabatan kosong.
+
+Chrome memeriksa katalog kosong, beberapa guru pada satu jabatan/satu guru pada
+beberapa jabatan, draft saat pencarian, guru nonaktif, isolasi tahun, Hapus
+Batal/OK dengan katalog tetap, serta sinkron jumlah baris. Perubahan nama/status
+dan penghapusan Data Guru terbukti mengikuti ID, termasuk pelepasan referensi
+tahun. Template 30 jabatan, impor invalid/valid/duplikat dan ekspor satu baris
+per guru diverifikasi. Bukti desktop/ponsel/form diperbarui.
+
+## 21 Desember 2026 - Tabel Koordinator lebih ringkas
+
+Kolom JP WKM dan Sumber dihapus dari tabel Koordinator. Kolom yang tersisa:
+checkbox, No, Nama, Jabatan dan Aksi. Lebar minimum dan colspan kosong
+disesuaikan. Data JP/Sumber pada state, form, filter dan Excel dipertahankan.
+
+## 21 Desember 2026 - Halaman Koordinator dari Excel organisasi
+
+Menu Koordinator dibuka di `/guru/koordinator`, dengan 50 penugasan dari lembar
+Data Guru Jabatan & Koordinator (A6:E55) tahun 2026/2027. Filter awal memuat
+26 penugasan koordinator; seluruh jabatan dapat ditampilkan. Nama/jabatan/sumber
+dipertahankan sesuai sumber utama; tujuh JP kosong tidak diubah menjadi nol.
+Perbedaan dengan lembar struktur lain dicatat pada panduan dan ikon informasi.
+
+Tersedia filter, jumlah baris atas/bawah, checkbox, CRUD, template/impor/ekspor
+lokal serta modal validasi/konfirmasi. Toolbar dan token mengikuti aplikasi.
+Tahun yang digunakan organisasi dilindungi dari edit identitas/hapus pada Master.
+State sementara melalui provider; nama belum dihubungkan ke akun contoh Guru.
+EditDeleteActions dipakai bersama Wali Kelas untuk mencegah duplikasi UI.
+
+Pemeriksaan Chrome: filter/urutan, jumlah baris, CRUD, penugasan ganda,
+JP kosong/nol, tahun lain, navigasi internal, ekspor seluruh 50 baris, template
+dan impor sumber/duplikat/invalid/valid. Proteksi edit/hapus tahun organisasi
+diuji setelah tahun lain diaktifkan; menghapus seluruh penugasan melepas
+referensinya. Regresi tombol Wali Kelas serta tampilan/form ponsel diperiksa
+tanpa pageerror. Snapshot diverifikasi terhadap semua baris Excel dan SHA256.
+Lint dan build frontend berhasil. Workbook asli tidak diubah.
+
+Bukti: [desktop](/evidence/coordinator-desktop.png),
+[ponsel](/evidence/coordinator-mobile.png),
+[form ponsel](/evidence/coordinator-form-mobile.png).
+
+## 21 Desember 2026 - Pilihan jumlah baris di bawah tabel
+
+Tabel Data Guru dan Wali Kelas menampilkan pilihan jumlah baris di footer,
+identik dengan pemilih di atas. PageSizeSelect dipakai ulang oleh toolbar dan
+Pagination, dengan state/opsi/handler yang sama. Nilai tersinkron dua arah dan
+perubahan ukuran halaman kembali ke halaman pertama. Aktivitas Akun sudah
+memiliki pemilih di footer. Aturan ini juga berlaku pada tabel berhalaman baru.
+
+## 21 Desember 2026 - Jarak label ke input lebih rapat
+
+Jarak vertikal label ke input diperkecil menjadi 4px melalui `--label-gap`
+di design-tokens.css. Form halaman dan modal memakai token yang sama,
+termasuk Profil, Master, Data Guru/Wali Kelas dan pemilih file Wali Kelas.
+Jarak antarfield dan margin kiri label yang diatur pengguna dipertahankan.
+
+## 21 Desember 2026 - Jarak kiri label input
+
+Teks label diberi jarak kiri 4px melalui token `--label-inset`. Aturan berlaku
+pada field halaman dan modal, termasuk ClearableInput serta password.
+Jarak hanya diterapkan pada teks label; posisi, lebar dan teks kontrol tetap.
+
+## 21 Desember 2026 - Label input lebih kecil
+
+Label form pada halaman dan modal diseragamkan ke 11px melalui token
+`--font-size-label` di design-tokens.css. Aturan tema modal yang sebelumnya
+menyamakan label dengan teks isi kini diberi ukuran label tersendiri.
+Ukuran nilai input, placeholder, judul dan tombol dipertahankan.
+
+## 21 Desember 2026 - Aksi Wali Kelas menjadi Edit dan Hapus
+
+Kolom Aksi Wali Kelas memakai dua ikon langsung Edit dan Hapus dengan tooltip,
+menggantikan dropdown Detail/Edit/Status/Hapus. Edit membuka form penugasan;
+Hapus tetap memerlukan konfirmasi dan hanya melepas penugasan kelas/tahun.
+Kelas kosong dapat ditugaskan melalui Edit; Hapus pada kelas kosong atau aksi
+tanpa tahun membuka validasi. Ikon mata/reset pada kolom password dipertahankan.
+
+## 21 Desember 2026 - Hapus pintasan penugasan pada Data Guru
+
+Tombol Penugasan Wali Kelas dihapus dari toolbar Data Guru. Toolbar kini hanya
+Tambah, Edit, Impor, Ekspor dan Hapus. Pengelolaan penugasan melalui halaman
+Wali Kelas; informasi penugasan pada detail guru tetap mengikuti data bersama.
+
+## 21 Desember 2026 - Radius input bersama
+
+Token `--radius-input: 12px` ditambahkan pada design-tokens.css, terpisah dari
+radius tombol. Input, select, textarea dan pembungkus pencarian diselaraskan,
+termasuk form/modal guru, wali kelas dan master, Profil/Keamanan/Lupa Password,
+Aktivitas, Hak Akses, navbar dan pembungkus login. Angka 8/10/12px pada kontrol
+terkait diganti token. Dasar kontrol baru berlaku juga pada portal modal.
+Radius kartu, tombol, checkbox/radio dan bentuk lain tetap mengikuti tokennya.
+
+## 21 Desember 2026 - Koreksi Tambah pertama dan Hapus terakhir
+
+Urutan standar menjadi Tambah, Edit, Impor, Ekspor, aksi khusus, lalu Hapus.
+Tambah Guru dipindahkan dari header ke awal toolbar agar selaras dengan Wali
+Kelas. Hapus selalu terakhir, termasuk setelah Penugasan Wali Kelas pada Data
+Guru. Urutan diatur terpusat; aturan AGENTS.md dan panduan diperbarui.
+Semua tombol tetap aktif dengan validasi saat syarat belum terpenuhi.
+
+## 21 Desember 2026 - Urutan toolbar seragam
+
+Urutan toolbar aplikasi ditetapkan menjadi Tambah, Edit, Hapus, Impor, Ekspor,
+lalu aksi khusus. ActionToolbar mengurutkan aksi terpusat tanpa mengubah array
+pemanggil, sehingga Data Guru, Wali Kelas dan menu berikutnya memakai aturan
+yang sama. Aksi yang tidak tersedia dilewati. Tambah Guru tetap di header.
+Aturan tetap dicatat pada AGENTS.md dan panduan toolbar bersama; validasi klik
+dan seluruh tombol yang tetap aktif dipertahankan.
+
+## 21 Desember 2026 - Toolbar aktif dengan validasi klik
+
+Seluruh tombol toolbar Wali Kelas tetap aktif. Controller memeriksa tahun,
+pilihan kelas, keberadaan penugasan, kelas yang masih kosong dan target ekspor
+saat diklik. Syarat yang belum terpenuhi membuka modal validasi tanpa meneruskan
+aksi atau mengubah data. Standar toolbar bersama diperbarui untuk menu berikutnya;
+Data Guru sudah memakai tombol aktif dengan validasi pilihan.
+
+## 21 Desember 2026 - Kolom jumlah siswa Wali Kelas
+
+Kolom Jumlah Siswa ditambahkan setelah Kelas, rata tengah mengikuti tabel.
+Nilai masih **—** karena belum ada sumber Data Siswa per kelas/tahun;
+penjelasannya ada di ikon i pada header. Model memakai null untuk membedakan
+hitungan yang belum tersedia dari nol. Format Excel tetap mengikuti sumber.
+Lebar minimum tabel dan colspan kondisi kosong disesuaikan.
+
+## 21 Desember 2026 - Filter SI-MATSAMA dan acuan toolbar aplikasi
+
+Filter Wali Kelas mengikuti sumber SI-MATSAMA: jumlah baris 10/25/50/100,
+urutan kelas/nama, tingkat, bagian, tahun ajaran dan pencarian. Filter status
+dan ringkasan lama dilepas. Toolbar berisi Edit Terpilih, Tambah Penugasan,
+Hapus Terpilih, Impor dan Ekspor; template berada pada modal impor.
+
+Desain toolbar Data Guru dijadikan ActionToolbar bersama dan dipakai kedua
+halaman: ikon solid 16px, grup hijau, tooltip, hover berwarna serta disabled.
+Modal edit/hapus massal dan Excel berfungsi pada data sementara. Perubahan
+massal divalidasi sekaligus; penugasan tahun lain dan akun guru dipertahankan.
+Impor memakai username dan menolak wali berbeda, kelas/guru duplikat,
+guru nonaktif serta tahun berbeda. Ekspor mengikuti enam kolom sumber.
+
+Chrome memeriksa filter tingkat/bagian, checkbox parsial/semua, validasi guru
+ganda, simpan/tukar wali massal, hapus Batal/konfirmasi, isolasi tahun, impor
+invalid/valid, template dan isi unduhan Excel. Tampilan desktop/ponsel serta
+modal ponsel diperiksa tanpa overflow halaman. Acuan sumber dibaca dari kode
+WSL; belum dilakukan perbandingan visual langsung dengan aplikasi sumber.
+Data tetap hanya di memori frontend; backend tidak ditambahkan.
+
+Bukti: [desktop](/evidence/wali-kelas-toolbar-desktop.png),
+[ponsel](/evidence/wali-kelas-toolbar-mobile.png),
+[modal edit ponsel](/evidence/wali-kelas-bulk-mobile.png).
+Lihat [standar toolbar](../frontend/11-toolbar-bersama.md).
+
+## 21 Desember 2026 - Kolom akun dan dropdown aksi Wali Kelas
+
+Kolom Status dihapus, diganti Username dan Password dari akun guru bersama.
+Sel password memakai komponen bersama Data Guru dengan mata dan reset contoh.
+Dropdown aksi mengikuti Data Guru: Detail, Edit, Nonaktifkan/Aktifkan, Hapus.
+Hapus tetap hanya melepas penugasan. Mutasi dan dialog akun dibagikan agar
+status/sandi tetap sinkron antarhalaman. Filter penugasan tetap tersedia.
+
+Chrome memeriksa kolom baru/tanpa Status, mata, reset Batal/konfirmasi,
+Nonaktifkan/Aktifkan dan sinkronisasi sandi ke Data Guru. Dropdown Detail/Edit/
+Hapus diuji pada ponsel; hapus tetap hanya penugasan, akun guru tetap tersedia.
+Pencarian username bekerja. Alur utama tanpa pageerror. Bukti desktop Wali
+diperbarui dan [aksi ponsel](/evidence/wali-kelas-account-mobile.png) ditambahkan.
+
+## 21 Desember 2026 - Form Profil mengikuti lebar panel
+
+Biodata/pengaturan akun serta password pada Profil memakai container query.
+Panel sempit menjadi satu kolom; biodata dua kolom mulai lebar panel 560px
+dan password tiga kolom mulai 760px. Pembukaan sidebar atau DevTools ikut
+diperhitungkan, sehingga input tidak lagi dipaksakan ke kolom terlalu kecil.
+
+## 21 Desember 2026 - Halaman Wali Kelas
+
+Menu Wali Kelas di sidebar dan pencarian membuka `/wali-kelas`; alamat
+`/guru/wali-kelas` mengarah ke halaman yang sama. Tabel hijau muda menampilkan
+seluruh kelas per tahun, pencarian, filter, ringkasan dan pagination. Modal
+menangani tambah/ganti, detail dan hapus penugasan. Data memakai provider
+guru/master bersama; guru nonaktif atau yang sudah bertugas di kelas lain
+pada tahun sama tidak tersedia untuk penugasan baru. Upsert mengganti wali
+kelas lama tanpa duplikat; hapus hanya pada kelas/tahun terpilih. Jabatan
+otomatis disinkronkan dengan tetap mempertahankan jabatan manual.
+
+Chrome memeriksa tambah/detail/ganti, guru terpakai/nonaktif, pemisahan tahun,
+hapus Batal/konfirmasi, pencarian/silang/filter, modal ponsel, sinkronisasi
+Data Guru, pintasan pindah kelas, pelepasan jabatan otomatis, navigasi sidebar,
+redirect dan reset reload. Helper murni diperiksa untuk keunikan penugasan,
+hapus per tahun, serta pelestarian jabatan manual. Tampilan 390px tanpa overflow
+horizontal halaman; header dan tombol tambah disusun dua baris pada ponsel.
+Alur utama tanpa pageerror. Bukti: [desktop](/evidence/wali-kelas-desktop.png),
+[ponsel](/evidence/wali-kelas-mobile.png),
+[form ponsel](/evidence/wali-kelas-form-mobile.png).
+
+## 21 Desember 2026 - Background dashboard tetap
+
+Gambar background shell dashboard memakai background-attachment fixed agar
+tetap diam ketika konten halaman digulir, mengikuti navbar yang sudah sticky.
+
+## 21 Desember 2026 - Navbar tetap terlihat saat scroll
+
+Body pada halaman dashboard memakai overflow-x clip agar tidak menjadi
+scroll ancestor perantara yang menggagalkan navbar sticky. Navbar tetap di
+atas saat scroll halaman, termasuk saat sidebar dibuka/dikecilkan.
+
+## 21 Desember 2026 - Background form tambah kelas
+
+Override background transparan dan border nol pada form Tambah Kelas dihapus.
+Form memakai background `#f8fafccc` serta border `#e2e8f0` dari aturan bersama
+form master, sama dengan Tambah Tahun Ajaran. Padding ponsel mengikuti aturan
+bersama agar outline tetap memiliki ruang terhadap kontrol.
+
+## 21 Desember 2026 - Bantuan hak akses melalui ikon informasi
+
+Penjelasan aturan izin, Admin/nonaktif, sumber pengguna dan batas pratinjau
+dipindahkan ke ikon i hijau yang membuka popover. Pola mengacu pada RADISTER.
+Komponen InfoHint bersama mendukung klik, keyboard, sentuhan, Escape/klik luar
+dan posisi dalam viewport. Teks bantuan serta CSS statis yang tak dipakai
+dihapus; status, jumlah izin/perubahan dan modal keputusan tetap terlihat.
+
+Chrome memeriksa klik/Enter/Spasi, tutup lewat Escape dan klik luar, klik dalam
+kotak, penjelasan Admin/nonaktif serta batas popover pada ponsel 390px.
+Tidak ada pageerror atau overflow horizontal halaman. Bukti:
+[desktop](/evidence/access-info-desktop.png) dan
+[ponsel](/evidence/access-info-mobile.png).
+
+## 21 Desember 2026 - Panel izin di kiri dan pengguna di kanan
+
+Layout Hak Akses Pengguna dibalik: fitur/izin memakai kolom kiri yang lebar,
+dan daftar pengguna memakai kolom kanan 280px/240px. Pada ponsel, fitur
+ditampilkan lebih dulu lalu pengguna. State dan alur simpan tetap sama.
+
+## 21 Desember 2026 - Hak Akses Pengguna
+
+Menu Pengaturan umum diganti menjadi Hak Akses Pengguna di `/settings/access`;
+route lama `/settings` mengarahkan ke halaman baru. Modul access memakai daftar
+akun/guru yang sama, izin per fitur/tindakan, pola Guru/Wali Kelas/Staf,
+pencarian/kategori, konfirmasi simpan dan peringatan draft saat pindah pengguna.
+Admin terkunci dengan akses penuh. Izin tindakan otomatis menyertakan Lihat;
+menonaktifkan Lihat mencabut tindakan satu fitur. Data per pengguna tersimpan
+sementara dalam memori dan belum menegakkan otorisasi nyata.
+
+Verifikasi Chrome: dependensi Lihat, pencabutan satu fitur, simpan/isolasi
+antar pengguna, pindah draft Kembali/Buang, pola/Batal, pencarian/kategori,
+Admin terkunci, notifikasi akun nonaktif, override izin kosong, penambahan
+guru dari Data Guru, navigasi internal, reset reload, redirect dan label navbar.
+Model diperiksa untuk normalisasi kode, duplikat, pola dan akses penuh Admin.
+Tampilan desktop 1440px/ponsel 390px tanpa overflow; alur utama tanpa pageerror.
+Bukti: [desktop](/evidence/access-desktop.png) dan
+[ponsel](/evidence/access-mobile.png).
+
+## 21 Desember 2026 - Header tabel master berwarna hijau
+
+Judul tabel Master Kelas dan Tahun Ajaran memakai hijau tua, badge jumlah
+menyesuaikan, dan baris nama kolom memakai hijau muda dengan teks hijau tua.
+Perubahan terbatas pada warna header di stylesheet master bersama.
+
+## 21 Desember 2026 - Samakan jarak header dan container
+
+Jarak header ke container disatukan menjadi 20px melalui token
+`--page-heading-gap`. Halaman master sebelumnya memiliki margin 16px ditambah
+gap grid 16px, sehingga jaraknya 32px. Gap wrapper master dihapus; akun/guru
+memakai margin bersama dan dashboard memakai gap grid dengan nilai yang sama.
+
+## 21 Desember 2026 - Hapus filter dan pencarian Master Kelas
+
+Filter Tingkat/Bagian dan Cari kelas dihapus dari Master Kelas, beserta
+state/handler dan CSS yang tidak terpakai. Semua kelas selalu tampil dalam
+tiga tabel tingkat. Form tambah Tingkat/Bagian tetap tersedia.
+
+## 21 Desember 2026 - Layout master mengikuti SI-MATSAMA
+
+CSS master-settings disalin dari SI-MATSAMA WSL; markup mengikuti panel kelas
+dan tahun sumber. Kelas memakai filter/form tambah langsung dan tiga tabel
+tingkat. Tahun memakai kartu aktif kiri serta form/tabel kanan dengan edit
+langsung pada baris. Tab, toolbar generik, pagination dan dropdown aksi lama
+diganti mengikuti sumber. Radius tetap melalui token remake; toast, modal
+validasi, input clear dan state sementara tetap dipertahankan. Identitas data,
+referensi wali kelas serta proteksi tahun aktif tidak diubah.
+
+Chrome desktop 1440px/ponsel 390px: tiga tabel kelas, filter Tingkat/Bagian,
+pencarian kosong dan silang, tambah langsung/duplikat, edit/hapus kelas,
+tambah/edit tahun langsung, aktivasi/kartu aktif, penolakan hapus tahun aktif
+dan referensi penugasan berhasil diperiksa. Draft tetap ada setelah validasi;
+Batal editor tahun mengembalikan tampilan baris. Tidak ada pageerror pada
+pengujian alur utama dan tidak ada overflow horizontal halaman.
+Bukti screenshot kelas/tahun pada bagian sebelumnya sudah diperbarui.
+Kesamaan layout diverifikasi terhadap markup/CSS sumber, belum perbandingan
+piksel dengan SI-MATSAMA yang berjalan.
+
+## 21 Desember 2026 - Master Kelas dan Tahun Ajaran
+
+Halaman pengaturan kelas dan tahun ajaran tersedia melalui navbar, pencarian
+dan tab antarhalaman. Tabel memiliki pencarian, filter, pagination, tambah/edit
+dan konfirmasi hapus. Satu tahun aktif dikelola melalui konfirmasi Aktifkan.
+Dashboard mengikuti jumlah kelas/tahun serta tahun aktif. Pilihan penugasan wali
+kelas membaca master yang sama, tanpa daftar hardcode. Kelas/tahun yang dipakai
+penugasan tidak dapat dihapus atau diubah identitasnya; tahun aktif tidak dapat
+dihapus. Semua data tetap sementara dan backend belum dibuat.
+
+Verifikasi: lint dan build frontend serta build Docusaurus berhasil. Chrome
+menguji tambah/edit/hapus, hapus Batal/konfirmasi, duplikat kelas setelah
+normalisasi, filter tingkat/status, pencarian kosong dan silang, pagination
+dengan 11 kelas, perlindungan tahun aktif dan referensi penugasan, aktivasi
+satu tahun, pembaruan dashboard, navigasi navbar dan reset saat reload.
+Tampilan ponsel 390px tidak overflow halaman; form tahun berada dalam layar.
+Pengujian alur utama dan referensi tidak menemukan pageerror.
+Bukti: [kelas desktop](/evidence/master-kelas-desktop.png),
+[kelas ponsel](/evidence/master-kelas-mobile.png),
+[tahun desktop](/evidence/master-tahun-desktop.png),
+[tahun ponsel](/evidence/master-tahun-mobile.png).
+
+## 21 Desember 2026 - Silang untuk mengosongkan input
+
+Input terisi kini menampilkan ikon silang untuk mengosongkan nilai dan kembali
+fokus ke kolomnya. Diterapkan pada login, pencarian navbar/aktivitas/guru,
+biodata, pengaturan akun, password, modal keamanan serta form/ekspor guru.
+Dropdown pilihan, checkbox dan file tidak diubah. Komponen ClearableInput
+menyatukan perilaku ini; input kosong/disabled/readOnly tidak menampilkan silang.
+Tombol mata password tetap terpisah.
+
+Verifikasi browser Chrome: kosongkan teks/password login; teks, tanggal,
+telepon dan password profil; pencarian navbar/guru/aktivitas; form Tambah Guru
+dan input keamanan tanpa value terkontrol. Nilai kosong, silang menghilang,
+fokus kembali ke input dan tidak ada pageerror. Ponsel 390px tanpa overflow.
+Lint frontend dan build Docusaurus berhasil. Bukti:
+[login](/evidence/account/input-clear-login.png),
+[profil](/evidence/account/input-clear-desktop.png),
+[ponsel](/evidence/account/input-clear-mobile.png).
+
+## 21 Desember 2026 - Hapus Foto di bawah nama
+
+Tombol hapus dipindahkan dari lingkaran foto menjadi teks kecil merah lembut
+di bawah nama pada kartu profil. Hanya muncul saat foto tersedia. Kamera tetap
+pada avatar dan langsung membuka pemilih file. Alur simpan/batal tidak berubah.
+
+## 21 Desember 2026 - Kamera langsung membuka pemilih foto
+
+Klik ikon kamera pada avatar kini langsung membuka file picker tanpa dropdown.
+Ikon hapus terpisah di kiri bawah lingkaran, hanya ketika foto tersedia.
+Validasi format/ukuran, pratinjau, simpan dan batal tetap memakai alur sebelumnya.
+
+## 21 Desember 2026 - Tombol kamera pada lingkaran foto
+
+Kontrol foto kini berupa ikon kamera kecil pada tepi kanan bawah avatar, sesuai
+contoh pengguna. Klik kamera membuka Tambah/Ganti Foto dan Hapus Foto. Tombol
+dan petunjuk di bawah nama dihapus. Menu menggunakan komponen RowActionMenu
+bersama; alur validasi, simpan melalui Simpan dan batal tetap sama.
+
+Verifikasi: lint dan build frontend serta build Docusaurus berhasil. Chrome
+menguji file picker, modal file invalid, pratinjau, simpan, hapus/batal dan
+hapus/simpan, penutupan menu melalui Escape dan klik luar. Kamera 28px berada
+pada tepi avatar 96px; menu ponsel tetap di dalam layar tanpa overflow.
+Pengujian browser tidak menemukan pageerror.
+
+## 21 Desember 2026 - Tombol foto dipindah ke kartu profil
+
+Tambah/Ganti Foto serta Hapus Foto kini berada di bawah nama pada kartu Profil
+Saya. Bagian foto di Pengaturan Akun dihapus agar lebih ringkas. Format dan
+batas ukuran tetap ditampilkan kecil di kartu. Foto masih disimpan melalui
+Simpan; simpan/batal, validasi dan sinkronisasi avatar tetap sama.
+
+Verifikasi: lint frontend dan build dokumentasi berhasil. Chrome menguji tombol
+pembuka file, modal format tidak valid, pratinjau, simpan foto, batal hapus dan
+simpan hapus. Ponsel 390px tidak overflow; pengujian tanpa pageerror.
+
+## 21 Desember 2026 - Profil dan biodata digabung
+
+Profil Saya (`/profil`) kini berisi kartu identitas, Biodata Diri dan Pengaturan
+Akun. Nama hanya diedit melalui biodata; menyimpan pengaturan tidak menimpa nama.
+Form mempunyai simpan/batal masing-masing. Foto, NIP/NIY, tanggal lahir dan
+ucapan ulang tahun tetap terhubung. Dropdown dan pencarian mengarah ke satu
+halaman; `/biodata` mengarahkan ke `/profil`. Backend belum diaktifkan.
+
+Verifikasi: lint dan build frontend berhasil; build Docusaurus berhasil.
+Browser Chrome desktop 1440px dan ponsel 390px tanpa overflow horizontal.
+Diuji simpan/batal draft kedua form secara terpisah, nama tidak tertimpa, foto
+simpan/batal, modal foto invalid dan password saat ini, ucapan ulang tahun,
+menu tunggal, pencarian biodata, redirect lama, navigasi internal mempertahankan
+data dan reload mereset data. Tidak ada pageerror pada pengujian utama.
+Bukti: [desktop](/evidence/account/profil-saya-desktop.png) dan
+[ponsel](/evidence/account/profil-saya-mobile.png).
+
+## 21 Desember 2026 — Informasi kartu Biodata rata tengah
+
+Label dan nilai NIP/NIY serta tanggal lahir pada kartu Biodata diratakan ke
+tengah melalui `.biodata-summary-details`, selaras dengan nama dan foto.
+
+## 21 Desember 2026 — Bayangan toast tidak terpotong
+
+Wadah toast sebelumnya memotong box-shadow karena memakai overflow tanpa ruang
+padding, sehingga bayangan tampak bersudut tajam di tepi kanan/bawah. Wadah kini
+memiliki ruang 20px/16px dengan penyesuaian posisi/lebar agar kartu tetap pada
+jarak semula. Bayangan juga diperhalus menjadi dua lapis yang lebih dekat.
+Warna, radius, animasi dan durasi toast tetap mengikuti pengaturan yang ada.
+
+## 21 Desember 2026 — Warna hover per aksi toolbar
+
+Tombol toolbar selain Hapus diberi warna hover tersendiri: Impor biru, Ekspor
+hijau, Edit kuning keemasan dan Penugasan ungu. Hapus tetap merah. Seluruhnya
+memakai latar lembut dengan ikon berwarna, melalui custom property berdasarkan
+`data-action` dan satu aturan hover bersama. Kondisi diam tetap transparan/putih.
+
+## 21 Desember 2026 — Padding tooltip lebih ringkas
+
+Padding tooltip bersama dikurangi dari 7px/10px menjadi 5px/8px. Tooltip sidebar
+diselaraskan ke padding yang sama. Ukuran teks tetap 10px.
+
+## 21 Desember 2026 — Menghapus baseUrl yang deprecated
+
+`baseUrl` dihapus dari `frontend/jsconfig.json`. Alias `@/*` tetap menggunakan
+`./src/*` yang relatif terhadap file konfigurasi, sehingga impor komponen/modul
+tidak perlu diubah. Perbaikan mengikuti migrasi TypeScript 6 tanpa menyembunyikan
+diagnostik lewat `ignoreDeprecations` atau mengubah JSX/versi Next.js.
+
+Verifikasi: lint, build frontend dan build Docusaurus lulus. Seluruh route
+frontend terkompilasi dengan alias yang sama setelah `baseUrl` dihapus.
+
+## 21 Desember 2026 — Ukuran teks tooltip
+
+Teks tooltip bersama diperkecil dari 11px menjadi 10px. Tooltip sidebar ikut
+diselaraskan menjadi 10px agar tampil ringkas dan konsisten.
+
+## 21 Desember 2026 — Animasi toast dan pemisahan pesan
+
+Sesuai pilihan pengguna, pesan sukses dan informasi singkat memakai toast,
+sedangkan validasi/error membuka modal. FeedbackProvider bersama menangani
+saluran pesan seluruh fitur; semua modul beralih ke useFeedback. Pesan hasil
+simulasi tetap menyebut data contoh/pratinjau. Informasi masuk halaman dipersingkat.
+
+Toast menjalankan animasi masuk 240ms dan keluar 180ms, termasuk penutupan
+manual, otomatis 4 detik, penggantian kunci dan batas tiga aktif. Penghapusan
+DOM menunggu akhir animasi dengan fallback timer, dan reduce motion didukung.
+Validasi native form ditangkap menjadi satu modal per submit. Modal pesan
+berada di atas form, mempertahankan draft/fokus dan hanya dialog teratas yang
+menangani keyboard. Scroll lock bersama mendukung dialog bertumpuk.
+
+Verifikasi: lint, build frontend dan build Docusaurus lulus. Chromium memeriksa
+animasi masuk/keluar, tutup manual dan otomatis saat di-hover, batas tiga toast
+aktif serta reduce motion. Validasi wajib isi, format email, NIP duplikat,
+pemilihan guru dan file impor membuka modal tanpa toast error. Form/draft
+dipertahankan, Escape menutup hanya pesan teratas, Tab terkunci di modal itu,
+fokus kembali ke isian dan scroll lock form tetap berlaku sampai form ditutup.
+Login dengan beberapa kolom kosong menghasilkan satu modal per submit.
+
+Kegagalan memuat library ekspor sengaja disimulasikan saat pengujian: modal
+Terjadi kesalahan tampil dan form ekspor tetap tersedia setelah pesan ditutup.
+Desktop 1440×900 dan ponsel 390×600 diperiksa tanpa overflow panel/halaman atau
+page error pada alur validasi yang diuji. Screenshot berada di `/evidence/feedback/`.
+
+## 21 Desember 2026 — Rasio logo sidebar Next.js
+
+Peringatan Image width/height direproduksi pada logo penuh: atribut tinggi
+43.82 dibulatkan menjadi 44 oleh browser sementara lebar tetap 188. Dimensi
+atribut gambar kini menggunakan ukuran intrinsik aset dalam integer. CSS
+mempertahankan lebar tampilan 188px/40px dengan tinggi otomatis, serta menghapus
+aturan ukuran duplikat dan override tinggi 44px. Rasio logo/ikon tetap terjaga
+tanpa mengubah tinggi header atau token desain lokal pengguna.
+
+Verifikasi: warning terdeteksi sebelum perubahan pada dev `localhost:3001`.
+Setelah perbaikan, Chromium pada desktop 1440px dan ponsel 390px memeriksa
+logo termuat, rasio intrinsik, lebar 188px/40px serta header 76px. Empat kali
+toggle dan reload pada tiap viewport tidak menghasilkan warning ukuran Image
+atau page error. Lint dan build dokumentasi lulus.
+
+## 21 Desember 2026 — Ketebalan sidebar aktif
+
+Teks menu utama sidebar aktif dan induk terbuka disamakan menjadi font-weight
+500 seperti menu biasa, tanpa efek bold. Warna penanda aktif tetap digunakan.
+Menu aktif pada flyout sidebar mengecil mengikuti ketebalan teks menu biasa.
+
+## 21 Desember 2026 — Toolbar tanpa hitungan dan tooltip bersama
+
+Teks `N dipilih` dihapus dari toolbar Data Guru; checkbox, warna pilihan dan
+aturan edit/hapus/ekspor tetap bekerja. CSS hitungan yang tidak dipakai dibersihkan.
+
+TooltipProvider dan stylesheet bersama dipasang di root. Keterangan native
+`title` pada tombol diganti menjadi `data-ui-tooltip`; tombol/tautan berlabel
+dan gambar dengan alt nonkosong juga mendapat tooltip yang sama. Atribut
+aksesibilitas tetap dipertahankan. Sidebar tetap memakai tooltip miliknya.
+Tooltip mendukung pointer dan fokus keyboard, penempatan dalam viewport,
+portal di atas dialog, penutupan melalui interaksi/scroll/Escape serta cleanup.
+
+Verifikasi: lint dan build frontend/Docusaurus lulus. Chromium memeriksa toolbar
+tetap berukuran sama ketika 10 baris dipilih, checkbox tetap tercentang dan
+ekspor tetap memilih 10 guru. Tooltip diuji melalui pointer/fokus keyboard,
+asosiasi dan pembersihan `aria-describedby`, modal/penutupan Escape, resize,
+scroll, gambar ber-alt, serta koeksistensi tooltip sidebar tanpa duplikasi.
+Pada viewport 390×600 semua tooltip toolbar tetap di layar dan tooltip di tepi
+bawah berpindah ke atas. Tap pada perangkat sentuh tidak meninggalkan tooltip.
+Tidak ditemukan page error pada alur desktop yang diperiksa. Screenshot tabel
+desktop/ponsel diperbarui dan bukti tooltip disimpan pada `/evidence/teachers/`.
+
+## 21 Desember 2026 — Lebar dropdown aksi
+
+Dropdown aksi guru diperkecil dari 196px menjadi 144px agar sebanding dengan
+label Detail, Edit, Nonaktifkan/Aktifkan dan Hapus. Lebar dan perhitungan posisi
+menggunakan nilai yang sama pada komponen, dengan batas tepi viewport 12px.
+
+## 21 Desember 2026 — Ikon toolbar solid
+
+Ikon impor, ekspor, edit, hapus dan penugasan pada toolbar Data Guru diganti
+menjadi Font Awesome Solid lokal melalui komponen `Icon` dan sumber eksplisit
+`fontawesome`. Ukuran tetap 16×16px; pola hover dan aksi tetap sama.
+
+## 21 Desember 2026 — Hover toolbar yang selaras
+
+Hover aksi umum pada toolbar Data Guru memakai latar hijau muda dan ikon hijau
+tua, mengikuti pola latar terang/ikon berwarna pada Hapus. Hapus memakai merah
+muda/merah sesuai fungsinya. Kondisi diam tetap transparan dengan ikon putih;
+aturan perangkat sentuh, disabled dan fokus keyboard tetap digunakan.
+
+## 21 Desember 2026 — Ukuran teks jabatan guru
+
+Ukuran teks isi kolom Jabatan diperbesar dari 10px menjadi 12px melalui
+`.teacher-jobs` pada `master-data.css` agar lebih mudah dibaca.
+
+## 21 Desember 2026 — Keseragaman ikon dan hover toolbar guru
+
+Lima ikon toolbar Data Guru memakai SVG outline lokal bersama pada ukuran
+16×16px, viewBox 24px dan stroke 1.8. Tombol tetap 30×30px. Gaya putih permanen
+pada tombol Hapus dihapus: kondisi diam memakai ikon putih/latar transparan
+seperti tombol lain. Hover merah muda/merah hanya muncul pada perangkat dengan
+dukungan hover dan tombol yang tidak disabled. Fokus keyboard memiliki outline
+tersendiri. Aksi, modal dan aturan pilihan guru tetap memakai controller yang sama.
+
+Verifikasi: lint dan build Docusaurus lulus. Chromium memeriksa lima SVG
+16×16px dengan stroke 1.8, batas gambar setara dan posisi terpusat. Kondisi
+diam, hover, pointer keluar, fokus keyboard dan kembali dari Batal pada dialog
+hapus bekerja sesuai gaya baru. Pada perangkat sentuh, hover tidak tertinggal
+setelah tap; halaman ponsel tidak mengalami overflow horizontal. Screenshot
+tabel desktop/ponsel diperbarui dan toolbar diperiksa secara visual.
+
+## 21 Desember 2026 — Label singkat aksi guru
+
+Label dropdown aksi guru dipersingkat menjadi Detail, Edit, Nonaktifkan dan
+Hapus. Untuk akun yang nonaktif, aksi status berlabel Aktifkan. Ikon dan
+handler/modal tidak berubah. Panduan menu disesuaikan dengan label baru.
+
+## 21 Desember 2026 — Menghapus penugasan dari aksi guru
+
+Opsi Penugasan Wali Kelas dihapus dari dropdown aksi per guru sesuai arahan
+pemisahan pengaturan penugasan ke menu Wali Kelas. Isi dropdown kini Lihat
+Detail, Edit Guru, Aktifkan/Nonaktifkan Akun dan Hapus Guru. Panduan menu
+diperbarui agar tidak lagi mengarahkan penugasan melalui dropdown tersebut.
+
+## 21 Desember 2026 — Modal Data Guru dan footer penuh
+
+Tombol impor, ekspor Excel dan penugasan Wali Kelas kini membuka modal dengan
+alur frontend. ExcelJS 4.4.0 dimuat dinamis untuk template, validasi/pratinjau
+impor dan unduhan ekspor lokal. Impor dibatasi 2 MB/100 baris, hanya menambah
+guru baru setelah seluruh baris valid. Ekspor mendukung hasil filter, pilihan
+baris atau semua guru, dengan sandi contoh sebagai opsi yang awalnya mati.
+
+Penugasan contoh mendukung guru, kelas dan tahun ajaran, mencegah dua wali pada
+kelas/tahun yang sama, menambah jabatan Wali Kelas dan tampil pada detail guru.
+State tetap di memori dan direset saat reload/logout; belum ada backend.
+
+Footer `FormDialog` dipisahkan dari body, sehingga border penuh ke sisi kiri
+dan kanan seperti header. Seluruh modal guru mengikuti slot footer bersama;
+tombol submit tetap terhubung ke form melalui atribut `form`. Body panjang
+dapat digulir sementara header/footer tetap terlihat. Penutupan ditahan saat
+berkas sedang diproses. Notifikasi hasil tetap memakai toast.
+
+Verifikasi: lint, build frontend dan build Docusaurus lulus. Chromium memeriksa
+sembilan jenis modal pada desktop 1440×900 dan ponsel 390×600: garis/footer sejajar
+header sampai sisi panel, border 1px, footer tidak bergerak saat body digulir,
+tombol submit di luar form tetap menyimpan, serta Tab/Escape dan konfirmasi reset.
+Tidak ada overflow horizontal pada panel modal yang diperiksa.
+
+Workbook diuji untuk template, impor valid/duplikat, format dan tanggal tidak
+valid, panjang field, jabatan asing, rumus, ekstensi/ukuran, header hilang/duplikat,
+lembar kosong dan batas baris. Alur produksi menguji template → impor → ekspor,
+cakupan baris terpilih, opsi sandi, nol awal nomor HP, detail penugasan dan
+reset saat reload. Konflik kelas/tahun dan tahun berbeda juga diperiksa.
+Alur tersebut tidak menghasilkan page error, HTTP gagal atau request non-GET.
+Screenshot modal desktop dan ponsel ditambahkan pada `/evidence/teachers/`.
+
+## 21 Desember 2026 — Posisi reset sandi guru
+
+Ikon reset sandi dipindahkan dari menu aksi baris ke samping ikon mata pada
+kolom Password. Ikon panah melingkar memakai label aksesibel per nama guru dan
+tooltip simulasi. Handler, dialog konfirmasi, pembatalan dan sandi contoh tetap
+sama. Lebar minimum area password disesuaikan agar kedua ikon tidak menyempit.
+
+Lint dan pemeriksaan Chromium pada desktop 1440px serta ponsel 390px lulus:
+kedua ikon bersebelahan, Batal mempertahankan sandi contoh, konfirmasi mengubah
+sandi guru yang dipilih, dan opsi reset tidak lagi ada di menu aksi.
+Tidak ada overflow horizontal pada halaman. Screenshot tabel diperbarui.
+
+## 21 Desember 2026 — Halaman Data Guru
+
+Route `/guru/data` mengadopsi susunan Data Guru SI-MATSAMA: header, kontrol,
+tabel biodata/jabatan/akun, aksi baris dan pagination. Sidebar serta pencarian
+navbar membuka halaman nyata. Modul teachers mengelompokkan model, controller,
+view dan komponen; provider dashboard mempertahankan perubahan saat navigasi
+internal. Tersedia 12 guru contoh, pencarian/pengurutan, pilihan baris, tambah,
+edit, detail, hapus dengan konfirmasi, status dan sandi contoh.
+
+FormDialog, RowActionMenu dan Pagination menjadi komponen UI bersama. Aturan
+identitas akun/guru memakai `utils/identity.js` agar tidak diduplikasi. Semua
+radius memakai token yang ada, termasuk perubahan lokal pengguna. Dua ikon
+pencarian/unggah yang belum tersedia disalin dari aset SI-MATSAMA.
+
+Data dan akun hanya simulasi memori frontend. Impor/ekspor Excel dan penugasan
+Wali Kelas menampilkan toast belum tersedia; tidak ada file yang diproses.
+Backend, otorisasi, akun nyata, database dan hubungan guru ke profil pengguna
+belum dibuat. Reload/logout mengembalikan data contoh.
+
+Verifikasi: lint dan build frontend lulus. Pemeriksaan model mencakup fixture,
+normalisasi, NIP/NIY duplikat, validasi identitas/email, filter dan pengurutan,
+serta regresi validasi/ulang tahun Biodata. Chromium memeriksa desktop 1440×900
+dan ponsel 390×844: navigasi sidebar/pencarian navbar, pagination/ukuran halaman,
+pilihan lintas halaman dan checkbox parsial, kondisi kosong, tambah/edit/detail,
+batal/hapus, status dan reset sandi contoh, navigasi internal, reload dan logout.
+Fokus awal, perangkap Tab, tombol panah, Escape, pemulihan fokus serta posisi
+popup pada tabel horizontal juga diperiksa. Tidak ada overflow horizontal pada
+halaman; tabel memiliki scroll lokal. Alur desktop tidak menghasilkan page error,
+HTTP gagal, request non-GET atau penyimpanan local/sessionStorage.
+Build Docusaurus lulus. Screenshot disimpan pada `/evidence/teachers/`.
+
+Build awal sempat berbagi `.next` dengan dev server lain pada port 3001,
+menimbulkan kesalahan cache saat reload. `ARSIP_VERIFY_BUILD=1` kini memakai
+`.next-verify` untuk build/start pemeriksaan, tanpa menghentikan server dev yang
+sedang digunakan. Folder ini diabaikan Git/ESLint. Panduan menjalankan proyek
+menjelaskan environment yang sama saat build dan start. Breadcrumb `/guru`
+juga mendapat redirect ke `/guru/data` sehingga prefetch induk tidak lagi 404.
+
+## 21 Desember 2026 — Jarak menu sidebar dan kartu akun
+
+`.sidebar-navigation` pada `styles/layout/sidebar-grouped.css` mendapat margin
+bawah 12px untuk ruang pemisah tetap sebelum kartu akun, serta padding bawah
+16px untuk menu terakhir. Perubahan berlaku pada sidebar terbuka/mengecil dan
+ponsel. Kartu akun tetap berada di luar scroll menu.
+
+Verifikasi Chromium pada viewport pendek (1280×480 dan 390×480): ruang pemisah
+tetap 12px saat sidebar terbuka dan 20px saat mengecil (termasuk margin kartu
+yang sudah ada), pada scroll atas/tengah/bawah. Padding akhir 16px terpasang
+dan kartu akun tetap di dalam viewport. Build Docusaurus lulus. Perubahan hanya
+CSS; tidak ada perubahan alur aplikasi.
+
+## 21 Desember 2026 — Informasi biodata dan ulang tahun
+
+Kartu Biodata menampilkan foto/nama bersama, NIP / NIY dan tanggal lahir
+berformat Indonesia; informasi kosong memakai `Belum diisi`. Detail username/role
+tetap tersedia di kartu menu Profil. Komponen kartu bersama menerima children
+agar markup utama tidak disalin.
+
+Ucapan ulang tahun berwarna hijau lembut muncul berdasarkan bulan/tanggal lahir
+tersimpan dan hari ini di Jakarta. Controller memeriksa tanggal saat mount,
+tab kembali aktif dan setiap menit, dengan cleanup timer/listener. Tanggal kosong,
+tidak valid atau masih di masa depan tidak memicu ucapan. Kelahiran 29 Februari
+hanya dirayakan pada 29 Februari. Form dan penyimpanan sementara tetap sama;
+tidak ada notifikasi server atau email.
+
+Verifikasi: lint, build frontend dan Docusaurus lulus. Pemeriksaan model meliputi
+ulang tahun/bukan ulang tahun, tanggal kosong/tidak valid/masa depan, format
+Indonesia, 29 Februari serta batas tanggal Jakarta. Chromium dengan waktu
+simulasi memeriksa ucapan muncul setelah tengah malam tanpa reload, draft tidak
+mengubah kartu, simpan tanggal berbeda/kosong menghilangkan ucapan, serta kartu
+Profil tetap menampilkan username/role. Tampilan desktop 1440×900 dan ponsel
+390×844 tidak mengalami overflow horizontal; tidak ditemukan page error pada
+alur desktop yang diperiksa. Tampilan ucapan juga diperiksa lewat screenshot.
+
+## 21 Desember 2026 — Kartu profil pada Biodata
+
+Halaman Biodata memakai kartu profil yang sama dengan menu Profil: foto/inisial,
+nama, username dan role. Markup diekstrak ke `components/ProfileSummary.jsx`
+agar kedua halaman memakai satu komponen. Grid/CSS akun bersama menempatkan
+kartu di kiri form pada desktop dan di atas form pada ponsel, dengan token
+radius yang sudah ada. Data berasal dari `AccountProvider`; perubahan yang
+disimpan pada salah satu halaman langsung tersedia di halaman lainnya.
+Pratinjau pilih/hapus foto pada form Profil tetap dipertahankan melalui slot avatar.
+Penyimpanan tetap sementara di frontend.
+
+Verifikasi: lint, build frontend dan build dokumentasi lulus. Chromium memeriksa
+sinkronisasi nama setelah simpan, username/foto dari Profil ke Biodata, draft
+yang belum disimpan, hapus foto dan pembatalannya. Kartu berada di kiri form
+pada desktop 1440×900 dan di atasnya pada ponsel 390×844, tanpa overflow
+horizontal atau page error pada alur tersebut. Backend tidak diuji karena
+belum diimplementasikan.
+
+## 21 Desember 2026 — Biodata Diri
+
+Dropdown akun mendapat menu `/biodata` dengan ikon outline dan pencarian navbar.
+Form guru berisi nama lengkap, NIP / NIY, tempat/tanggal lahir, jenis kelamin
+dan nomor HP. Nama memakai sumber yang sama dengan Profil/navbar/sidebar.
+Model dan controller baru menangani normalisasi, validasi, simpan/batal;
+view memakai CSS akun bersama serta radius kartu 20px. Penyimpanan menambahkan
+aktivitas `Biodata diri diperbarui` ke kategori Profil.
+
+Menu tersedia juga pada Admin contoh untuk peninjauan. Belum ada pembatasan
+peran guru, autentikasi nyata, API atau database. Biodata hanya di memori provider
+dan direset saat reload/logout; password dan pengaturan akun tetap terpisah.
+
+Pemeriksaan: lint dan build frontend lulus. Chromium memeriksa navigasi menu,
+validasi nomor HP, simpan/batal, sinkronisasi nama, catatan aktivitas, pencarian
+navbar, state saat navigasi internal, reset saat reload, radius 20px dan tidak
+ada overflow horizontal pada desktop 1440×900 serta ponsel 390×844.
+Tidak ditemukan page error pada alur tersebut. Build Docusaurus lulus;
+pengujian ini tidak memverifikasi akun guru atau penyimpanan server nyata.
+
 ## 20 Desember 2026 — Fondasi login
 
 Login disalin dari SI-MATSAMA di WSL. Markup, logo, ilustrasi, divider, CSS dan
@@ -291,3 +1392,10 @@ untuk menjaga salinan sumber; tidak memengaruhi build.
 Operator mengembalikan `--radius-card` dari 24px menjadi 20px setelah mencoba
 langsung. Nilai tersebut dipertahankan dan dokumentasi/token acuan menu baru
 diselaraskan. Posisi toast kanan bawah dan token radius lain tidak diubah.
+
+## Avatar default navbar lebih terlihat
+
+Avatar inisial navbar/dropdown akun memakai hijau muda #d3eadc dan inisial
+hijau tua #075443 dengan garis dalam tipis. Selector khusus memperbaiki
+tumpang tindih dengan style avatar bersama yang sebelumnya menjadikan latar
+putih. Foto unggahan tetap tampil seperti sebelumnya.

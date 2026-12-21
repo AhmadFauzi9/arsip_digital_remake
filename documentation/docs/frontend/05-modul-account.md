@@ -18,15 +18,18 @@ API akun, token, IndexedDB pending operation, QR/TOTP atau backend sumber.
 
 ## Struktur dan tanggung jawab
 
-Ikon Profil, Aktivitas Akun, Keamanan Akun dan Logout memakai SVG outline lokal
+Ikon Profil Saya, Aktivitas Akun, Keamanan Akun dan Logout memakai SVG outline lokal
 di `components/ui/OutlineIcon.jsx`. Komponen yang sama dipakai pada dropdown
-akun dan judul ketiga halaman, sehingga bentuk dan ketebalan garis konsisten.
+akun dan judul halaman akun, sehingga bentuk dan ketebalan garis konsisten.
 Ikon memakai `fill="none"`, `stroke="currentColor"` dan garis 1.8 pada viewBox
 24px. Perubahan ini tidak mengganti ikon lain atau menambah library.
 
 | File di `modules/account/` | Tanggung jawab |
 | --- | --- |
-| `index.js` | Ekspor publik provider, hook dan ketiga view |
+| `index.js` | Ekspor publik provider, hook dan tiga view |
+| `models/biodata.js` | Nilai awal, normalisasi dan validasi identitas guru |
+| `controllers/useBiodataController.js` | Draft biodata, simpan/batal dan feedback validasi |
+| `components/BiodataForm.jsx` | Form identitas dalam Profil Saya; menerima controller biodata |
 | `models/account.js` | Profil awal, label/peristiwa contoh, sesi, format waktu, validasi form/foto |
 | `controllers/AccountProvider.jsx` | Satu sumber profil/foto, aktivitas dan keamanan sementara |
 | `controllers/useProfileController.js` | Draft, validasi, pilih/hapus foto, simpan/batal dan pembersihan password |
@@ -35,6 +38,7 @@ Ikon memakai `fill="none"`, `stroke="currentColor"` dan garis 1.8 pada viewBox
 | `controllers/useActivityController.js` | State filter, jumlah catatan, pagination dan ukuran halaman |
 | `views/` | Markup Profil, Aktivitas dan Keamanan yang diadopsi dari sumber |
 | `components/AccountLayout.jsx` | Heading/breadcrumb serta penanda pratinjau bersama |
+| `components/ProfileSummary.jsx` | Kartu Profil Saya dengan NIP/NIY, tanggal lahir, ucapan ulang tahun dan slot avatar pratinjau |
 | `components/PasswordField.jsx` | Input password dan tombol mata yang dipakai tiga kali |
 
 Route `/profil`, `/riwayat-akun` dan `/keamanan-akun` tetap tipis dan memakai
@@ -56,9 +60,32 @@ flowchart LR
 
 ## State dan siklus hidup
 
-Pesan profil/keamanan dan penanda pratinjau memakai toast bersama di root
-aplikasi. Tidak ada lagi banner pratinjau tetap atau modal informasi saat simpan
-profil. Pesan validasi ditampilkan sebagai toast error; dialog Logout tetap ada.
+Biodata guru tersimpan terpisah dalam `AccountProvider`, sedangkan nama tetap
+bersumber dari `profile.nama`. `saveBiodata` menormalisasi isian, memperbarui nama
+bersama dan mencatat `BIODATA_UPDATED` (kategori Profil). Controller mengelola
+draft, validasi tanggal maksimal hari ini di Jakarta dan format nomor HP.
+Form baru memakai `.account-card`, `.account-form-grid` dan `.account-input`
+tanpa menyalin CSS atau menambah token radius. Pencarian biodata menuju Profil Saya.
+Menu tersedia pada pratinjau Admin untuk peninjauan desain guru, tanpa mengubah
+role awal atau mengklaim pembatasan akses backend. Panduan:
+[Biodata Diri](../panduan-menu/06-identitas-biodata.md).
+
+`ProfileSummary` menampilkan NIP / NIY, tanggal lahir dan ucapan ulang tahun
+pada halaman gabungan. `getBiodataSummary` memformat tanggal Indonesia dan
+membandingkan hari/bulan lahir terhadap hari ini di Jakarta. Controller memperbarui
+tanggal tiap menit dan saat tab aktif; render awal tetap konsisten. CSS
+`account-biodata.css` memakai token inset. Tidak ada perubahan persistence.
+
+Sejak halaman Data Guru dibuat, helper tanggal Jakarta dan validasi identitas
+berada di `utils/identity.js` agar form Biodata dan master guru memakai aturan
+yang sama. Model biodata mengekspor ulang kedua fungsi melalui nama sebelumnya;
+alur ulang tahun dan controller akun tetap memakai modelnya sendiri.
+
+Pesan profil/keamanan memakai `useFeedback` bersama. Simpan berhasil dan
+informasi singkat menjadi toast beranimasi di kanan bawah; validasi/error
+membuka modal. Validasi native seperti required/email juga memakai modal.
+Isian tetap tersedia setelah pesan ditutup dan fokus kembali ke kolom yang
+perlu diperbaiki. Dialog konfirmasi Logout tetap digunakan.
 
 Provider hanya menyimpan identitas contoh, File foto, jenis/waktu tindakan dan
 status simulasi. Password dan kode masukan tidak masuk provider atau baris
@@ -106,3 +133,36 @@ Input pencarian menonaktifkan outline internal `:focus-visible` khusus pada
 Aturan ini mengatasi outline hijau umum halaman akun yang sebelumnya membuat
 dua bingkai bertumpuk saat pencarian difokuskan, tanpa menghapus indikator
 fokus kontrol lain.
+
+## Penggabungan Profil Saya
+
+`ProfileView` menyusun satu kartu ringkasan dan dua form: `BiodataForm` dan
+Pengaturan Akun. `useBiodataController` memiliki draft biodata/nama;
+`useProfileController` hanya memiliki username/email, foto dan input password.
+`saveBiodata` merupakan satu-satunya penulis nama. `saveAccountSettings` memperbarui
+username/email/foto tanpa menimpa nama atau biodata; validasinya memakai
+`validateAccountSettings`. Simpan dan batal tiap form bekerja secara terpisah.
+`BiodataView` dihapus; `/biodata` hanya redirect ke `/profil`. Ekspor publik
+modul menyisakan ProfileView, HistoryView dan SecurityView. Bukti tampilan lama
+di atas mencatat adopsi awal, bukan tampilan Profil Saya setelah penggabungan.
+
+## Tombol kamera pada avatar
+
+`ProfilePhotoAvatar` menggabungkan avatar/pratinjau dan input file tersembunyi
+pada slot avatar `ProfileSummary`. Tombol kamera di kanan bawah lingkaran
+langsung memanggil `inputRef.current.click()` tanpa menu perantara. `ProfileView`
+menempatkan tombol teks Hapus Foto di bawah nama melalui children `ProfileSummary`;
+tombol hanya tampil ketika foto tersimpan atau draft foto tersedia. Style
+`.account-photo-remove` memakai teks merah lembut 11px tanpa bingkai. Controller,
+validasi, pratinjau, simpan/batal tetap memakai `useProfileController`.
+Style `.account-photo-control` berada di `account.css`; ikon memakai font lokal.
+Foto tetap diterapkan lewat Simpan pada Pengaturan Akun.
+
+## Responsivitas form Profil
+
+`.account-profile-sections` menjadi container inline-size bernama `profile-forms`.
+Form scoped Profil berawal satu kolom; biodata/username-email menjadi dua kolom
+jika panel minimal 560px, sedangkan password menjadi tiga kolom mulai 760px.
+Container query di akhir `account.css` mengatasi aturan media query lama yang
+hanya melihat viewport, sehingga panel kanan sempit tidak memaksakan banyak
+kolom. Tidak mengubah state, validasi, radius atau form Keamanan Akun.

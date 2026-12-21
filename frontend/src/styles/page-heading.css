@@ -2,7 +2,7 @@
    Explicit markers keep modal titles, navbar and page content untouched. */
 .dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] {
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:8px; min-width:0; margin:0 0 var(--dash-section-gap,16px); padding:0;
+  gap:8px; min-width:0; margin:0 0 var(--page-heading-gap,20px); padding:0;
   border:0; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none;
 }
 .dashboard-compact .dashboard-content-wrapper [data-page-heading="ijazah"] > div:has(h1) { flex:1; min-width:0; }

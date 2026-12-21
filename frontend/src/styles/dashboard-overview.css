@@ -1,8 +1,8 @@
 /* Reference dashboard; scoped to its own cards and banner. */
-.dashboard-overview{display:grid;gap:20px;min-width:0;color:#183040;--overview-muted:#718298;font-family:var(--font-rubik),Rubik,system-ui,sans-serif}
+.dashboard-overview{display:grid;--overview-section-gap:20px;gap:var(--overview-section-gap);min-width:0;color:#183040;--overview-muted:#718298;font-family:var(--font-rubik),Rubik,system-ui,sans-serif}
 .dashboard-overview,.dashboard-overview *,.dashboard-overview *::before,.dashboard-overview *::after{box-sizing:border-box}
 .dashboard-overview>*{min-width:0}
-.dashboard-overview .overview-heading{margin:0!important;min-height:46px}
+.dashboard-overview .overview-heading{margin:0 0 calc(var(--page-heading-gap,20px) - var(--overview-section-gap))!important;min-height:46px}
 .overview-heading-copy{display:flex;align-items:center;gap:10px}
 .overview-home-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:8px;background:#075443;color:white;box-shadow:0 2px 3px #18304040}
 .overview-home-icon .icon-mask{width:20px;height:20px}
@@ -62,7 +62,7 @@
 @media(min-width:1024px){.dashboard-compact .dashboard-content-wrapper:has(>.dashboard-overview){padding:16px 24px 24px}}
 @media(max-width:1100px){.overview-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-chart-grid>:last-child{grid-column:1/-1}}
 @media(max-width:640px){
-.dashboard-overview{gap:16px}.overview-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.overview-stat-card{min-height:124px;padding:14px}.overview-stat-value{font-size:23px}
+.dashboard-overview{--overview-section-gap:16px}.overview-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.overview-stat-card{min-height:124px;padding:14px}.overview-stat-value{font-size:23px}
 .overview-chart-grid{grid-template-columns:minmax(0,1fr);gap:16px}.overview-chart-grid>:last-child{grid-column:auto}
 .overview-welcome{min-height:150px;align-items:flex-end}.overview-welcome-copy{width:100%;padding:20px;background:linear-gradient(90deg,#0b8b57f5,#0b8b57b3 65%,transparent)}.overview-welcome-art{left:35%;opacity:.5}.overview-welcome-divider{display:none}
 .overview-refresh span{display:none}.overview-heading-copy{gap:10px}

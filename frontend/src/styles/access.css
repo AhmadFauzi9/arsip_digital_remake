@@ -1,0 +1,64 @@
+.access-page { min-width:0; color:#183040; }
+.access-page *,.access-page *::before { box-sizing:border-box; }
+.access-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:20px; align-items:start; min-width:0; }
+.access-users,.access-editor { min-width:0; border:1px solid #e3ebe6; background:#fff; box-shadow:0 1px 3px #18304006; }
+.access-users { padding:16px 10px 10px; }
+.access-users > header { display:flex; justify-content:space-between; align-items:center; padding:0 6px 12px; }
+.access-page h2 { margin:0; color:#183040; font-size:14px; font-weight:600; }
+.access-users > header > span { padding:2px 7px; border-radius:6px; background:#eef5f1; color:#638373; font-size:10px; }
+.access-search { display:flex; align-items:center; gap:7px; height:34px; min-width:0; padding:0 10px; border:1px solid transparent; border-radius:var(--radius-input); background:#f2f6f4; color:#83958b; }
+.access-users > .access-search { margin:0 6px 10px; }
+.access-search > .icon-mask { width:14px; height:14px; flex-shrink:0; }
+.access-search > .ui-clearable { height:100%; }
+.access-page .access-search input { width:100%; height:100%; min-width:0; padding:0; border:0; outline:0; background:transparent; color:#294b3c; font:inherit; font-size:11px; box-shadow:none; }
+.access-user-list { max-height:510px; overflow-y:auto; scrollbar-width:thin; padding:2px; }
+.access-user { display:flex; align-items:center; gap:9px; width:100%; min-width:0; margin:0 0 3px; padding:9px 8px; border:1px solid transparent; border-radius:var(--radius-menu); background:transparent; text-align:left; cursor:pointer; }
+.access-user:hover { background:#f2f7f4; }
+.access-user[aria-pressed="true"] { background:#e7f4ec; border-color:#cde5d7; }
+.access-avatar { display:grid; place-items:center; flex-shrink:0; border-radius:50%; background:#dfede5; color:#22694d; font-size:10px; font-weight:600; }
+.access-user-copy { display:grid; gap:3px; flex:1; min-width:0; }
+.access-user-copy strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#254a38; font-size:11px; font-weight:500; }
+.access-user-copy small { color:#8a9b91; font-size:10px; }
+.access-user > .icon-mask { flex-shrink:0; width:13px; height:13px; color:#318361; }
+.access-offline { color:#98a19c; font-size:9px; }
+.access-editor { padding:20px; }
+.access-editor-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:15px; border-bottom:1px solid #edf2ee; }
+.access-page .access-editor-heading p { display:flex; gap:7px; margin:5px 0 0; color:#81968a; font-size:11px; }
+.access-count { padding:5px 9px; border-radius:var(--radius-menu); background:#e7f4ec; color:#16744f; font-size:10px; white-space:nowrap; }
+.access-editor-tools { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 8px; }
+.access-editor-tools > .access-search { flex:1 1 150px; }
+.access-editor-tools select { min-width:0; max-width:100%; height:34px; padding:0 9px; border:1px solid #e2eae5; border-radius:var(--radius-input); background:#fff; color:#617c6c; font:inherit; font-size:11px; cursor:pointer; }
+.access-editor-tools select:disabled { opacity:.5; cursor:not-allowed; }
+.access-permissions { max-height:470px; overflow-y:auto; scrollbar-width:thin; border:1px solid #e1ebe5; border-radius:var(--radius-inset); }
+.access-group > header { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; gap:10px; padding:9px 12px; background:#edf5f0; color:#397052; }
+.access-group h3 { margin:0; font-size:11px; font-weight:600; }
+.access-group > header > span { color:#8ca291; font-size:10px; }
+.access-feature { display:grid; grid-template-columns:145px minmax(0,1fr); gap:10px; padding:12px; border-bottom:1px solid #edf2ee; }
+.access-group:last-child .access-feature:last-child { border-bottom:0; }
+.access-feature-name { display:flex; align-items:flex-start; flex-wrap:wrap; align-content:center; gap:5px; }
+.access-feature-name strong { color:#365442; font-size:11px; font-weight:500; }
+.access-planned { padding:1px 5px; border-radius:4px; background:#f4f5f3; color:#9a9f97; font-size:9px; }
+.access-options { display:flex; flex-wrap:wrap; align-items:center; gap:7px 11px; }
+.access-options > label { display:inline-flex; align-items:center; gap:5px; color:#6c8072; font-size:11px; cursor:pointer; }
+.access-options > label.is-checked { color:#246b46; }
+.access-options input { width:13px; height:13px; margin:0; accent-color:#118b59; cursor:pointer; }
+.access-options input:disabled { cursor:not-allowed; }
+.access-editor-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-top:1px solid #edf2ee; padding-top:15px; margin-top:15px; }
+.access-editor-footer > span { color:#8b9a90; font-size:10px; }
+.access-editor-footer > div { display:flex; gap:8px; margin-left:auto; }
+.access-editor-footer button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; padding:7px 12px; border:1px solid #dce7df; border-radius:var(--radius-control); background:#fff; color:#55725f; font:inherit; font-size:11px; cursor:pointer; }
+.access-editor-footer button.data-primary { background:#075443; border-color:#075443; color:#fff; }
+.access-editor-footer button:hover:not(:disabled) { background:#edf6f0; }
+.access-editor-footer button.data-primary:hover:not(:disabled) { background:#087352; }
+.access-editor-footer button:disabled { opacity:.45; cursor:not-allowed; }
+.access-editor-footer .icon-mask { width:13px; height:13px; }
+.access-page .access-empty { padding:24px 14px; margin:0; color:#93a297; text-align:center; font-size:11px; }
+.access-confirm { color:#4a6354; font-size:12px; line-height:1.6; }
+.access-confirm p { margin:0; }
+.access-confirm h3 { margin:16px 0 6px; color:#38704e; font-size:12px; }
+.access-confirm ul { margin:0; padding-left:18px; }
+.access-page button:focus-visible { outline:2px solid #159368; outline-offset:2px; }
+@media(max-width:1100px) { .access-layout { grid-template-columns:minmax(0,1fr) 240px; gap:16px; }.access-feature { grid-template-columns:minmax(0,1fr); gap:9px; } }
+@media(max-width:767px) { .access-layout { grid-template-columns:minmax(0,1fr); }.access-user-list { max-height:190px; }.access-editor { padding:16px; }.access-editor-tools > .access-search { flex-basis:100%; }.access-editor-tools > select { flex:1; width:0; }.access-permissions { max-height:540px; } }
+
+.access-inline-heading { display:flex; align-items:center; gap:6px; min-width:0; }

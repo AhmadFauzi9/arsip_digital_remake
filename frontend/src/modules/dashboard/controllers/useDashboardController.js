@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useShell } from "@/modules/shell";
+import { useMasterData } from "@/modules/master";
 import { DASHBOARD_DEMO_STATS } from "../models/dashboard";
 
 export default function useDashboardController() {
   const { user } = useShell();
+  const { classes, years, activeYear } = useMasterData();
+  const stats = { ...DASHBOARD_DEMO_STATS, total_kelas: classes.length, tahun_ajaran_aktif: activeYear?.name || "", total_tahun_ajaran: years.length, year_context: activeYear ? "READY" : "EMPTY" };
   const [loading, setLoading] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -17,5 +20,5 @@ export default function useDashboardController() {
     timer.current = setTimeout(() => setLoading(false), 200);
   }
 
-  return { user, userLoading: false, stats: DASHBOARD_DEMO_STATS, loading, error: null, refresh };
+  return { user, userLoading: false, stats, loading, error: null, refresh };
 }

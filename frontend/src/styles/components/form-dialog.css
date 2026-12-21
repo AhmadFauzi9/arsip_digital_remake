@@ -1,0 +1,16 @@
+.ui-form-dialog-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:16px; background:#102c255c; backdrop-filter:blur(3px); }
+.ui-form-dialog { display:flex; flex-direction:column; width:min(660px,100%); max-height:calc(100dvh - 32px); min-width:0; border:1px solid #dce7e1; border-radius:var(--radius-container); background:#fff; color:#183040; box-shadow:0 24px 64px #102c2533; font:12px/1.5 Rubik,system-ui,sans-serif; overflow:hidden; }
+.ui-form-dialog > header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; border-bottom:1px solid #edf2ef; flex-shrink:0; }
+.ui-form-dialog > header h2 { margin:0; font-size:15px; font-weight:600; }
+.ui-form-dialog-heading { min-width:0; }
+.ui-form-dialog-subtitle { margin:6px 0 0; color:#718393; font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.ui-form-dialog > header > button { display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:var(--radius-menu); background:#f1f6f3; color:#476357; cursor:pointer; }
+.ui-form-dialog-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:20px; }
+.ui-form-dialog-footer { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; flex-shrink:0; margin:0; padding:16px 20px; border-top:1px solid #edf2ef; background:#fff; }
+.ui-form-dialog-footer button { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px; border:1px solid #dce7e1; border-radius:var(--radius-control); background:#fff; color:#476357; font:inherit; font-size:12px; cursor:pointer; }
+.ui-form-dialog-footer button:disabled,.ui-form-dialog > header button:disabled { opacity:.45; cursor:not-allowed; }
+.ui-form-dialog-footer .data-danger { border-color:transparent; background:#d83b50; color:#fff; }
+.data-primary,.ui-form-dialog .data-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 14px; border:1px solid transparent; border-radius:var(--radius-control); background:#075443; color:#fff; font-size:12px; font-weight:600; }
+.data-primary:hover,.ui-form-dialog .data-primary:hover { background:#0b7754; }
+.ui-form-dialog button:focus-visible { outline:2px solid #0b8b57; outline-offset:2px; }
+@media(max-width:480px) { .ui-form-dialog > header { padding:14px 16px; } .ui-form-dialog-body { padding:16px; } .ui-form-dialog-footer { padding:14px 16px; } }

@@ -1,0 +1,6 @@
+.ui-multi-select { min-width:0; }
+.ui-multi-values { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.ui-multi-value { display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:4px 6px 4px 9px; border-radius:var(--radius-menu); background:#e7f3ec; color:#11624d; }
+.ui-multi-value > span { min-width:0; overflow-wrap:anywhere; }
+.ui-multi-value > button { display:grid; place-items:center; flex:none; width:24px; height:24px; padding:0; border:0; border-radius:var(--radius-menu); background:transparent; color:inherit; cursor:pointer; }
+.ui-multi-value > button:hover { background:#d1e8db; }

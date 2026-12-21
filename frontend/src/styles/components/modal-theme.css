@@ -75,19 +75,19 @@
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {
   min-width: 0; max-width: 100%; background-color: #fff !important;
-  color: #243e35; border: 1px solid #d3dfd9 !important; border-radius: 8px !important;
+  color: #243e35; border: 1px solid #d3dfd9 !important; border-radius: var(--radius-input) !important;
 }
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[type="file"] {
   width: 100%; padding: 6px; font-size: 12px;
 }
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[type="file"]::file-selector-button {
-  margin-right: 10px; padding: 7px 12px; border: 0; border-radius: 6px;
+  margin-right: 10px; padding: 7px 12px; border: 0; border-radius: var(--radius-input);
   background: var(--modal-soft); color: var(--modal-green); font: inherit; font-weight: 600; cursor: pointer;
 }
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
 :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--modal-green); }
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
-:is(button,input,select,textarea,summary):focus-visible { outline: 2px solid #059669 !important; outline-offset: 3px; }
+:is(button,summary):focus-visible { outline: 2px solid #059669 !important; outline-offset: 3px; }
 :is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[aria-invalid="true"] { border-color: #dc2626 !important; }
 .app-modal-status-icon { width: 36px !important; height: 36px !important; font-size: 20px !important; box-shadow: none !important; }
 .modal-help { color: #475569; font-size: 12px; line-height: 1.6; min-width: 0; }
@@ -140,7 +140,7 @@
 .master-data-dialog .teacher-account-dialog-actions > button:last-child {
   background: var(--modal-green, #075443) !important; background-image: none !important; color: #fff !important; border-color: var(--modal-green, #075443) !important; box-shadow: none !important;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) :is(thead th,.bg-brand-50,.bg-brand-50) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) .bg-brand-50 {
   background-color: #ecfdf5 !important; color: #064e3b !important;
 }
 :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) :is(.border-brand-100,.border-brand-200,.border-brand-100) { border-color: #dce8e3 !important; }
@@ -248,10 +248,12 @@
   max-width: min(1080px, calc(100vw - 24px)) !important;
 }
 .master-data-dialog .md-dialog-shell { max-height: min(calc(85dvh - 2px), calc(100dvh - 26px)); }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(p,li,dt,dd,label,td,th,input,select,textarea,button,summary,.text-sm,.text-base,.text-lg,.text-xl,.text-2xl,.modal-body span:not(.icon-mask):not(.simatsama-fa-glyph)) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(p,li,dt,dd,td,th,input,select,textarea,button,summary,.text-sm,.text-base,.text-lg,.text-xl,.text-2xl,.modal-body span:not(.icon-mask):not(.simatsama-fa-glyph)):not(label) {
   font-size: var(--modal-font-size) !important;
   line-height: 1.5;
 }
+/* Label lebih kecil dari nilai input; token juga berlaku pada portal. */
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) label:not(.sr-only) { font-size: var(--font-size-label) !important; }
 :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(small,.text-xs,.modal-help,.ms-helper) { font-size: 11px; }
 :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(h1,h2,h3,h4) { font-size: 14px !important; line-height: 1.4; }
 :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header,header.bg-gradient-to-r) {

@@ -1,14 +1,99 @@
 /* Sumber tunggal radius UI. Menu baru wajib memakai token atau kelas bersama. */
 :root {
-  --radius-card: 20px;
+  --page-heading-gap: 20px; /* Jarak header halaman ke container pertama */
+  --font-size-label: 11px; /* Label input pada halaman dan modal */
+  --label-gap: 4px; /* Jarak vertikal label ke input */
+  --label-inset: 6px; /* Jarak kiri teks label, tanpa menggeser kontrol */
+  --select-arrow-inset: 12px; /* Jarak panah dropdown dari sisi kanan */
+  --select-arrow-size: 12px;
+  --select-arrow-space: 34px; /* Ruang teks agar tidak bertabrakan dengan panah */
+  --input-focus-border: #89c9aa;
+  --input-focus-halo: #0b8b5710;
+  --input-focus-width: 3px;
+  --input-focus-shadow: 0 0 0 var(--input-focus-width) var(--input-focus-halo);
+  --table-header-bg: #d4e9df;
+  --table-header-text: #075443;
+  --table-header-border: #bdd8cb;
+  --table-row-bg: #ffffff;
+  --table-row-alt-bg: #f5f8f7;
+  --table-row-hover-bg: #f0f6f3;
+  --table-row-selected-bg: #eef7f2;
+  --table-row-selected-hover-bg: #e3f0e8;
+  --table-row-selected-divider: #d5e5db;
+  --radius-card: 24px; /* Kartu/container utama */
   --radius-container: var(--radius-card);
-  --radius-inset: 12px;
-  --radius-popover: 12px;
-  --radius-control: 10px;
-  --radius-menu: 8px;
-  --radius-toast: 18px;
+  --radius-inset: 16px; /* Panel di dalam kartu */
+  --radius-popover: 12px; /* Dropdown */
+  --radius-control: 12px; /* Tombol dan kontrol lainnya */
+  --radius-input: 12px; /* Input, textarea, select, pencarian; termasuk modal */
+  --radius-menu: 10px; /* Menu navigasi */
+  --radius-toast: 18px; /* Toast */
 }
 
 .ui-card,
 .ui-container { border-radius: var(--radius-card); }
 .ui-inset { border-radius: var(--radius-inset); }
+
+/* Dasar kontrol baru, juga berlaku pada form yang dirender melalui portal. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="image"]), select, textarea) {
+  border-radius: var(--radius-input);
+}
+input[type="file"]::file-selector-button { border-radius: var(--radius-input); }
+/* Berlaku pada seluruh select tunggal, termasuk modal/portal. Tetap native
+   untuk pilihan/keyboard; hanya indikator tertutup yang diganti. */
+select:not([multiple]):not([size]),select:not([multiple])[size="1"] {
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:url("/icons/select-chevron.svg") !important;
+  background-repeat:no-repeat !important;
+  background-position:right var(--select-arrow-inset) center !important;
+  background-size:var(--select-arrow-size) var(--select-arrow-size) !important;
+  padding-right:var(--select-arrow-space) !important;
+}
+@media (forced-colors:active) {
+  select:not([multiple]):not([size]),select:not([multiple])[size="1"] { -webkit-appearance:auto; appearance:auto; background-image:none !important; }
+}
+:is(input,select,textarea):disabled { cursor:not-allowed !important; caret-color:transparent; }
+/* Satu gaya fokus kontrol untuk halaman dan portal modal. Tombol tetap memakai
+   indikator keyboard sendiri; state kontrol membatasi aturan ke isian aktif. */
+:root :is(input,select,textarea):not([readonly]):not(:disabled):not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"]):is(:focus,:focus-visible),
+:root .ui-focus-shell:focus-within {
+  outline:none !important;
+  outline-offset:0 !important;
+  border-color:var(--input-focus-current-border,var(--input-focus-border)) !important;
+  box-shadow:var(--input-focus-current-shadow,var(--input-focus-shadow)) !important;
+  transform:none !important;
+}
+/* Status invalid tetap jelas dan tidak tertutup fokus hijau. */
+:is(input,select,textarea)[aria-invalid="true"],.ui-focus-shell:has([aria-invalid="true"]) {
+  --input-focus-current-border:#dc2626;
+  --input-focus-current-shadow:0 0 0 var(--input-focus-width) #dc262610;
+}
+/* Pembungkus memiliki border/halo; input di dalamnya tidak membuat kotak kedua. */
+:root .ui-focus-shell :is(input,textarea):not([readonly]):not(:disabled):is(:focus,:focus-visible) {
+  outline:none !important;
+  outline-offset:0 !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+:root :is(input[type="checkbox"],input[type="radio"]):focus-visible {
+  outline:2px solid var(--input-focus-border) !important;
+  outline-offset:2px !important;
+  box-shadow:var(--input-focus-shadow) !important;
+}
+@media (forced-colors:active) {
+  :root :is(input,select,textarea):not([readonly]):not(:disabled):not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="hidden"],[type="button"],[type="submit"],[type="reset"],[type="image"]):focus-visible,
+  :root :is(input[type="checkbox"],input[type="radio"]):focus-visible,
+  :root .ui-focus-shell:focus-within { outline:2px solid Highlight !important; outline-offset:2px !important; }
+  :root .ui-focus-shell :is(input,textarea):not([readonly]):not(:disabled):focus-visible { outline:none !important; }
+}
+:where(label, .ui-field-label) { font-size: var(--font-size-label); }
+
+/* Label membungkus input: beri jarak pada teksnya, bukan seluruh field. */
+:where(label:has(> .ui-clearable, > input:not([type="checkbox"], [type="radio"], [type="hidden"]), > select, > textarea, > span > .ui-clearable)) {
+  text-indent: var(--label-inset);
+  row-gap: var(--label-gap);
+}
+:where(label:has(> .ui-clearable, > input:not([type="checkbox"], [type="radio"], [type="hidden"]), > select, > textarea, > span > .ui-clearable)) > * {
+  text-indent: 0;
+}

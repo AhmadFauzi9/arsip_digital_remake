@@ -1,0 +1,25 @@
+/* Palet tabel bersama; ukuran/kolom/typography tetap milik komponen.
+   Row header di tbody dan status/error cell tidak menjadi header kolom. */
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > thead > tr > th {
+  background:var(--table-header-bg);
+  color:var(--table-header-text);
+  border-bottom:1px solid var(--table-header-border);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr {
+  background:var(--table-row-bg);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr:nth-child(even) {
+  background:var(--table-row-alt-bg);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr:hover {
+  background:var(--table-row-hover-bg);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr.is-selected {
+  background:var(--table-row-selected-bg);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr.is-selected:hover {
+  background:var(--table-row-selected-hover-bg);
+}
+:root :is(.ui-table,.data-table,.master-settings-table,.activity-table,.account-page table) > tbody > tr.is-selected > :is(td,th) {
+  box-shadow:inset 0 -1px 0 var(--table-row-selected-divider);
+}

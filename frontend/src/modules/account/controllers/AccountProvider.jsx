@@ -3,12 +3,14 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import useObjectUrl from "@/hooks/useObjectUrl";
 import { INITIAL_PROFILE, INITIAL_ACTIVITY, createSecurityPreview } from "../models/account";
+import { INITIAL_BIODATA, normalizeBiodata } from "../models/biodata";
 
 const AccountContext = createContext(null);
 
 export function AccountProvider({ children }) {
   const [profile, setProfile] = useState(() => ({ ...INITIAL_PROFILE }));
   const [photo, setPhoto] = useState(null);
+  const [biodata, setBiodata] = useState(() => ({ ...INITIAL_BIODATA }));
   const photoUrl = useObjectUrl(photo);
   const [activity, setActivity] = useState(() => [...INITIAL_ACTIVITY]);
   const [security, setSecurity] = useState(createSecurityPreview);
@@ -19,16 +21,23 @@ export function AccountProvider({ children }) {
     setActivity(rows => [row, ...rows].slice(0, 200));
   }, []);
 
-  const saveProfile = useCallback((draft, selectedPhoto, remove, passwordChanged) => {
-    setProfile(old => ({ ...old, nama: draft.nama.trim(), username: draft.username.trim(), email: draft.email.trim(), revision: old.revision + 1 }));
+  const saveAccountSettings = useCallback((draft, selectedPhoto, remove, passwordChanged) => {
+    setProfile(old => ({ ...old, username: draft.username.trim(), email: draft.email.trim(), revision: old.revision + 1 }));
     if (selectedPhoto) setPhoto(selectedPhoto);
     else if (remove) setPhoto(null);
     recordActivity("PROFILE_UPDATED");
     if (passwordChanged) recordActivity("PASSWORD_CHANGED");
   }, [recordActivity]);
 
+  const saveBiodata = useCallback(draft => {
+    setBiodata(normalizeBiodata(draft));
+    setProfile(old => ({ ...old, nama: draft.nama.trim(), revision: old.revision + 1 }));
+    recordActivity("BIODATA_UPDATED");
+  }, [recordActivity]);
+
   const resetAccount = useCallback(() => {
     setProfile({ ...INITIAL_PROFILE }); setPhoto(null);
+    setBiodata({ ...INITIAL_BIODATA });
     setActivity([...INITIAL_ACTIVITY]); setSecurity(createSecurityPreview());
     sequence.current = 0;
   }, []);
@@ -40,7 +49,7 @@ export function AccountProvider({ children }) {
 
   return <AccountContext.Provider value={{
     profile: user, user, activity, security, setSecurity,
-    saveProfile, recordActivity, resetAccount,
+    biodata, saveBiodata, saveAccountSettings, recordActivity, resetAccount,
   }}>{children}</AccountContext.Provider>;
 }
 

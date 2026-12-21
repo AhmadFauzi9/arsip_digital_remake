@@ -4,8 +4,14 @@ Repository: [arsip_digital_remake](https://github.com/AhmadFauzi9/arsip_digital_
 
 Pembuatan ulang SI-MATSAMA dengan frontend Next.js, JSX, dan Tailwind CSS.
 Backend direncanakan memakai Go dengan MySQL. Saat ini tersedia frontend login,
-dashboard, profil, aktivitas dan keamanan akun pratinjau, serta dokumentasi
+dashboard, Data Guru, Wali Kelas, Koordinator, Master Kelas/Tahun Ajaran, Hak Akses Pengguna, Profil Saya (termasuk biodata guru), aktivitas dan keamanan akun pratinjau, serta dokumentasi
 Docusaurus; backend belum dibuat.
+
+Tambah Guru dan impor mendukung penugasan awal opsional. Detail Guru menampilkan
+penugasan tahun aktif; menu Riwayat Penugasan menampilkan lintas tahun. Perubahan
+penugasan tetap dikelola melalui Wali Kelas/Koordinator. Dari Riwayat Penugasan,
+pilih guru pada satu tahun lama lalu gunakan Salin ke Tahun Aktif untuk
+melanjutkan penugasan melalui pratinjau dan pemeriksaan konflik.
 
 ## Menjalankan frontend
 
@@ -42,11 +48,19 @@ Buka http://localhost:3003. Dokumentasi utama berada di `documentation/docs/`:
 - [Menjalankan proyek](documentation/docs/02-menjalankan-proyek.md)
 - [Panduan login](documentation/docs/panduan-menu/01-login.md)
 - [Panduan dashboard](documentation/docs/panduan-menu/02-dashboard.md)
-- [Profil](documentation/docs/panduan-menu/03-profil.md),
+- [Data Guru](documentation/docs/panduan-menu/07-data-guru.md) dan
+  [Wali Kelas](documentation/docs/panduan-menu/11-wali-kelas.md) dan
+  [Koordinator](documentation/docs/panduan-menu/12-koordinator.md)
+- [Hak Akses Pengguna](documentation/docs/panduan-menu/10-hak-akses-pengguna.md)
+- [Master Kelas](documentation/docs/panduan-menu/08-master-kelas.md) dan
+  [Master Tahun Ajaran](documentation/docs/panduan-menu/09-master-tahun-ajaran.md)
+- [Profil Saya dan Biodata](documentation/docs/panduan-menu/03-profil.md),
   [Aktivitas Akun](documentation/docs/panduan-menu/04-aktivitas-akun.md),
   [Keamanan Akun dan Logout](documentation/docs/panduan-menu/05-keamanan-akun-dan-logout.md)
 - [Modular, MVC dan DRY](documentation/docs/pengembangan/01-arsitektur-modular.md)
+- [Standar toolbar aksi](documentation/docs/frontend/11-toolbar-bersama.md)
 - [Aturan dokumentasi](documentation/docs/pengembangan/02-pola-dokumentasi.md)
+- [Pesan, validasi dan notifikasi](documentation/docs/frontend/08-pesan-dan-notifikasi.md)
 - [Riwayat perubahan](documentation/docs/catatan/01-riwayat-perubahan.md)
 
 Setiap perubahan wajib memperbarui dokumentasi terkait pada pekerjaan yang sama.
@@ -63,6 +77,10 @@ frontend/
     modules/dashboard/ Isi dashboard dan data contoh
     modules/shell/     Layout, sidebar, navbar dan interaksi navigasi
     modules/account/   Profil, aktivitas, keamanan simulasi dan state akun bersama
+    modules/access/    Pengguna dan izin fitur pratinjau; MVC dan state bersama
+    modules/master/    Kelas, tahun aktif dan referensi penugasan sementara
+    modules/teachers/  Data Guru, Wali Kelas dan alur akun contoh; MVC dengan provider sementara
+    modules/coordinators/ Katalog jabatan dari Excel dan penugasan beberapa guru per tahun
     components/ui/     Komponen UI bersama
     styles/            CSS sumber yang mempertahankan tampilan
     utils/             Pemetaan ikon lokal

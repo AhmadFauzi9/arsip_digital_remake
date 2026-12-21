@@ -1,0 +1,8 @@
+.ui-feedback-overlay { z-index:11500; }
+.ui-form-dialog.ui-feedback-dialog { width:min(440px,100%); }
+.ui-feedback-message { display:flex; align-items:flex-start; gap:12px; }
+.ui-feedback-message p { flex:1; min-width:0; margin:0; padding-top:4px; color:#475e53; font-size:12px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+.ui-feedback-symbol { display:grid; place-items:center; flex:0 0 36px; height:36px; border-radius:var(--radius-inset); }
+.ui-feedback-dialog .ui-feedback-symbol > .icon-mask { width:18px; height:18px; }
+.ui-feedback-message.is-validation .ui-feedback-symbol { background:#fff5dc; color:#9a7010; }
+.ui-feedback-message.is-error .ui-feedback-symbol { background:#fff0f2; color:#c3354c; }

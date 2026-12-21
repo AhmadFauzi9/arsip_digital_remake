@@ -1,0 +1,509 @@
+{
+  "file": "STRUKTUR_ORGANISASI_MTSA_2026-2027.xlsx",
+  "sheet": "Data Guru Jabatan & Koordinator",
+  "range": "A6:E55",
+  "year": "2026/2027",
+  "sha256": "3eaff7a0e6593d45107463cbe701296885fe3230b48f1037ca7afc7cafa6cdf0",
+  "rows": [
+    {
+      "id": "org-source-6",
+      "nama": "Sunaryo, S.Pd",
+      "jabatan": "Waka Kurikulum Putra",
+      "jp": 14,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 1,
+      "sourceRow": 6
+    },
+    {
+      "id": "org-source-7",
+      "nama": "Leni Agustina, S.Si., Gr.",
+      "jabatan": "Waka Kurikulum Putri",
+      "jp": 14,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 2,
+      "sourceRow": 7
+    },
+    {
+      "id": "org-source-8",
+      "nama": "Iza Ahsin Daroini, S.Pd",
+      "jabatan": "Waka Kesiswaan Putra",
+      "jp": 12,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 3,
+      "sourceRow": 8
+    },
+    {
+      "id": "org-source-9",
+      "nama": "Faya Riyaningsih, S.Pd",
+      "jabatan": "Waka Kesiswaan Putri",
+      "jp": 12,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 4,
+      "sourceRow": 9
+    },
+    {
+      "id": "org-source-10",
+      "nama": "M. Mukhtar Latifil Ansori, S.E",
+      "jabatan": "Waka Humasy Putra",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 5,
+      "sourceRow": 10
+    },
+    {
+      "id": "org-source-11",
+      "nama": "Vina Shofwil Widaad, M.Pd",
+      "jabatan": "Waka Humasy Putri",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 6,
+      "sourceRow": 11
+    },
+    {
+      "id": "org-source-12",
+      "nama": "Asad Munandir, S.Pd",
+      "jabatan": "Waka Sarana dan Prasarana Putra",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 7,
+      "sourceRow": 12
+    },
+    {
+      "id": "org-source-13",
+      "nama": "Lilin Achsani Ulfa, S.E., Gr.",
+      "jabatan": "Waka Sarana dan Prasarana Putri",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 8,
+      "sourceRow": 13
+    },
+    {
+      "id": "org-source-14",
+      "nama": "Nining Pratiwi, S.Si",
+      "jabatan": "Bendahara",
+      "jp": 12,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 9,
+      "sourceRow": 14
+    },
+    {
+      "id": "org-source-15",
+      "nama": "M. Ali Nasihin, S.Pd",
+      "jabatan": "Bendahara BOS",
+      "jp": 12,
+      "sumber": "Sekolah",
+      "year": "2026/2027",
+      "sourceNo": 10,
+      "sourceRow": 15
+    },
+    {
+      "id": "org-source-16",
+      "nama": "Kumalasari, S.Pd., Gr.",
+      "jabatan": "Pembina OSIS Putra",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 11,
+      "sourceRow": 16
+    },
+    {
+      "id": "org-source-17",
+      "nama": "Siti Lailatul Badriyah, S.Pd",
+      "jabatan": "Pembina OSIS Putri",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 12,
+      "sourceRow": 17
+    },
+    {
+      "id": "org-source-18",
+      "nama": "Rijala Wanur, S.Pd",
+      "jabatan": "Koord. BP/BK dan BP/BK 1 | Koord. Beasiswa kurang mampu Putra",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 13,
+      "sourceRow": 18
+    },
+    {
+      "id": "org-source-19",
+      "nama": "Roisatul Azizah, S.Pd",
+      "jabatan": "BP/BK 4 | Koord. Beasiswa kurang mampu Putri",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 14,
+      "sourceRow": 19
+    },
+    {
+      "id": "org-source-20",
+      "nama": "Aris Fadhilah, S.Pd.I., Gr.",
+      "jabatan": "BP/BK 2",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 15,
+      "sourceRow": 20
+    },
+    {
+      "id": "org-source-21",
+      "nama": "Khoirul Walid Sifaul Fatih, S.Sos",
+      "jabatan": "BP/BK 3",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 16,
+      "sourceRow": 21
+    },
+    {
+      "id": "org-source-22",
+      "nama": "Rara Imanda, S.Pd",
+      "jabatan": "BP/BK 5",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 17,
+      "sourceRow": 22
+    },
+    {
+      "id": "org-source-23",
+      "nama": "Aulia Shinta Rosyadi, S.Sos",
+      "jabatan": "BP/BK 6",
+      "jp": 8,
+      "sumber": "Yayasan",
+      "year": "2026/2027",
+      "sourceNo": 18,
+      "sourceRow": 23
+    },
+    {
+      "id": "org-source-24",
+      "nama": "M. Arif Rohmatullah, S.Pd., Gr.",
+      "jabatan": "Operator | Koord. PIP",
+      "jp": 14,
+      "sumber": "Sekolah",
+      "year": "2026/2027",
+      "sourceNo": 20,
+      "sourceRow": 24
+    },
+    {
+      "id": "org-source-25",
+      "nama": "Yusuf Febrianto, A.Ma",
+      "jabatan": "Ka. Tata Usaha",
+      "jp": 3,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 19,
+      "sourceRow": 25
+    },
+    {
+      "id": "org-source-26",
+      "nama": "M. Mukhtar Latifil Ansori, S.E",
+      "jabatan": "Even Organizer MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 21,
+      "sourceRow": 26
+    },
+    {
+      "id": "org-source-27",
+      "nama": "Achmad Hadi Makin, S.Pd., Gr.",
+      "jabatan": "Koord. Unggulan MIPA Putra/Koordinator Lomba Akademik",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 22,
+      "sourceRow": 27
+    },
+    {
+      "id": "org-source-28",
+      "nama": "Ismawati, S.Pd., Gr.",
+      "jabatan": "Koord. Unggulan MIPA Putri/Koordinator Lomba Akademik",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 23,
+      "sourceRow": 28
+    },
+    {
+      "id": "org-source-29",
+      "nama": "Mohammad Fathul Qorib, S.Pd",
+      "jabatan": "Koord. Unggulan Bahasa Inggris Putra",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 24,
+      "sourceRow": 29
+    },
+    {
+      "id": "org-source-30",
+      "nama": "M. Arif Rohmatullah, S.Pd., Gr.",
+      "jabatan": "Koord. Unggulan Bahasa Inggris Putri",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 25,
+      "sourceRow": 30
+    },
+    {
+      "id": "org-source-31",
+      "nama": "Moh. Harun Al Rosyid, S.Pd., Gr.",
+      "jabatan": "Koord. Unggulan Tahfidz Putra",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 26,
+      "sourceRow": 31
+    },
+    {
+      "id": "org-source-32",
+      "nama": "Ulin Ni'mah, S.Pd., S.Ag., Gr.",
+      "jabatan": "Koord. Unggulan Tahfidz Putri An Nahdloh",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 27,
+      "sourceRow": 32
+    },
+    {
+      "id": "org-source-33",
+      "nama": "Durrotun Nafisah, S.Pd",
+      "jabatan": "Koord. Unggulan Tahfidz Putri Nurul Qur'an",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 28,
+      "sourceRow": 33
+    },
+    {
+      "id": "org-source-34",
+      "nama": "Athi' Khoirotin, S.Pd.I., Gr.",
+      "jabatan": "Koord. Unggulan Bahasa Arab Putra | Koord. Ekstrakurikuler Putra | Koord. Panggung Ekspresi Putra | Koord. Pembinaan Prestasi Non Akademik",
+      "jp": 8,
+      "sumber": "Unggulan & Ekstra",
+      "year": "2026/2027",
+      "sourceNo": 29,
+      "sourceRow": 34
+    },
+    {
+      "id": "org-source-35",
+      "nama": "Emil Naila Sa'da Dinina, M.Pd",
+      "jabatan": "Koord. Unggulan Bahasa Arab Putri",
+      "jp": 4,
+      "sumber": "Unggulan",
+      "year": "2026/2027",
+      "sourceNo": 30,
+      "sourceRow": 35
+    },
+    {
+      "id": "org-source-36",
+      "nama": "Umi Afifatur Rofiqoh, S.Pd",
+      "jabatan": "Koord. Ekstrakurikuler Putra | Koord. Panggung Ekspresi Putra | Koord. Pembinaan Prestasi Non Akademik",
+      "jp": 4,
+      "sumber": "Ekstra",
+      "year": "2026/2027",
+      "sourceNo": 31,
+      "sourceRow": 36
+    },
+    {
+      "id": "org-source-37",
+      "nama": "Laila Ulfa Ayu, S.E",
+      "jabatan": "Koord. Ekstrakurikuler Putri | Koord. Panggung Ekspresi Putri",
+      "jp": 4,
+      "sumber": "Ekstra",
+      "year": "2026/2027",
+      "sourceNo": 32,
+      "sourceRow": 37
+    },
+    {
+      "id": "org-source-38",
+      "nama": "Ufiq Amalia, S.Pd., Gr.",
+      "jabatan": "Koord. Ekstrakurikuler Putri | Koord. Panggung Ekspresi Putri",
+      "jp": 4,
+      "sumber": "Ekstra",
+      "year": "2026/2027",
+      "sourceNo": 33,
+      "sourceRow": 38
+    },
+    {
+      "id": "org-source-39",
+      "nama": "Moh. Aufal Marom, M.Pd",
+      "jabatan": "Koord. Kelas Terpadu Putra (Diniyah Anak Asuh Putra)",
+      "jp": 4,
+      "sumber": "Madin anak asuh",
+      "year": "2026/2027",
+      "sourceNo": 34,
+      "sourceRow": 39
+    },
+    {
+      "id": "org-source-40",
+      "nama": "Nuril Imaniyyah, S.Pd",
+      "jabatan": "Koord. Kelas Terpadu Putri (Diniyah Anak Asuh Putri)",
+      "jp": 4,
+      "sumber": "Madin anak asuh",
+      "year": "2026/2027",
+      "sourceNo": 35,
+      "sourceRow": 40
+    },
+    {
+      "id": "org-source-41",
+      "nama": "Rif'an Anas Fauzi, M.Pd., Gr.",
+      "jabatan": "Koord. Pramuka Putra",
+      "jp": 4,
+      "sumber": "Pramuka",
+      "year": "2026/2027",
+      "sourceNo": 36,
+      "sourceRow": 41
+    },
+    {
+      "id": "org-source-42",
+      "nama": "Himam Ali Wafa, S.Sos",
+      "jabatan": "Koord. Pramuka Putri",
+      "jp": 4,
+      "sumber": "Pramuka",
+      "year": "2026/2027",
+      "sourceNo": 37,
+      "sourceRow": 42
+    },
+    {
+      "id": "org-source-43",
+      "nama": "Ahmad Ali Musyaffa' Filwaro, S.Sos",
+      "jabatan": "Koord. Tim Marketing MTsA",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 38,
+      "sourceRow": 43
+    },
+    {
+      "id": "org-source-44",
+      "nama": "Vina Shofwil Widaad, M.Pd",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 39,
+      "sourceRow": 44
+    },
+    {
+      "id": "org-source-45",
+      "nama": "Umi Afifatur Rofiqoh, S.Pd",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 40,
+      "sourceRow": 45
+    },
+    {
+      "id": "org-source-46",
+      "nama": "Syafiudin, S.Pd",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 41,
+      "sourceRow": 46
+    },
+    {
+      "id": "org-source-47",
+      "nama": "M. Mukhtar Latifil Ansori, S.E",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 42,
+      "sourceRow": 47
+    },
+    {
+      "id": "org-source-48",
+      "nama": "Emil Naila Sa'da Dinina, M.Pd",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 43,
+      "sourceRow": 48
+    },
+    {
+      "id": "org-source-49",
+      "nama": "M. Arif Rohmatullah, S.Pd., Gr.",
+      "jabatan": "Tim Marketing MTsA",
+      "jp": null,
+      "sumber": "",
+      "year": "2026/2027",
+      "sourceNo": 44,
+      "sourceRow": 49
+    },
+    {
+      "id": "org-source-50",
+      "nama": "Eko Dewi Nugro Hety, S.Pd",
+      "jabatan": "Koord. Pertamanan Putri",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 45,
+      "sourceRow": 50
+    },
+    {
+      "id": "org-source-51",
+      "nama": "Fahmi Nasri",
+      "jabatan": "Koord. Kebersihan dan Pertamanan Putra",
+      "jp": 5,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 46,
+      "sourceRow": 51
+    },
+    {
+      "id": "org-source-52",
+      "nama": "Rini Nurdiana, S.Pd., Gr.",
+      "jabatan": "Koord. Kebersihan Putri",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 47,
+      "sourceRow": 52
+    },
+    {
+      "id": "org-source-53",
+      "nama": "Mar'atus Sholehah, S.Pd., Gr.",
+      "jabatan": "Koord. Adabiyah Siswa dan Guru Putri",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 48,
+      "sourceRow": 53
+    },
+    {
+      "id": "org-source-54",
+      "nama": "Nur Hasim",
+      "jabatan": "Koord. Adabiyah Siswa dan Guru Putra | Koord. LKS dan Atribut",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 49,
+      "sourceRow": 54
+    },
+    {
+      "id": "org-source-55",
+      "nama": "Ngainun Naim, S.Ag",
+      "jabatan": "Koord. AL BALAGHI",
+      "jp": 4,
+      "sumber": "Pembiasaan",
+      "year": "2026/2027",
+      "sourceNo": 50,
+      "sourceRow": 55
+    }
+  ]
+}

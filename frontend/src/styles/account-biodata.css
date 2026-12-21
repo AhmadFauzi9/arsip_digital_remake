@@ -1,0 +1,25 @@
+.biodata-summary-details {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin: 20px 0 0;
+  padding: 16px;
+  border-radius: var(--radius-inset);
+  background: #f4f8f6;
+  text-align: center;
+}
+.biodata-summary-details div { display: grid; gap: 4px; min-width: 0; }
+.biodata-summary-details dt { color: #64776f; font-size: 11px; font-weight: 400; }
+.biodata-summary-details dd { margin: 0; color: #183f32; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.biodata-birthday {
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
+  padding: 16px 12px;
+  border-radius: var(--radius-inset);
+  background: linear-gradient(120deg, #d9f1e3, #f7f0d6);
+  color: #075443;
+}
+.biodata-birthday-decoration { display: block; margin-bottom: 6px; color: #af822b; font-size: 24px; line-height: 1; }
+.biodata-birthday strong { display: block; font-size: 13px; font-weight: 600; }
+.account-page .biodata-birthday p { margin-top: 5px; color: #476755; font-size: 11px; }

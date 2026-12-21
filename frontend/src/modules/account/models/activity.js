@@ -8,7 +8,7 @@ export const ACTIVITY_CATEGORIES = [
 ];
 
 export function activityCategory(action) {
-  if (action === "PROFILE_UPDATED") return "profile";
+  if (["PROFILE_UPDATED", "BIODATA_UPDATED"].includes(action)) return "profile";
   if (["LOGIN", "LOGOUT", "OTHER_SESSIONS_REVOKED"].includes(action)) return "session";
   return "security";
 }

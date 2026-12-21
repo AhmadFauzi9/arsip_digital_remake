@@ -56,6 +56,7 @@
 
 .dashboard-compact .dashboard-content {
   background: #f4f7f2 url("/illustrations/Background.png") center top / max(100%, calc(100svh * 1672 / 941)) auto no-repeat;
+  background-attachment: fixed;
 }
 
 /* The mobile sidebar is an overlay; do not reserve its desktop width. */

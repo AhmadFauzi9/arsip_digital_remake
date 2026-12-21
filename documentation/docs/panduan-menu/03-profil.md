@@ -1,39 +1,61 @@
----
-title: 03. Profil akun
+﻿---
+title: 03. Profil Saya
 sidebar_position: 3
 ---
 
-## Membuka profil
+## Membuka Profil Saya
 
-Pada navbar, buka **Akun Admin → Profil**. Route halaman adalah `/profil`.
-Pratinjau yang sedang dijalankan tersedia di http://127.0.0.1:3100/profil.
-Kartu identitas dan form mengikuti halaman Profil SI-MATSAMA.
+Buka **Akun → Profil Saya**, atau cari `biodata`, `NIP` atau `profil` di navbar.
+Halaman `/profil` menggabungkan profil dan biodata. Tautan lama `/biodata`
+mengarahkan ke halaman ini. Aktivitas dan Keamanan Akun tetap terpisah.
 
-## Mencoba perubahan
+## Tampilan responsif
 
-1. Isi Nama Lengkap, Username dan Email Akun dengan data contoh.
-2. Nama wajib diisi, username minimal 3 karakter, email mengikuti format email.
-3. Jika mengubah username/email, isi Password Saat Ini dengan teks contoh.
-   Sistem belum memverifikasi password akun mana pun.
-4. Pilih foto PNG/JPEG/WebP maksimal 1 MB. Gambar langsung menjadi pratinjau.
-   Hapus Foto mengembalikan tampilan inisial setelah perubahan disimpan.
-5. Untuk mencoba ganti password, isi Password Baru dan Konfirmasi dengan teks
-   contoh yang sama, sepanjang 8–72 byte. Isi Password Saat Ini juga.
-6. Gunakan ikon mata untuk melihat/menyembunyikan isi masing-masing input password.
-7. **Simpan** menerapkan identitas/foto sementara. Navbar, sidebar dan sapaan
-   dashboard memakai identitas yang sama. Password dibersihkan setelah simpan.
-   Pesan simpan/validasi muncul sebagai toast di kanan bawah; tutup dengan ×
-   atau tunggu 4 detik. Toast tetap menutup otomatis saat pointer berada di atasnya.
-8. **Batalkan Perubahan** mengembalikan form ke profil terakhir yang diterapkan.
+Kolom form mengikuti lebar panel yang tersedia. Saat panel menyempit, misalnya
+karena DevTools atau sidebar terbuka, biodata, pengaturan akun dan password
+tersusun satu kolom. Pada panel lebar, biodata/pengaturan akun memakai dua kolom
+dan password dapat memakai tiga kolom.
 
-Role hanya ditampilkan; form tidak mengubah peran atau hak akses.
-Profil awal adalah contoh Admin, bukan biodata guru atau siswa asli.
+## Biodata Diri
+
+1. Isi nama lengkap, NIP / NIY, tempat/tanggal lahir, jenis kelamin dan nomor HP.
+2. Nama wajib diisi; tanggal lahir tidak boleh melewati hari ini di Jakarta.
+3. Klik **Simpan**. Contoh: Guru Contoh, NIP 123456789, lahir 21 Desember 1990.
+4. Kartu menampilkan nama, NIP / NIY dan tanggal lahir yang sudah disimpan,
+   dengan posisi rata tengah. Kolom kosong menampilkan **Belum diisi**.
+5. Pada tanggal ulang tahun sesuai waktu Jakarta, kartu menampilkan ucapan ulang
+   tahun. Tanggal 29 Februari hanya cocok saat 29 Februari.
+
+Nama hanya diedit di bagian ini. Navbar, sidebar dan dashboard memakai nama yang
+sama. **Batal** di sini hanya membatalkan draft biodata.
+
+## Pengaturan Akun
+
+1. Ubah username (minimal 3 karakter) atau email, lalu isi Password Saat Ini
+   dengan teks contoh. Verifikasi password nyata belum tersedia.
+2. Klik ikon kamera di tepi kanan bawah lingkaran foto profil untuk langsung
+   membuka pemilih file PNG/JPEG/WebP maksimal 1 MB. Foto langsung menjadi
+   pratinjau. Teks kecil **Hapus Foto** berwarna merah lembut muncul di bawah
+   nama pada kartu saat foto tersedia; inisial kembali setelah disimpan.
+   Perubahan foto tetap diterapkan melalui **Simpan**.
+3. Untuk mencoba ganti password, isi password baru dan konfirmasi yang sama,
+   sepanjang 8–72 byte, beserta Password Saat Ini. Kosongkan jika tidak diubah.
+4. Klik **Simpan** untuk menerapkan username, email dan foto sementara.
+   Password dibersihkan setelah simpan. Nama dan biodata tidak ikut ditimpa.
+5. **Batal** di bagian ini membatalkan draft pengaturan dan foto,
+   tanpa membatalkan draft Biodata Diri.
+
+Kedua form disimpan masing-masing. Menyimpan satu bagian tidak menyimpan draft
+bagian lain. Email pemulihan diatur di Keamanan Akun; role tidak dapat diedit.
+Pesan sukses dan info singkat memakai toast kanan bawah yang menutup otomatis.
+Validasi/error memakai modal; tutup pesan untuk memperbaiki isian.
 
 ## Batas penyimpanan
 
-Perubahan bertahan saat berpindah antarhalaman dashboard dalam tab yang sama.
-Reload, logout, atau menutup tab menghapus perubahan. Foto hanya berupa objek
-File dan URL blob lokal; tidak diunggah. Password tidak disimpan pada provider,
-localStorage, IndexedDB, cookie atau server, dan tidak mengubah login pratinjau.
+Profil awal adalah contoh Admin untuk meninjau alur akun guru. Belum ada
+pembatasan peran, autentikasi, unggah foto atau perubahan password nyata.
+Perubahan hanya tersimpan dalam memori selama navigasi dashboard pada tab yang
+sama. Reload, logout atau menutup tab menghapusnya. Tidak ada penyimpanan server,
+localStorage, IndexedDB atau cookie untuk data ini.
 
-Aktivitas perubahan dapat dilihat di [Aktivitas Akun](04-aktivitas-akun.md).
+Perubahan dicatat di [Aktivitas Akun](04-aktivitas-akun.md).

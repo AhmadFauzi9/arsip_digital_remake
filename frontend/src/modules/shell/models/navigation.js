@@ -9,6 +9,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
     {href:"/guru/data",label:"Data Guru",icon:"/icons/add-profile-white.svg",active:pathname === "/guru/data" || pathname.startsWith("/guru/data/")},
     ...(isAdminOrSuper ? [{href:"/wali-kelas",label:"Wali Kelas",icon:"/icons/toga.svg",active:pathname === "/wali-kelas" || pathname.startsWith("/wali-kelas/") || pathname === "/guru/wali-kelas"}] : []),
     {href:"/guru/koordinator",label:"Koordinator",icon:"/icons/user-card.svg",active:pathname === "/guru/koordinator" || pathname.startsWith("/guru/koordinator/")},
+    {href:"/guru/riwayat-penugasan",label:"Riwayat Penugasan",icon:"/icons/log-white.svg",active:isActive("/guru/riwayat-penugasan")},
   ];
   const berkasMenuItems = [
     {

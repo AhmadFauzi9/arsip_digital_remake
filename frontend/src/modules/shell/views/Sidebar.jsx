@@ -47,7 +47,7 @@ export default function Sidebar() {
     <aside ref={sidebarRef} id="sidebar" aria-label="Navigasi SI-MATSAMA" className={`sidebar sidebar-grouped${isCollapsed ? " collapsed" : ""}${isMobile && isCollapsed ? " mobile-hidden" : ""}${!hydrated || !transitionsReady ? " no-transition" : ""}`} inert={isMobile && isCollapsed ? "" : undefined}>
       <div className="sidebar-brand-header">
         <Link href="/home" className="sidebar-brand" aria-label="SI-MATSAMA" onClick={navigate}>
-          <Image src={isCollapsed ? "/logos/SI-MATSAMA_icon_putih.svg" : "/logos/SI-MATSAMA_logo_putih.svg"} alt="SI-MATSAMA" width={isCollapsed ? 40 : 188} height={isCollapsed ? 41.32 : 43.82} className="sidebar-brand-image" priority />
+          <Image src={isCollapsed ? "/logos/SI-MATSAMA_icon_putih.svg" : "/logos/SI-MATSAMA_logo_putih.svg"} alt="SI-MATSAMA" width={isCollapsed ? 754 : 1171} height={isCollapsed ? 779 : 273} className="sidebar-brand-image" priority />
         </Link>
       </div>
       <div className="sidebar-brand-divider" aria-hidden="true" />

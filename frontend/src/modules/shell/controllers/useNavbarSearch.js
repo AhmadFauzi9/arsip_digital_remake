@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useToast } from "@/components/ui/ToastProvider";
+import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { searchPages } from "../models/search";
 
 export default function useNavbarSearch() {
@@ -11,7 +11,7 @@ export default function useNavbarSearch() {
   const formRef = useRef(null);
   const router = useRouter();
   const pathname = usePathname();
-  const notify = useToast();
+  const notify = useFeedback();
   const results = searchPages(query);
 
   useEffect(() => { setOpen(false); setQuery(""); }, [pathname]);

@@ -49,3 +49,6 @@
   from { opacity: 0; transform: translateX(-6px); }
   to { opacity: 1; transform: translateX(0); }
 }
+
+/* Hindari body menjadi scroll ancestor untuk navbar sticky. */
+body:has(.dashboard-compact) { overflow-x:clip; }

@@ -1,0 +1,109 @@
+﻿/* Scoped adaptation of RADISTES master-kelas layout: panel p4/sm:p5,
+   xl columns 3fr/2fr, slate-900 captions, brand-600 green controls. */
+.master-settings-layout { display:grid; gap:0; min-width:0; color:#334155; padding-bottom:24px; }
+.master-settings-layout *, .master-settings-layout *::before { box-sizing:border-box; }
+.master-settings-layout .master-settings-panel { min-width:0; padding:16px; border:1px solid #e2e8f0; border-radius:var(--radius-card); background:#fff; }
+.master-settings-layout .master-settings-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.master-settings-layout .master-settings-eyebrow { color:#94a3b8; font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin:0 0 4px; }
+.master-settings-layout h1 { margin:0; font-size:20px; font-weight:800; color:#1e293b; }
+.master-settings-layout .master-settings-heading p:not(.master-settings-eyebrow) { margin:4px 0; font-size:12px; color:#64748b; }
+.master-settings-layout .master-settings-heading-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.master-settings-layout .master-settings-columns { display:grid; min-width:0; gap:16px; align-items:start; }
+.master-settings-layout .master-settings-panel-actions { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; font-size:11px; color:#64748b; }
+.master-settings-layout .master-settings-section-heading, .master-settings-layout .mk-heading { display:flex; flex-wrap:wrap; align-items:start; justify-content:space-between; gap:8px; padding-bottom:12px; border-bottom:1px solid #e2e8f0; margin-bottom:16px; }
+.master-settings-layout :is(.master-settings-section-heading,.mk-heading) h2 { margin:0; font-size:14px; font-weight:800; color:#1e293b; }
+.master-settings-layout :is(.master-settings-section-heading,.mk-heading) p { margin:4px 0 0; font-size:12px; color:#64748b; }
+.master-settings-layout .master-kelas-panel { padding:0; background:transparent; border-radius:0; }
+.master-settings-layout .master-settings-active { display:inline-flex; border:1px solid #e2e8f0; border-radius:12px; padding:6px 12px; background:#f8fafc; color:var(--simatsama-700); font-size:11px; font-weight:700; }
+.master-settings-layout .master-settings-add-form { display:flex; align-items:end; flex-wrap:wrap; gap:12px; border:1px solid #e2e8f0; background:#f8fafccc; padding:14px; border-radius:12px; margin-bottom:12px; }
+.master-settings-layout .master-settings-add-form > label:not(.master-settings-confirm), .master-settings-layout .master-settings-add-form > div { display:grid; grid-template-rows:18px 32px; align-items:center; flex:1 1 100px; min-width:0; gap:var(--label-gap) 6px; margin:0; padding:0; line-height:18px; font-size:var(--font-size-label); font-weight:700; color:#475569; }
+.master-settings-layout .master-settings-add-form p { margin:0; min-height:32px; display:flex; align-items:center; color:var(--simatsama-700); font-size:13px; font-weight:700; }
+.master-settings-layout .master-settings-add-form :is(input,select) { margin:0; height:32px; min-height:32px; }
+.master-settings-layout input:not([type=checkbox]), .master-settings-layout select { width:100%; min-width:0; height:32px; padding:0 10px; border:1px solid #e2e8f0; border-radius:var(--radius-input); font-size:12px; background:#fff; color:#334155; }
+.master-settings-layout button { cursor:pointer; }
+.master-settings-layout button:disabled { cursor:not-allowed; opacity:.5; }
+.master-settings-layout .master-settings-control, .master-settings-layout .master-settings-primary { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; margin:0; padding:6px 12px; border:1px solid #e2e8f0; border-radius:12px; color:#334155; background:#fff; font-size:12px; font-weight:600; white-space:nowrap; }
+.master-settings-layout .master-settings-primary { min-height:36px; color:#fff; border-color:var(--simatsama-600); background:var(--simatsama-600); font-weight:700; }
+.master-settings-layout .master-settings-primary:hover:not(:disabled) { background:var(--simatsama-700); }
+.master-settings-layout .master-settings-confirm { display:flex; flex:1 0 100%; align-items:start; gap:6px; font-size:11px; color:#64748b; }
+.master-settings-layout .master-settings-confirm input { margin-top:2px; }
+.master-settings-layout .master-settings-help { font-size:11px; color:#64748b; margin:10px 0; line-height:1.6; }
+.master-settings-layout .master-class-grade-grid { display:grid; gap:16px; min-width:0; align-items:start; }
+.master-settings-layout .master-settings-table-wrap { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; min-width:0; background:#fff; }
+.master-settings-layout .master-settings-table-caption { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:#075443; color:#fff; font-size:12px; }
+.master-settings-layout .master-settings-table-caption h3 { margin:0; font-size:12px; font-weight:600; color:#fff; }
+.master-settings-layout .master-settings-table-caption span { background:#ffffff24; border-radius:4px; padding:2px 6px; font-size:10px; color:#e3f5eb; }
+.master-settings-layout .master-settings-table-scroll { overflow:auto; max-height:480px; }
+.master-settings-layout .master-settings-table { width:100%; border-collapse:collapse; font-size:12px; text-align:left; background:#fff; }
+.master-settings-layout .master-settings-table th { padding:6px 8px; font-size:11px; font-weight:700; }
+.master-settings-layout .master-settings-table td { padding:4px 8px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+.master-settings-layout .master-settings-table small { display:block; font-size:10px; color:#64748b; margin-top:2px; }
+.master-settings-layout .master-settings-table select { min-width:90px; }
+.master-settings-layout .master-settings-row-actions { display:flex; flex-wrap:wrap; gap:4px; }
+.master-settings-layout .master-settings-row-actions button { min-height:28px; padding:4px 8px; font-size:11px; border-radius:8px; }
+.master-settings-layout .master-settings-badge { display:inline-block; padding:2px 6px; border-radius:999px; font-size:10px; font-weight:600; background:#f1f5f9; color:#64748b; white-space:nowrap; }
+.master-settings-layout .master-settings-badge.active { background:#d1fae5; color:#065f46; }
+.master-settings-layout .master-settings-alert { border:1px solid #fecaca; border-radius:12px; padding:12px; font-size:12px; color:#991b1b; background:#fef2f2; }
+.master-settings-layout button:focus-visible { outline:2px solid var(--simatsama-500); outline-offset:2px; }
+@media(min-width:640px) { .master-settings-layout .master-settings-panel { padding:20px; } }
+@media(min-width:768px) { .master-settings-layout .master-class-grade-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(min-width:1280px) { .master-settings-layout .master-settings-columns { grid-template-columns:minmax(0,3fr) minmax(330px,2fr); } }
+@media(max-width:639px) { .master-settings-layout .master-settings-heading-actions { width:100%; } .master-settings-layout .master-settings-row-actions { min-width:90px; } .master-settings-layout .master-year-add > div { flex-basis:100%; } }
+/* Keep the existing searchable wali selector usable within compact grade cards. */
+.master-settings-layout td[data-label="Wali kelas"] > div { min-width:96px !important; max-width:112px; }
+.master-settings-layout .master-settings-confirm { justify-content:flex-start; }
+.master-settings-layout .master-settings-confirm input[type="checkbox"] { flex:0 0 14px; width:14px !important; height:14px; margin:2px 0 0; }
+.master-settings-layout .master-settings-table :is(th,td) { border:0; border-bottom:1px solid #e2e8f0; }
+
+.master-settings-layout .master-settings-danger,.master-data-dialog .master-settings-danger { color:#be123c; border-color:#fecdd3; background:#fff1f2; }
+
+/* Year row actions use the archive icon assets and compact hit area. */
+.master-settings-layout .master-year-panel .master-year-icon-action { width:30px; height:30px; min-height:30px; padding:0; border:0; border-radius:6px; background:transparent; }
+.master-year-panel .master-year-icon-action.activate { color:#075443; }
+.master-year-panel .master-year-icon-action.edit { color:var(--simatsama-600); }
+.master-year-panel .master-year-icon-action.delete { color:#bc2435; }
+.master-settings-layout .master-year-panel .master-year-icon-action:hover:not(:disabled) { background:#e5f2ec; }
+.master-settings-layout .master-year-panel .master-year-icon-action.delete:hover:not(:disabled) { background:#fff1f2; }
+
+/* Active-year summary and editor follow the RADISTES profile card layout. */
+.master-settings-layout .master-settings-years { padding:0; border:0; background:transparent; }
+.master-year-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:20px; min-width:0; }
+.master-year-current-card { min-width:0; overflow:hidden; border:1px solid #e2e8f0b3; border-radius:var(--radius-card); background:#fff; box-shadow:0 24px 48px -34px #0f172a99; }
+.master-year-current-cover { isolation:isolate; overflow:hidden; position:relative; height:128px; margin:10px; border-radius:var(--radius-inset); background:radial-gradient(ellipse at 77% 106%,var(--simatsama-50) 0%,transparent 63%),radial-gradient(ellipse at 12% -24%,var(--simatsama-300) 0%,transparent 67%),linear-gradient(118deg,var(--simatsama-100) 12%,var(--simatsama-100) 85%); }
+.master-year-current-cover::before,.master-year-current-cover::after { content:""; position:absolute; width:24rem; height:10rem; border:1px solid #fff9; border-radius:50%; transform:rotate(-24deg); }
+.master-year-current-cover::before { top:-2rem; right:-6rem; box-shadow:0 0 0 10px #ffffff24,0 0 0 24px #ffffff1f; }
+.master-year-current-cover::after { bottom:-7rem; left:-7rem; box-shadow:0 0 0 12px #ffffff24; }
+.master-year-current-body { position:relative; display:flex; flex-direction:column; align-items:center; margin-top:-56px; padding:0 20px 20px; text-align:center; }
+.master-year-current-icon { display:grid; place-items:center; width:96px; height:96px; border:5px solid #fff; border-radius:50%; background:#e5f2ec; color:#075443; box-shadow:0 4px 6px #0f172a1a; }
+.master-year-current-body h2 { margin:16px 0 0; font-size:14px; font-weight:600; color:#587084; }
+.master-year-current-body .master-year-current-code { max-width:100%; margin:8px 0 0; font-size:22px; font-weight:700; line-height:1.25; overflow-wrap:anywhere; color:#183040; }
+.master-year-current-body .master-year-current-help { margin:8px 0 0; font-size:12px; color:#587084; }
+.master-year-current-status { width:100%; margin:20px 0 0; padding:12px; border-radius:var(--radius-inset); background:#f8fafc; }
+.master-year-current-status > div { display:flex; flex-direction:column; gap:2px; }
+.master-year-current-status dt { order:1; font-size:11px; color:#587084; }
+.master-year-current-status dd { margin:0; font-size:13px; font-weight:700; color:#183040; }
+.master-year-main { min-width:0; padding:20px; border:1px solid #e2e8f0b3; border-radius:var(--radius-card); background:#fff; box-shadow:0 1px 2px #0f172a0d; }
+@media(min-width:640px) { .master-year-current-cover { height:144px; } .master-year-main { padding:24px; } }
+@media(min-width:1024px) { .master-year-layout { grid-template-columns:minmax(240px,320px) minmax(0,1fr); gap:24px; } }
+/* Form tambah kelas mengikuti master-kelas.css SI-MATSAMA. */
+.master-kelas-panel .master-class-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; min-width:0; }
+.master-settings-layout .master-class-controls .master-class-add { display:grid; grid-template-columns:minmax(0,130px) minmax(0,130px) minmax(0,72px) max-content; align-items:end; flex:0 0 auto; width:max-content; max-width:100%; margin-bottom:0; }
+.master-kelas-panel .mk-context { margin:10px 0 16px; color:#587084; font-size:12px; line-height:1.6; }
+.master-settings-layout .master-class-controls .master-class-add > :is(label,div) { min-width:0; white-space:nowrap; color:#587084; font-size:var(--font-size-label); font-weight:500; gap:var(--label-gap) 5px; }
+.master-settings-layout .master-icon-action { width:30px; height:30px; min-height:30px; padding:0; border:0; border-radius:6px; background:transparent; }
+.master-settings-layout .master-icon-action .icon-mask { width:16px; height:16px; }
+.master-settings-layout .master-icon-action.edit { color:#2179bd; }
+.master-settings-layout .master-icon-action.activate { color:#075443; }
+.master-settings-layout .master-icon-action.delete { color:#bc2435; }
+.master-settings-layout .master-icon-action:hover:not(:disabled) { background:#e5f2ec; }
+.master-settings-layout .master-icon-action.delete:hover:not(:disabled) { background:#fff1f2; }
+.master-settings-layout .master-settings-table :is(th,td):first-child { width:36px; }
+.master-settings-layout .master-settings-table td form { margin:0; }
+.master-settings-layout .master-settings-table td .ui-clearable { min-width:90px; }
+.master-year-preview { display:grid; gap:6px; align-content:start; color:#586c60; font-size:12px; }
+.master-year-preview strong { padding:8px 12px; border-radius:var(--radius-control); background:#eff7f2; color:#11674d; }
+.master-confirm p { color:#40554b; font-size:13px; line-height:1.6; }
+@media(max-width:639px) {
+ .master-settings-layout .master-class-controls .master-class-add { width:100%; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+}
+.master-settings-layout .master-year-current-card .master-year-current-body .master-year-current-code { font-size:22px; }

@@ -1,0 +1,14 @@
+.ui-action-toolbar { display:flex; align-items:center; flex-shrink:0; gap:3px; padding:4px; border-radius:var(--radius-control); background:#075443; color:#fff; }
+.ui-action-toolbar button { display:grid; place-items:center; width:30px; height:30px; padding:0; border:0; border-radius:var(--radius-menu); background:transparent; color:inherit; cursor:pointer; }
+.ui-action-toolbar button:disabled { opacity:.4; cursor:not-allowed; }
+.ui-action-toolbar button:focus-visible { outline:2px solid #c9f2dd; outline-offset:1px; }
+.ui-action-toolbar button .icon-mask { width:16px; height:16px; }
+.ui-action-toolbar [data-action="import"] { --action-hover-bg:#e8f1ff; --action-hover-color:#2563eb; }
+.ui-action-toolbar [data-action="export"] { --action-hover-bg:#e7f5ed; --action-hover-color:#087449; }
+.ui-action-toolbar [data-action="edit"] { --action-hover-bg:#fff4d6; --action-hover-color:#a66a08; }
+.ui-action-toolbar [data-action="delete"] { --action-hover-bg:#fff1f2; --action-hover-color:#d83b50; }
+.ui-action-toolbar [data-action="assignment"] { --action-hover-bg:#f1eaff; --action-hover-color:#7443bd; }
+.ui-action-toolbar [data-action="add"] { --action-hover-bg:#dcfce7; --action-hover-color:#087449; }
+@media(hover:hover) {
+ .ui-action-toolbar button:hover:not(:disabled) { background:var(--action-hover-bg,#e7f5ed); color:var(--action-hover-color,#075443); }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useToast } from "@/components/ui/ToastProvider";
+import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { useRouter } from "next/navigation";
 import {
   initialLoginForm,
@@ -10,7 +10,7 @@ import {
 
 export default function useLoginController() {
   const router = useRouter();
-  const notify = useToast();
+  const notify = useFeedback();
   const [name, setName] = useState(initialLoginForm.name);
   const [password, setPassword] = useState(initialLoginForm.password);
   const [showPassword, setShowPassword] = useState(false);

@@ -1,0 +1,1 @@
+.ui-tooltip { position:fixed; z-index:12000; width:max-content; max-width:min(260px,calc(100vw - 24px)); padding:5px 8px; border-radius:var(--radius-menu); background:#073c33; color:#fff; box-shadow:0 4px 14px #102c2533; font:10px/1.5 Rubik,Arial,sans-serif; font-weight:400; overflow-wrap:anywhere; text-align:center; pointer-events:none; }

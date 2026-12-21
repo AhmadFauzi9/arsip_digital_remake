@@ -42,6 +42,7 @@ halaman yang tersedia, belum untuk data siswa atau arsip.
    atau **Buku Induk Siswa** untuk melihat submenu sumber.
 4. Saat sidebar mengecil, klik induk menu untuk membuka submenu di sampingnya.
    Klik di luar atau tekan Escape untuk menutupnya.
+   Submenu [Data Guru](07-data-guru.md) sudah membuka halaman `/guru/data`.
 5. Menu halaman yang belum dibuat membuka toast keterangan pratinjau; tetap berada
    pada dashboard. Surat Menyurat dan tiga menu Buku Induk tetap nonaktif
    mengikuti sumber.

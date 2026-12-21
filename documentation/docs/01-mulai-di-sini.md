@@ -20,7 +20,12 @@ Pengelolaan paket memakai pnpm 12.23.0.
 | Dokumentasi | Situs Docusaurus dengan panduan dan catatan pengembangan |
 | Dashboard | Banner, empat statistik, tiga grafik dan aktivitas dengan data contoh |
 | Sidebar dan navbar | Menu SI-MATSAMA, collapse, submenu, dropdown akun/pengaturan dan logout pratinjau |
-| Profil | Edit identitas, foto dan validasi ganti password; hanya state sementara |
+| Master Kelas | CRUD kelas dalam tabel per tingkat dan perlindungan referensi wali kelas; sementara |
+| Master Tahun Ajaran | CRUD tahun, satu tahun aktif dan sinkronisasi dashboard; sementara |
+| Hak Akses Pengguna | Izin per fitur untuk pengguna contoh, pola dan konfirmasi; belum membatasi akses nyata |
+| Profil Saya | Biodata diri, foto, username/email dan validasi ganti password dalam satu halaman; hanya state sementara |
+| Data Guru | Tabel, pencarian, tambah/edit/hapus, detail dan simulasi akun; data contoh sementara |
+| Wali Kelas | Penugasan per kelas/tahun, detail, penggantian dan penghapusan; sementara |
 | Aktivitas Akun | Data contoh dan riwayat tindakan simulasi pada tab yang sedang dibuka |
 | Keamanan Akun | Alur coba Authenticator, kode cadangan, email dan sesi; tidak mengaktifkan keamanan nyata |
 | Backend Go dan MySQL | Rencana tahap berikutnya; belum dibuat |
@@ -38,7 +43,16 @@ Rencana tidak boleh dianggap sebagai fitur yang sudah tersedia.
 Lanjutkan ke [panduan dashboard](panduan-menu/02-dashboard.md) untuk mencoba
 sidebar, grafik, dropdown dan logout.
 
-Menu akun kini membuka [Profil](panduan-menu/03-profil.md),
+Menu akun kini membuka [Profil Saya](panduan-menu/03-profil.md),
 [Aktivitas Akun](panduan-menu/04-aktivitas-akun.md), dan
 [Keamanan Akun](panduan-menu/05-keamanan-akun-dan-logout.md).
 Perubahan hilang saat reload, keluar, atau menutup tab.
+
+## Mengosongkan kolom isian
+
+Pada kolom yang terisi, klik ikon silang di sisi kanan untuk menghapus seluruh
+isinya. Fokus tetap berada pada kolom agar bisa langsung mengetik lagi.
+Fitur ini berlaku pada form dan pencarian; hasil pencarian langsung diperbarui.
+Password tetap memiliki tombol mata terpisah. Pilihan dropdown, checkbox dan
+pemilih file tidak memiliki silang tambahan. Jika perubahan form belum
+disimpan, tombol Batal tetap bisa mengembalikan nilai tersimpan sebelumnya.

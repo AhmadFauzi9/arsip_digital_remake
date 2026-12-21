@@ -1,0 +1,14 @@
+.ui-clearable { position:relative; display:inline-flex; align-items:center; width:100%; min-width:0; flex:1 1 0%; }
+.ui-clearable > input { min-width:0; width:100%; }
+.ui-clearable[data-locked],.ui-clearable[data-locked] > input { cursor:not-allowed; caret-color:transparent; }
+.ui-clearable.ui-clearable[data-has-value] > input { padding-right:calc(32px + var(--clear-end, 0px)) !important; }
+.ui-clearable > input::-webkit-search-cancel-button,
+.ui-clearable > input::-webkit-search-decoration { -webkit-appearance:none; }
+.ui-clearable > input::-ms-clear,
+.ui-clearable > input::-ms-reveal { display:none; }
+.ui-clearable > button.ui-input-clear { position:absolute; top:50%; right:calc(4px + var(--clear-end, 0px)); transform:translateY(-50%); display:grid; place-items:center; flex:none; width:24px; min-width:24px; height:24px; min-height:24px; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:#83938b; box-shadow:none; cursor:pointer; line-height:1; }
+.ui-clearable > button.ui-input-clear:hover { background:#e3eee7; color:#126448; }
+.ui-clearable > button.ui-input-clear:focus-visible { outline:2px solid #159368; outline-offset:1px; transform:translateY(-50%) !important; }
+.sim-input-wrap > .ui-clearable { height:100%; }
+.data-search > .ui-clearable,
+.activity-search > .ui-clearable { height:100%; }

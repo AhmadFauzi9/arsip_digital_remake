@@ -22,7 +22,7 @@ export default function DashboardView() {
         <div><h1>Dashboard Utama</h1><Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Dashboard Utama" }]} /></div>
       </div>
       <span className="overview-demo-badge">Data contoh</span>
-      <button className="overview-refresh" onClick={refresh} disabled={loading} aria-label="Refresh statistik dashboard" title="Refresh statistik"><Icon name="arrows-rotate" source="fontawesome" aria-hidden="true" /><span>{loading ? "Memuat…" : "Refresh"}</span></button>
+      <button className="overview-refresh" onClick={refresh} disabled={loading} aria-label="Refresh statistik dashboard" data-ui-tooltip="Refresh statistik"><Icon name="arrows-rotate" source="fontawesome" aria-hidden="true" /><span>{loading ? "Memuat…" : "Refresh"}</span></button>
     </header>
 
     <section className="overview-welcome" aria-label="Selamat datang">

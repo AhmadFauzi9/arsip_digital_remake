@@ -18,7 +18,8 @@ Logo, ilustrasi dan geometri awal mengikuti SI-MATSAMA.
 6. Untuk mencoba **Lupa password?**, buka kembali login. Tombol menampilkan
    keterangan pemulihan belum tersedia.
 
-Kolom kosong ditahan validasi browser. **Lupa password?** berada di kanan,
+Kolom kosong membuka modal **Periksa data**. Tutup pesan lalu lengkapi kolom
+yang mendapat fokus. **Lupa password?** berada di kanan,
 dengan jarak dari tombol MASUK. Tata letak menyesuaikan desktop dan ponsel.
 
 ## Hasil dan penyimpanan

@@ -7,7 +7,7 @@ import useNavbarController from "../controllers/useNavbarController";
 import NavbarSearch from "./NavbarSearch";
 
 export default function TopNavbar() {
-  const { pathname, isCollapsed, toggleSidebar, role, username, avatarSrc, openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef, canShowSettings, canOpenSettingsPage, canRegister, isRegisterOpen, openRegister, requestLogout, handlePreviewNavigation, openNotifications } = useNavbarController();
+  const { pathname, isCollapsed, toggleSidebar, role, username, avatarSrc, openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef, canShowSettings, canOpenSettingsPage, canRegister, isRegisterOpen, openRegister, requestLogout, openNotifications } = useNavbarController();
   return (
     <header className="dashboard-top-navbar" ref={headerRef}>
       <div className="top-navbar-start">
@@ -18,7 +18,7 @@ export default function TopNavbar() {
           aria-label={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
           aria-expanded={!isCollapsed}
           aria-controls="sidebar"
-          title={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
+          data-ui-tooltip={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
         >
           <Icon
             src="/icons/sidebar-left-alt.svg"
@@ -36,6 +36,7 @@ export default function TopNavbar() {
             type="button"
             className="top-navbar-settings"
             aria-label="Notifications"
+            data-ui-tooltip="Notifikasi"
             onClick={openNotifications}
             aria-haspopup="menu"
           >
@@ -67,16 +68,16 @@ export default function TopNavbar() {
                 {canOpenSettingsPage && (
                   <>
                     <Link
-                      href="/settings"
+                      href="/settings/access"
                       role="menuitem"
                       aria-current={
-                        pathname === "/settings" ? "page" : undefined
+                        pathname === "/settings/access" ? "page" : undefined
                       }
                       className="top-navbar-dropdown-link"
-                      prefetch={false} onClick={handlePreviewNavigation}
+                      prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
                       <Icon name="gear" style={{width:18,height:14}} aria-hidden="true" />
-                      Pengaturan
+                      Hak Akses
                     </Link>
                     <Link
                       href="/settings/master/kelas"
@@ -88,7 +89,7 @@ export default function TopNavbar() {
                           : undefined
                       }
                       className="top-navbar-dropdown-link"
-                      prefetch={false} onClick={handlePreviewNavigation}
+                      prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
                       <Icon name="school" style={{width:18,height:14}} aria-hidden="true" />
                       Master Kelas
@@ -102,7 +103,7 @@ export default function TopNavbar() {
                           : undefined
                       }
                       className="top-navbar-dropdown-link"
-                      prefetch={false} onClick={handlePreviewNavigation}
+                      prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
                       <Icon name="calendar-days" style={{width:18,height:14}} aria-hidden="true" />
                       Master Tahun Ajaran
@@ -159,7 +160,7 @@ export default function TopNavbar() {
                 </span>
               </div>
               {[
-                { href: "/profil", label: "Profil", icon: "user" },
+                { href: "/profil", label: "Profil Saya", icon: "user" },
                 { href: "/riwayat-akun", label: "Aktivitas Akun", icon: "clock-rotate-left" },
                 { href: "/keamanan-akun", label: "Keamanan Akun", icon: "shield-halved" },
               ].map((item) => (

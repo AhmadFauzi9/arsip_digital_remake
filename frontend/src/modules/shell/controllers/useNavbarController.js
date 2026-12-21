@@ -40,11 +40,6 @@ export default function useNavbarController() {
       showPreview("Pendaftaran akun belum dibuat pada tahap frontend dashboard ini.");
     },
     requestLogout() { setOpenDropdown(null); requestLogout(); },
-    handlePreviewNavigation(event) {
-      event.preventDefault();
-      setOpenDropdown(null);
-      showPreview("Halaman ini belum dibuat pada tahap frontend dashboard ini.");
-    },
     openNotifications() {
       showPreview("Notifikasi belum tersedia pada pratinjau frontend ini.");
     },

@@ -1,4 +1,5 @@
 "use client";
+import ClearableInput from "@/components/ui/ClearableInput";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -52,34 +53,36 @@ export default function LoginView() {
                   terintegrasi.
                 </p>
                 <form className="sim-form" onSubmit={handleSubmit}>
-                  <label className="sim-input-wrap">
+                  <label className="sim-input-wrap ui-focus-shell">
                     <span className="flex shrink-0 text-[#07513f]">
                       <LoginIcon type="user" />
                     </span>
                     <span className="sr-only">Username atau Email</span>
-                    <input
+                    <ClearableInput
+                      aria-label="Username atau Email"
                       className="sim-input"
                       type="text"
                       autoComplete="username"
                       placeholder="Username atau Email"
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onValueChange={value => setName(value)}
                       disabled={loading || isCooldown}
                       required
                     />
                   </label>
-                  <label className="sim-input-wrap">
+                  <label className="sim-input-wrap ui-focus-shell">
                     <span className="flex shrink-0 text-[#07513f]">
                       <LoginIcon type="lock" />
                     </span>
                     <span className="sr-only">Password</span>
-                    <input
+                    <ClearableInput
+                      aria-label="Password"
                       className="sim-input"
                       type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
                       placeholder="Password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onValueChange={value => setPassword(value)}
                       disabled={loading || isCooldown}
                       required
                     />

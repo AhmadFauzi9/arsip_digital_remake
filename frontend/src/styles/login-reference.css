@@ -111,14 +111,10 @@
   margin: 0 !important;
   padding: 0 16px;
   border: 1px solid #d1dfd9;
-  border-radius: 12px;
+  border-radius: var(--radius-input);
   background: rgba(255, 255, 255, 0.82);
   box-shadow: none;
   font-weight: 400 !important;
-}
-.sim-input-wrap:focus-within {
-  border-color: #159368;
-  box-shadow: 0 0 0 3px rgba(12, 132, 89, 0.1);
 }
 .sim-page .sim-input {
   display: block;

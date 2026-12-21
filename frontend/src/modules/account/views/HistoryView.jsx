@@ -1,4 +1,5 @@
 "use client";
+import ClearableInput from "@/components/ui/ClearableInput";
 import AccountLayout from "../components/AccountLayout";
 import OutlineIcon from "@/components/ui/OutlineIcon";
 import useActivityController from "../controllers/useActivityController";
@@ -12,9 +13,9 @@ export default function HistoryView() {
     <section className="account-card activity-history" aria-label="Riwayat aktivitas akun">
       <div className="activity-heading"><h2>Riwayat <span>{state.totalActivity}</span></h2><span className="activity-preview">Pratinjau</span></div>
       <div className="activity-toolbar">
-        <label className="activity-search"><span className="sr-only">Cari aktivitas</span>
+        <label className="activity-search ui-focus-shell"><span className="sr-only">Cari aktivitas</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input type="search" placeholder="Cari aktivitas..." value={state.query} onChange={event => state.setQuery(event.target.value)} />
+          <ClearableInput type="search" placeholder="Cari aktivitas..." value={state.query} onValueChange={value => state.setQuery(value)} />
         </label>
         <div className="activity-filters">
           <select aria-label="Jenis aktivitas" value={state.category} onChange={event => state.setCategory(event.target.value)}>{ACTIVITY_CATEGORIES.map(item => <option key={item.value} value={item.value}>{item.value === "all" ? "Semua jenis" : item.label}</option>)}</select>

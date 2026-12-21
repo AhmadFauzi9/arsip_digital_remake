@@ -1,6 +1,10 @@
 // Font Awesome Free 6.4.0 (Fonticons, Inc.): icons CC BY 4.0, fonts SIL OFL 1.1.
 // Local assets from the existing RADISTER installation; no CDN or credentials.
 export const fontAwesomeIcons = {
+  "camera": {
+    "glyph": "\uf030",
+    "family": "solid"
+  },
   "address-card": {
     "glyph": "\uf2bb",
     "family": "solid"

@@ -1,0 +1,35 @@
+.assignment-history-table { min-width:900px; table-layout:fixed; }
+.history-col-check { width:28px; }
+.history-col-number { width:36px; }
+.history-col-year { width:128px; }
+.history-col-teacher { width:23%; }
+.history-col-niy { width:150px; }
+.history-col-class { width:100px; }
+.history-col-action { width:60px; }
+.assignment-history-table td { vertical-align:top; }
+.assignment-history-table :is(th,td):last-child { text-align:center; }
+.assignment-history-teacher,.assignment-history-niy { min-width:0; overflow-wrap:anywhere; }
+.assignment-history-teacher strong { color:#254b39; font-size:12px; font-weight:500; }
+.assignment-history-role-summary { display:flex; align-items:center; gap:8px; width:100%; min-width:0; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.assignment-history-role-summary > span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.assignment-history-role-summary:hover { color:#0b8b57; }
+.assignment-history-role-count { flex-shrink:0; padding:2px 7px; border-radius:var(--radius-menu); background:#dfefe7; color:#075443; font-size:10px; }
+.assignment-history-detail { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.assignment-history-detail > :last-child { grid-column:1/-1; }
+.assignment-history-detail ul { display:grid; gap:8px; margin:0; padding-left:18px; overflow-wrap:anywhere; }
+.assignment-history-table .assignment-history-empty { height:110px; text-align:center; vertical-align:middle; color:#81958b; }
+.assignment-history-selection,.assignment-copy-context,.assignment-copy-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.assignment-history-selection { margin-bottom:12px; font-size:11px; color:#57746a; }
+.assignment-history-selection button,.assignment-copy-controls button { padding:0; border:0; background:none; color:#087449; font:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.assignment-copy-dialog { width:min(720px,100%); }
+.assignment-copy-context { justify-content:space-between; color:#075443; font-size:12px; }
+.assignment-copy-controls { margin:14px 0; font-size:11px; }
+.assignment-copy-list { display:grid; gap:8px; }
+.assignment-copy-item { display:flex; align-items:flex-start; gap:12px; padding:12px; border:1px solid #dce7e1; border-radius:var(--radius-inset); background:#f7faf8; cursor:pointer; }
+.assignment-copy-item > input { margin:3px 0 0; flex-shrink:0; accent-color:#0b8b57; }
+.assignment-copy-item > span { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; font-size:12px; }
+.assignment-copy-item strong { font-size:12px; font-weight:500; }
+.assignment-copy-item .assignment-copy-kind { color:#7c9186; font-size:10px; }
+.assignment-copy-item small { color:#ad5d19; font-size:11px; }
+.assignment-copy-item.has-issue { background:#fffaf2; border-color:#eadcc7; }
+@media(max-width:640px) { .assignment-history-filters { flex-basis:100%; flex-wrap:wrap; }.assignment-history-filters .data-search { flex-basis:100%; max-width:none; } }

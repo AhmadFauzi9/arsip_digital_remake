@@ -1,4 +1,5 @@
 "use client";
+import ClearableInput from "@/components/ui/ClearableInput";
 import Icon from "@/components/ui/Icon";
 import AccountLayout from "../components/AccountLayout";
 import useSecurityController from "../controllers/useSecurityController";
@@ -17,7 +18,7 @@ function Field({ label, ...props }) {
   return (
     <label>
       {label}
-      <input className="account-input" required {...props} />
+      <ClearableInput clearLabel={label} className="account-input" required {...props} />
     </label>
   );
 }

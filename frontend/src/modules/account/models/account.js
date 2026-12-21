@@ -6,6 +6,7 @@ export const INITIAL_PROFILE = Object.freeze({
 export const ACTIVITY_LABELS = {
   LOGIN: "Masuk ke akun", LOGOUT: "Keluar dari akun",
   PROFILE_UPDATED: "Profil diperbarui", PASSWORD_CHANGED: "Password diubah",
+  BIODATA_UPDATED: "Biodata diri diperbarui",
   AUTHENTICATOR_ENABLED: "Authenticator diaktifkan / dipindahkan",
   AUTHENTICATOR_ROTATION_STARTED: "Pemindahan Authenticator dimulai",
   BACKUP_RENEWED: "Kode cadangan diperbarui",
@@ -39,8 +40,7 @@ export function formatAccountTime(value) {
   }).format(new Date(value));
 }
 
-export function validateProfile({ profile, draft, password, next, confirm }) {
-  if (!draft.nama.trim()) return "Nama lengkap tidak boleh hanya berisi spasi.";
+export function validateAccountSettings({ profile, draft, password, next, confirm }) {
   if (draft.username.trim().length < 3) return "Username minimal 3 karakter tanpa menghitung spasi di tepi.";
   if (next !== confirm) return "Konfirmasi password baru tidak sama.";
   const bytes = new TextEncoder().encode(next).length;

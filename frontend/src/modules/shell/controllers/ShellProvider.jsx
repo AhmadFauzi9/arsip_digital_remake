@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/ui/Modal";
-import { useToast } from "@/components/ui/ToastProvider";
+import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { hasPreviewPermission } from "../models/preview";
 import { useAccount } from "@/modules/account";
 
@@ -11,7 +11,7 @@ const ShellContext = createContext(null);
 
 export function ShellProvider({ children }) {
   const router = useRouter();
-  const notify = useToast();
+  const notify = useFeedback();
   const { user, resetAccount } = useAccount();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [hydrated, setHydrated] = useState(false);

@@ -1,0 +1,23 @@
+{
+  "source": "/home/jipau/arsip-digital/frontend",
+  "target": "frontend/src/modules/master",
+  "scope": "Layout dari source code; CSS radius diadaptasi ke token remake; backend tidak disalin.",
+  "files": [
+    {
+      "path": "src/styles/master-settings.css",
+      "sha256": "545add5652c02520ab97d499d5ac346ab47b48ad351ae5c09bbaba81acc8c782"
+    },
+    {
+      "path": "src/styles/master-kelas.css",
+      "sha256": "9552fff90867ced9ec240507cdfff1182b15aba3eba65713e0b40e827780f46c"
+    },
+    {
+      "path": "src/components/settings/MasterKelasTable.jsx",
+      "sha256": "fd1765d281ca0e4939d343ad18156fda0132e59e5572e574a04b3261f90e017f"
+    },
+    {
+      "path": "src/components/settings/MasterTahunTable.jsx",
+      "sha256": "09142cf3ea23e6e9ae77d9224a5ab8dfd0ff7563459a5fc50dddffd69abff18e"
+    }
+  ]
+}

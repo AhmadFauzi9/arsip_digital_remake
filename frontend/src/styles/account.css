@@ -46,28 +46,24 @@
 
 .account-page form label,
 .account-page label,
-.account-field-label { display:grid; gap:6px; margin:0; color:#475569; font-size:12px; font-weight:600; min-width:0; }
+.account-field-label { display:grid; gap:var(--label-gap) 6px; margin:0; color:#475569; font-size:var(--font-size-label); font-weight:600; min-width:0; }
 
 .account-page form :is(input,select).account-input,
 .account-page .account-input,
-.account-forgot .account-input { width:100%; min-width:0; height:38px; margin:0; padding:7px 12px; border:1px solid #dbe4f0; border-radius:12px; background:#fff; color:#183040; font-size:12px; line-height:1.4; box-shadow:none; transition:border-color .15s ease,box-shadow .15s ease; }
-.account-page form :is(input,select).account-input:focus,
-.account-page .account-input:focus,
-.account-forgot .account-input:focus { outline:none !important; border-color:var(--simatsama-500); box-shadow:0 0 0 3px rgb(var(--simatsama-500-rgb) / 0.14118); transform:none; }
+.account-forgot .account-input { width:100%; min-width:0; height:38px; margin:0; padding:7px 12px; border:1px solid #dbe4f0; border-radius:var(--radius-input); background:#fff; color:#183040; font-size:12px; line-height:1.4; box-shadow:none; transition:border-color .15s ease,box-shadow .15s ease; }
 .account-page .account-input:disabled,
 .account-forgot .account-input:disabled { background:#f8fafc; color:#64748b; }
 
-/* Foto Profil picker matching RADISTER button + hint inside dashed card. */
-.account-photo-section { margin-top:16px; display:grid; gap:6px; }
-.account-photo-field { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:12px 14px; border:1px dashed #cbd5e1; border-radius:var(--radius-inset); background:#f8fafc; margin:0; font-size:12px; }
+/* Tombol kamera menempel pada lingkaran foto profil. */
+.account-photo-avatar { position:relative; width:96px; height:96px; flex-shrink:0; }
 .account-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.account-page form label.account-photo-btn,
-.account-photo-btn { display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:6px 12px; margin:0; border:1px solid #dbe4f0; border-radius:10px; background:#fff; color:#183040; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; transition:background-color .15s ease,border-color .15s ease; }
-.account-photo-btn:hover { background:#f1f5f9; border-color:#cbd5e1; }
-.account-photo-btn[aria-disabled="true"] { opacity:.5; cursor:not-allowed; pointer-events:none; }
-.account-file-input:focus-visible + .account-photo-btn { outline:2px solid var(--simatsama-500); outline-offset:2px; }
-.account-photo-hint { color:#64748b; font-size:12px; flex:1 1 180px; min-width:0; overflow-wrap:anywhere; }
-.account-page form button.account-photo-remove { margin-left:auto; }
+.account-page .account-photo-avatar > .account-photo-control { position:absolute; bottom:2px; display:grid; place-items:center; width:28px; height:28px; min-height:28px; padding:0; border:2px solid #fff; border-radius:50%; background:#f1f4f3; color:#52605b; box-shadow:0 1px 4px #0f172a26; }
+.account-page .account-photo-avatar > .account-photo-control:hover:not(:disabled) { background:#dceee4; color:#08654c; }
+.account-photo-avatar > .account-photo-control .icon-mask { width:14px; height:14px; font-size:14px; }
+
+.account-photo-camera { right:0; }
+.account-page .account-summary .account-photo-remove { margin-top:6px; min-height:28px; padding:4px 8px; border:0; border-radius:var(--radius-menu); background:transparent; box-shadow:none; color:#ba5362; font-size:11px; font-weight:400; }
+.account-page .account-summary .account-photo-remove:hover:not(:disabled) { background:#fff1f3; color:#a62c3e; }
 
 /* Password input with inline eye toggle inside the right edge (RADISTER style). */
 .account-password-field { position:relative; display:flex; align-items:center; }
@@ -89,8 +85,8 @@
 .account-forgot .account-primary { background:var(--simatsama-600); color:#fff; border-color:transparent !important; font-weight:700; padding:8px 16px; }
 .account-page .account-primary:hover:not(:disabled),
 .account-forgot .account-primary:hover:not(:disabled) { background:var(--simatsama-700); }
-.account-page :is(button,input,select):focus-visible,
-.account-forgot :is(button,input,select):focus-visible { outline:2px solid var(--simatsama-500) !important; outline-offset:2px; transform:none; }
+.account-page button:focus-visible,
+.account-forgot button:focus-visible { outline:2px solid var(--simatsama-500) !important; outline-offset:2px; transform:none; }
 
 .account-feedback { padding:12px 14px; margin:0 0 16px; border:1px solid #cbd5e1; border-radius:var(--radius-inset); background:#fff; font-size:12px; overflow-wrap:anywhere; }
 .account-feedback[role=alert] { border-color:#fecaca; color:#9f1239; background:#fff1f2; }
@@ -103,12 +99,12 @@
 .account-code { overflow-wrap:anywhere; word-break:break-word; font-family:monospace; padding:12px; background:#f0f3f5; border-radius:10px; margin:8px 0 12px; }
 .account-table-wrap { overflow:auto; margin-top:12px; }
 .account-page table { width:100%; font-size:12px; border-collapse:collapse; margin:0; }
-.account-page th { background:var(--simatsama-100); color:var(--simatsama-600); text-align:left; padding:10px; border:0; border-bottom:1px solid #e2e8f0; }
+.account-page th { text-align:left; padding:10px; border:0; border-bottom:1px solid #e2e8f0; }
 .account-page td { padding:10px; border:0; border-bottom:1px solid #edf2f7; }
 .account-busy { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:#0f172a66; }
 .account-busy > div { background:#fff; padding:24px; border-radius:var(--radius-card); }
 .account-forgot { width:min(520px,calc(100% - 32px)); margin:24px auto; padding:24px; background:#fff; border:1px solid #e2e8f0; border-radius:var(--radius-card); }
-.account-forgot label { display:grid; gap:6px; font-size:12px; margin:12px 0; }
+.account-forgot label { display:grid; gap:var(--label-gap) 6px; font-size:var(--font-size-label); margin:12px 0; }
 
 @media(min-width:640px) {
  .account-cover { height:144px; }
@@ -128,7 +124,6 @@
 @media(max-width:639px) {
  .account-card { padding:16px; border-radius:var(--radius-card); }
  .account-summary { padding:0; }
- .account-page form button.account-photo-remove { margin-left:0; }
 }
 
 /* Keep the three password fields aligned despite legacy form grid rules. */
@@ -157,7 +152,18 @@
 @media(min-width:1024px) { .account-recovery .account-security-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:639px) { .account-page .account-recovery { padding:16px; } }
 
-.account-page .account-security-sessions th { background:#ecfdf5; color:#075443; }
 .account-page form.account-security-form button.account-primary { background:#075443; }
 .account-page form.account-security-form button.account-primary:hover:not(:disabled) { background:#064e3b; }
-.account-page :is(.account-recovery,.account-security-form,.account-security-sessions) :is(button,input):focus-visible { outline-color:#059669 !important; }
+.account-page :is(.account-recovery,.account-security-form,.account-security-sessions) button:focus-visible { outline-color:#059669 !important; }
+
+/* Dua form dengan penyimpanan masing-masing dalam Profil Saya. */
+.account-profile-sections { display: grid; gap: 20px; min-width: 0; }
+/* Kolom form Profil mengikuti lebar panel, termasuk saat sidebar/DevTools terbuka. */
+.account-profile-sections { container:profile-forms / inline-size; }
+.account-profile-sections form .account-form-grid { grid-template-columns:minmax(0,1fr); }
+@container profile-forms (min-width:560px) {
+ .account-profile-sections form .account-form-grid:not(.account-password-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container profile-forms (min-width:760px) {
+ .account-profile-sections form .account-password-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

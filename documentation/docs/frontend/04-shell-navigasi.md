@@ -5,6 +5,10 @@ sidebar_position: 4
 
 ## Alur layout
 
+Teks menu sidebar aktif dan induk yang terbuka memakai ketebalan 500, sama
+dengan menu biasa. Warna latar/ikon tetap menjadi penanda menu aktif.
+Menu aktif pada flyout sidebar mengecil juga mengikuti ketebalan teks biasa.
+
 Sidebar memiliki judul kelompok seperti pola RADISTER: **MASTER DATA**
 (Data Guru, Data Siswa), **ARSIP AKADEMIK** (Berkas Siswa, Arsip Raport,
 Ijazah, SKL, Buku Induk Siswa), dan **ADMINISTRASI** (Surat Menyurat).
@@ -33,6 +37,12 @@ dapat memakai navigasi yang sama tanpa menyalin komponen layout.
 
 ## Ukuran dan aset
 
+Area menu yang digulir (`.sidebar-navigation`) memiliki jarak luar bawah 12px
+sebelum kartu akun dan padding bawah 16px. Jarak luar tetap terlihat pada posisi
+scroll mana pun; padding memberi ruang setelah menu terakhir saat mencapai bawah.
+Aturan yang sama berlaku pada sidebar terbuka, mengecil dan overlay ponsel.
+Kartu akun tetap di luar area scroll, sehingga menu tidak terlihat menyatu dengannya.
+
 Ukuran mengikuti sumber terkini: sidebar 224px saat terbuka dan 64px saat
 mengecil, melalui token pada `styles/dashboard-compact.css`. Ponsel sampai
 768px memakai overlay. CSS grouped sidebar dan navbar disalin dari sumber;
@@ -43,7 +53,19 @@ Logo memakai `/logos/SI-MATSAMA_logo_putih.svg` dan
 dan dimuat lokal; lisensi OFL disertakan. `Icon`, `Avatar`, `Breadcrumb` dan
 `Modal` berada di `components/ui/` agar tidak dibuat ulang oleh tiap fitur.
 
+`Image` logo sidebar memakai dimensi intrinsik aset: 1171×273 untuk logo penuh
+dan 754×779 (pembulatan integer) untuk ikon. Ukuran tampilan diatur sekali pada
+CSS: lebar 188px/40px, `max-width: 100%` dan `height: auto`. Aturan tinggi tetap
+44px serta aturan ukuran duplikat dihapus agar tidak menimpa rasio otomatis.
+Ini mengatasi peringatan Next.js akibat atribut tinggi tampilan pecahan yang
+dibulatkan browser. Tinggi header sidebar tetap mengikuti layout yang ada.
+
 ## State dan aksi
+
+Avatar default (inisial tanpa foto) pada navbar dan dropdown akun memakai
+latar hijau muda #d3eadc, teks hijau tua #075443 dan garis dalam #b3d5c1 agar
+berbeda dari navbar putih. Selector khusus navbar mencegah style avatar putih
+bersama menimpanya. Foto profil unggahan tidak diberi lapisan warna ini.
 
 Status sidebar hanya berada di memori. Pada pemuatan awal ponsel, provider
 menutup sidebar. Pilihan membuka/mengecilkan tidak memakai cookie atau
@@ -51,12 +73,21 @@ localStorage. Ini berbeda dari sumber yang sudah memiliki akun/backend.
 
 Menu yang belum diimplementasikan mencegah navigasi dan membuka dialog
 pratinjau berupa toast. Prefetch ke route tersebut dimatikan agar tidak meminta halaman
-yang belum tersedia. Profil, Aktivitas Akun dan Keamanan Akun kini memakai
-route nyata di modul account. Register, pengaturan dan notifikasi tetap berupa
-keterangan pratinjau. Semua halaman tersebut belum menjalankan operasi server.
+yang belum tersedia. Profil Saya, Aktivitas Akun dan Keamanan Akun kini memakai
+route nyata di modul account. Data Guru membuka `/guru/data` melalui modul
+teachers dan tersedia pada pencarian navbar. Wali Kelas membuka `/wali-kelas`
+pada modul teachers; `/guru/wali-kelas` mengarah ke sana. Koordinator tersedia di `/guru/koordinator`; lihat [modul Koordinator](12-modul-coordinators.md).
+Riwayat Penugasan berada di `/guru/riwayat-penugasan`, pada submenu Data Guru
+dan pencarian navbar. Halaman hanya membaca penugasan lintas tahun, terpisah
+dari Detail Guru yang menampilkan tahun aktif.
+Master Kelas dan Master Tahun Ajaran membuka route nyata
+`/settings/master/kelas` dan `/settings/master/tahun`, serta tersedia di pencarian.
+Halaman Hak Akses Pengguna tersedia di `/settings/access`, menggantikan
+label Pengaturan pada tautan menu. Route `/settings` mengarah ke halaman baru.
+Register dan notifikasi tetap berupa keterangan pratinjau. Semua halaman tersebut belum menjalankan operasi server.
 
 Logout meminta konfirmasi melalui `Modal` bersama. OK menjalankan navigasi
-ke `/login` setelah `resetAccount()` membersihkan profil/foto, aktivitas dan
+ke `/login` setelah `resetAccount()` membersihkan profil/foto, biodata guru, aktivitas dan
 keamanan simulasi; Batal menutup dialog tanpa mereset data. Tidak ada sesi server yang dihapus karena
 proyek belum memiliki autentikasi.
 
@@ -70,20 +101,18 @@ hijau #0b8b57, submenu aktif dan hover sidebar memakai #175c4e, ikon menjadi
 putih dan sudut menu 8px. Hover dropdown navbar memakai hijau dengan teks putih.
 Warna hover tidak diterapkan ke menu nonaktif.
 
-`components/ui/ToastProvider.jsx` dipasang sekali di root layout. Informasi
-menu pratinjau, simpan/validasi profil, langkah keamanan dan lupa password
-memakai `useToast`. Notifikasi muncul di kanan bawah, maksimal tiga, dapat
-ditutup dan hilang otomatis setelah 4 detik, termasuk saat pointer berada di atasnya.
-Pesan baru dengan kunci yang sama memulai ulang waktu tampil. Informasi memakai
-latar hijau muda #e7f5ed, teks hijau tua #075443 dan aksen #0b8b57;
-sudut toast memakai radius 18px. Kesalahan memakai latar
-merah muda #fff1f2 dengan teks merah tua. Bingkai dan bayangan membedakan toast
-dari konten halaman. Outline putih luar dihapus; hanya border sesuai warna
-toast dan bayangan lembut yang dipertahankan.
-Kesalahan memakai role alert, informasi memakai status. Banner pratinjau pada
-halaman akun juga menjadi toast dan tidak lagi memakan ruang konten.
+ToastProvider dan FeedbackProvider dipasang sekali di root. Modul memakai
+`useFeedback`: sukses/informasi singkat ditampilkan sebagai toast, sedangkan
+validasi/error membuka modal. Toast berada di kanan bawah, maksimal tiga aktif,
+dan otomatis keluar setelah 4 detik termasuk saat di-hover. Animasi masuk
+240ms serta keluar 180ms juga berlaku pada penutupan manual/penggantian pesan.
+Preferensi reduce motion meniadakan animasi. Pesan baru dengan kunci sama
+memulai ulang timer. Latar hijau muda #e7f5ed, teks #075443, aksen #0b8b57 dan
+radius toast mengikuti pengaturan yang ada. Toast memakai role status; modal
+validasi/error memakai alertdialog. Informasi pratinjau akun dipersingkat.
 Konfirmasi Logout tetap dialog dengan Batal/OK. Jarak bawah toast 20px pada
 desktop dan 16px pada ponsel, ditambah safe area perangkat.
+Aturan lengkap: [pesan dan notifikasi](08-pesan-dan-notifikasi.md).
 
 ## Pencarian navbar dan heading ringkas
 
@@ -97,3 +126,40 @@ Pencarian siswa, NISN, kelas atau dokumen belum disambungkan ke backend.
 Heading halaman memakai judul responsif 16–20px, kotak ikon 34px dan ikon 20px.
 Ukuran diterapkan bersama pada dashboard dan halaman akun, tanpa mengubah
 ukuran kartu statistik atau judul panel.
+
+## Profil dan biodata satu halaman
+
+Dropdown akun hanya memuat satu tautan Profil Saya ke `/profil`. Pencarian
+`biodata`, `NIP` dan `NIY` mengarah ke hasil yang sama. Route lama `/biodata`
+mengarahkan ke `/profil` melalui redirect Next.js.
+
+## Jarak header halaman
+
+Semua header bertanda `data-page-heading="ijazah"` memakai token
+`--page-heading-gap: 20px` pada `styles/design-tokens.css`. Aturan bersama
+berada di `styles/page-heading.css`. Master Kelas/Tahun menghapus gap pada
+wrapper grid agar jaraknya tidak ditambahkan lagi ke margin header. Dashboard
+mempertahankan gap antarseksi 20px/16px; margin bawah heading melengkapi selisih
+terhadap token agar jarak ke container tetap 20px pada ponsel.
+
+Header dan container pertama berjarak 20px pada desktop maupun ponsel untuk
+dashboard, profil, aktivitas, keamanan, Data Guru, Master Kelas dan Master Tahun.
+Menu berikutnya memakai marker/aturan yang sama; hindari menambah gap parent
+atau margin atas container yang menyebabkan jarak ganda.
+
+## Navbar tetap saat scroll
+
+Navbar memakai `position: sticky; top: 0` pada `layout/top-navbar.css`.
+`dashboard-shell.css` menetapkan `body:has(.dashboard-compact)` ke
+`overflow-x: clip`, sehingga body tidak membentuk scroll container perantara
+akibat pasangan overflow-x hidden / overflow-y auto. Scroll vertikal tetap
+berlangsung pada halaman, dan navbar menempel ke viewport. Aturan dibatasi
+pada shell dashboard; sidebar, modal dan daftar yang bergulir lokal tetap
+memakai pengaturan masing-masing.
+
+## Background tetap saat scroll
+
+Background shell dashboard memakai `background-attachment: fixed` pada
+`.dashboard-compact .dashboard-content` di `layout/wrapper.css`. Gambar
+mengikuti viewport sehingga tidak bergerak saat konten halaman digulir.
+Aturan dipakai semua menu dashboard tanpa mengubah background halaman login.
