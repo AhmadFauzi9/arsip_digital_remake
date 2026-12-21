@@ -16,6 +16,7 @@ Hook useTeacherAssignmentHistory membaca TeachersProvider, MasterDataProvider
 dan CoordinatorsProvider untuk menyusun riwayat. Filter tahun
 dan pencarian, pagination serta batas halaman ada di controller. View memakai
 PageSizeSelect/Pagination, ClearableInput, InfoHint dan token tampilan bersama.
+Isi sel tabel rata tengah secara vertikal, termasuk checkbox, teks, dan aksi.
 Tabel memakai table-layout fixed dan lebar kolom terkontrol, dengan gulir lokal
 pada layar kecil. Kolom NIY tersendiri setelah Guru membaca teacher.nip_niy,
 tanpa menyalin data identitas. Ringkasan jabatan satu baris memakai ellipsis dan badge jumlah

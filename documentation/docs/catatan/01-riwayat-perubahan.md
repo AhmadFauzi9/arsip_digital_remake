@@ -3,6 +3,12 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## 21 Desember 2026 - Perataan vertikal Riwayat Penugasan
+
+Isi seluruh sel tabel Riwayat Penugasan diratakan ke tengah secara vertikal.
+Aturan vertical-align top pada CSS fitur diganti middle agar teks, checkbox
+dan tombol aksi sejajar di dalam baris.
+
 ## 21 Desember 2026 - Kolom NIY di Riwayat Penugasan
 
 NIY dipindahkan dari bawah nama guru ke kolom tersendiri setelah Guru.

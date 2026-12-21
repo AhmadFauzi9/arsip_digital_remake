@@ -6,7 +6,7 @@
 .history-col-niy { width:150px; }
 .history-col-class { width:100px; }
 .history-col-action { width:60px; }
-.assignment-history-table td { vertical-align:top; }
+.assignment-history-table td { vertical-align:middle; }
 .assignment-history-table :is(th,td):last-child { text-align:center; }
 .assignment-history-teacher,.assignment-history-niy { min-width:0; overflow-wrap:anywhere; }
 .assignment-history-teacher strong { color:#254b39; font-size:12px; font-weight:500; }
