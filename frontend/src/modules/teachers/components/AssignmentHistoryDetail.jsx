@@ -6,7 +6,7 @@ export default function AssignmentHistoryDetail({ row, onClose }) {
     <div className="assignment-history-detail">
       <StaticField label="NIP / NIY" value={row.teacher.nip_niy} />
       <StaticField label="Wali Kelas" value={row.wali.join(", ")} />
-      <StaticField label="Jabatan / Koordinator" value={row.roles.length ? <ul>{row.roles.map(name => <li key={name}>{name}</li>)}</ul> : "—"} />
+      <StaticField label="Jabatan" value={row.roles.length ? <ul>{row.roles.map(name => <li key={name}>{name}</li>)}</ul> : "—"} />
     </div>
   </FormDialog>;
 }

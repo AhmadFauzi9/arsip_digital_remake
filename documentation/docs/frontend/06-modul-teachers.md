@@ -62,7 +62,7 @@ Edit biodata tidak mengubah penugasan. Template memiliki lembar Penugasan Awal
 terpisah; kolom Jabatan lama pada biodata diabaikan. Ekspor tetap biodata/akun.
 Alur dan validasi: [penugasan awal guru](13-penugasan-awal-guru.md).
 Field jabatans internal dipertahankan untuk kompatibilitas relasi wali lama,
-bukan sebagai sumber penugasan Koordinator atau input biodata.
+bukan sebagai sumber penugasan Master Jabatan atau input biodata.
 
 | File | Tanggung jawab |
 | --- | --- |
@@ -220,7 +220,7 @@ di design-tokens.css menyamakan cursor not-allowed. Nilai diambil dari state;
 jangan mengandalkan FormData untuk field disabled.
 
 Informasi permanen pada form edit berupa teks. NIP/HP pada kartu guru Wali Kelas
-dan tahun Koordinator memakai StaticField bersama (dl/dt/dd); kelas/tahun Wali
+dan tahun Master Jabatan memakai StaticField bersama (dl/dt/dd); kelas/tahun Wali
 Kelas memakai prop subtitle opsional FormDialog di header, terhubung melalui
 aria-describedby. FormDialog tanpa subtitle tetap memakai susunan header lama.
 Kartu guru menempatkan avatar/nama di atas pemisah dan identitas dua kolom;

@@ -45,9 +45,9 @@ Statistik siswa/guru serta grafik dashboard masih contoh awal.
 
 ## Batas penyimpanan
 
-Tahun yang masih dipakai penugasan Koordinator/organisasi juga tidak dapat
+Tahun yang masih dipakai penugasan Master Jabatan/organisasi juga tidak dapat
 diubah identitasnya atau dihapus. Pindahkan atau hapus penugasan terkait di
-[Koordinator](12-koordinator.md) terlebih dahulu. Aturan tahun aktif tetap berlaku.
+[Master Jabatan](12-koordinator.md) terlebih dahulu. Aturan tahun aktif tetap berlaku.
 
 State hanya memori frontend. Navigasi internal mempertahankannya, sedangkan
 reload, logout dan menutup tab mereset data. Belum ada backend Go/MySQL,

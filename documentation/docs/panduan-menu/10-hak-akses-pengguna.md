@@ -20,7 +20,7 @@ kotak informasi, seperti pola RADISTER:
 
 - Di judul halaman: batas pratinjau dan fitur Rencana.
 - Di header panel izin, dekat jumlah izin: aturan Lihat, pola akses serta
-  penjelasan Admin terkunci/akun nonaktif sesuai pengguna terpilih.
+  alasan hak akses terkunci/akun nonaktif sesuai pengguna terpilih.
 - Di samping judul Pengguna: hubungan daftar akun dengan Data Guru.
 
 Klik lagi, klik di luar kotak atau tekan Escape untuk menutup. Keyboard
@@ -29,12 +29,20 @@ dan konfirmasi simpan tetap tampil sebagai bagian alur utama.
 
 ## Memilih pengguna
 
-1. Pilih nama pada panel Pengguna di kanan. Pada ponsel panel berada di bawah izin.
+1. Pada desktop, pilih nama pada panel Pengguna di kanan. Pada ponsel/tablet,
+   kartu pemilih berada **di atas kartu hak akses** dan hanya menampilkan form
+   pencarian. Daftar seluruh guru tidak ditampilkan saat pencarian kosong.
 2. Gunakan pencarian nama/username jika perlu. Silang mengosongkan pencarian.
+   Ketik nama/username untuk menampilkan hasil lalu pilih pengguna; Enter pada
+   pencarian memilih hasil pertama. Setelah dipilih, hasil disembunyikan dan
+   nama pengguna aktif tampil di kartu hak akses. Escape atau klik luar menutup
+   hasil. Perpindahan dengan perubahan belum disimpan tetap meminta konfirmasi.
 3. Nama, username, jabatan awal dan status mengikuti data contoh dari Data Guru.
    Tambah/edit/hapus akun guru di sana akan memperbarui daftar di halaman ini.
-4. Admin ditampilkan dengan ikon kunci: seluruh izin aktif dan tidak bisa diubah.
-   Role pengguna hanya ditampilkan; halaman ini tidak mengubah role.
+4. Superuser/Superadmin selalu memiliki akses penuh dan ditampilkan dengan ikon
+   kunci. Saat masuk sebagai Superuser, akun Admin dapat dipilih dan diatur.
+   Saat masuk sebagai Admin, akun Admin sendiri maupun Admin lain terkunci;
+   Admin tetap dapat mengatur akun guru. Role tidak diubah melalui halaman ini.
 
 Akun guru nonaktif tetap dapat disiapkan izinnya. Status nonaktif tetap berlaku;
 pemberian izin tidak mengaktifkan akun.
@@ -58,6 +66,12 @@ Contoh: pada Ahmad Fauzi, centang **Edit** di Data Guru. Lihat ikut aktif. Setel
 disimpan, berpindah ke Siti Aminah tidak memberinya izin yang sama; izin disimpan
 masing-masing pengguna.
 
+Contoh pengaturan Admin: masuk dengan `superuser`, pilih `Admin Madrasah`,
+hapus centang **Hapus Data Guru**, lalu **Simpan Akses → Simpan**. Berpindah ke
+pengguna lain lalu kembali: pilihan Admin tersebut mengikuti hasil simpan.
+Hak akses bawaan Admin penuh sampai diubah; ikon kunci menjelaskan izin edit,
+bukan berarti semua akun yang terkunci selalu memiliki semua izin.
+
 ## Membatalkan perubahan
 
 - **Batal** pada footer mengembalikan semua draft ke izin terakhir tersimpan.
@@ -72,9 +86,10 @@ Profil, Aktivitas Akun dan Keamanan Akun milik sendiri tidak diatur di daftar in
 ## Batas pratinjau
 
 Fitur bertanda **Rencana** belum memiliki halaman, tetapi pilihan izin disediakan
-untuk meninjau alur mendatang. Dashboard/navbar masih memakai Admin contoh yang
-sedang masuk; memilih guru tidak mengganti sesi atau menyembunyikan menu Admin.
-Belum ada autentikasi, API otorisasi, perubahan hak akses di server atau MySQL.
+untuk meninjau alur mendatang. Dashboard/navbar mengikuti akun login dummy;
+memilih guru di editor tidak mengganti sesi. Override izin belum diterapkan
+sebagai penjagaan seluruh halaman/tombol. Belum ada autentikasi server,
+API otorisasi, perubahan hak akses di server atau MySQL.
 Pembatasan halaman dan tindakan nyata harus dibuat serta diperiksa di backend
 pada tahap berikutnya.
 

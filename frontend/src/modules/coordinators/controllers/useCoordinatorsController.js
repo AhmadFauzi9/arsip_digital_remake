@@ -31,7 +31,7 @@ export default function useCoordinatorsController() {
     if (!requireYear()) return;
     if (!store.teachers.length) { notify("Tambahkan guru melalui Data Guru terlebih dahulu.", "validation"); return; }
     const target = row || rows.find(item => !item.assigned) || rows[0];
-    if (!target) { notify("Belum ada jabatan koordinator yang tersedia.", "validation"); return; }
+    if (!target) { notify("Belum ada jabatan yang tersedia.", "validation"); return; }
     setDraft({ roleId: target.id, jabatan: target.jabatan, teacherIds: [...target.teacherIds] }); setTeacherQuery(""); setDialog({ kind: "assign", row });
   }
   function saveBulk(event) {
@@ -39,7 +39,7 @@ export default function useCoordinatorsController() {
     const issue = store.saveAssignments(year, bulkDrafts);
     if (issue) { notify(issue, "validation"); return; }
     setSelected([]); setDialog(null);
-    notify(`${bulkDrafts.length} penugasan koordinator berhasil diperbarui.`, "success");
+    notify(`${bulkDrafts.length} penugasan jabatan berhasil diperbarui.`, "success");
   }
   function openRemove(targets) {
     if (!requireYear()) return;
@@ -68,13 +68,13 @@ export default function useCoordinatorsController() {
     if (issue) { notify(issue, "validation"); return; }
     resetFilters();
     setPage(pageSize === "all" ? 1 : Math.ceil((store.roles.length + 1) / pageSize));
-    setDialog(null); notify("Koordinator berhasil ditambahkan.", "success");
+    setDialog(null); notify("Jabatan berhasil ditambahkan.", "success");
   }
   function save(event) {
     event.preventDefault();
     const issue = store.saveAssignments(year, [draft]);
     if (issue) { notify(issue, "validation"); return; }
-    setSelected([]); setDialog(null); notify("Penugasan koordinator berhasil disimpan.", "success");
+    setSelected([]); setDialog(null); notify("Penugasan jabatan berhasil disimpan.", "success");
   }
   function remove() {
     const issue = store.removeAssignments(year, dialog.targets.map(row => row.id));

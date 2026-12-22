@@ -1,14 +1,15 @@
 // Menu asli SI-MATSAMA; fungsi murni, tanpa state atau API.
+import { isAdminRole, isSuperRole } from "@/utils/previewRoles";
 export function buildSidebarNavigation({ pathname, user, role, loading, hasPermission }) {
   const roleLower = String(role || "").toLowerCase();
-  const isAdminOrSuper = roleLower === "admin" || roleLower === "superuser";
+  const isAdminOrSuper = isAdminRole(roleLower);
   const isActive = path => pathname === path || pathname.startsWith(path + "/");
   const isBerkasRoute = pathname === "/berkas_siswa" || pathname.startsWith("/berkas_siswa/");
   const canReadRaport = !loading && Boolean(user) && ["superuser", "admin", "guru"].includes(roleLower) && hasPermission("raport.read");
   const guruMenuItems = [
     {href:"/guru/data",label:"Data Guru",icon:"/icons/add-profile-white.svg",active:pathname === "/guru/data" || pathname.startsWith("/guru/data/")},
     ...(isAdminOrSuper ? [{href:"/wali-kelas",label:"Wali Kelas",icon:"/icons/toga.svg",active:pathname === "/wali-kelas" || pathname.startsWith("/wali-kelas/") || pathname === "/guru/wali-kelas"}] : []),
-    {href:"/guru/koordinator",label:"Koordinator",icon:"/icons/user-card.svg",active:pathname === "/guru/koordinator" || pathname.startsWith("/guru/koordinator/")},
+    {href:"/guru/master-jabatan",label:"Master Jabatan",icon:"/icons/user-card.svg",active:pathname === "/guru/master-jabatan" || pathname.startsWith("/guru/master-jabatan/")},
     {href:"/guru/riwayat-penugasan",label:"Riwayat Penugasan",icon:"/icons/log-white.svg",active:isActive("/guru/riwayat-penugasan")},
   ];
   const berkasMenuItems = [
@@ -92,14 +93,14 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
 
 
   const sections = [
-    { key: "master", title: "Master Data", items: [
+    ...(isAdminOrSuper ? [{ key: "master", title: "Master Data", items: [
       { group: groups.find(group => group.key === "guru") },
       ...(isAdminOrSuper && hasPermission("student.read") ? [{ link: {
         href: "/master_siswa", label: "Data Siswa", icon: "/icons/user-card.svg", active: isActive("/master_siswa"),
       } }] : []),
-    ] },
+    ] }] : []),
     { key: "arsip", title: "Arsip Akademik", items: groups.filter(group => group.key !== "guru").map(group => ({ group })) },
-    { key: "administrasi", title: "Administrasi", items: [{ link: {
+    { key: "administrasi", title: "Administrasi", items: [...(isSuperRole(roleLower) ? [{ link: { href:"/settings/admin-accounts", label:"Daftar Akun Admin", icon:"/icons/user-card.svg", active:isActive("/settings/admin-accounts") } }] : []), { link: {
       label: "Surat Menyurat", icon: "/icons/lock-white.svg", disabled: true,
     } }] },
   ];

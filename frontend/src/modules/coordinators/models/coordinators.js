@@ -8,8 +8,8 @@ export const coordinatorRoleKey = value => coordinatorKey(value).replace(/^(?:ko
 export function normalizeCoordinatorRole(name) { return name.trim().replace(/\s+/g, " "); }
 export function validateCoordinatorRole(name, roles, excludeId) {
   const normalized = normalizeCoordinatorRole(name);
-  if (!normalized || normalized.length > 200) return "Nama koordinator wajib diisi, maksimal 200 karakter.";
-  if (roles.some(role => role.id !== excludeId && coordinatorRoleKey(role.jabatan) === coordinatorRoleKey(normalized))) return "Koordinator tersebut sudah tersedia. Gunakan jabatan yang ada untuk mengatur penugasan.";
+  if (!normalized || normalized.length > 200) return "Nama jabatan wajib diisi, maksimal 200 karakter.";
+  if (roles.some(role => role.id !== excludeId && coordinatorRoleKey(role.jabatan) === coordinatorRoleKey(normalized))) return "Jabatan tersebut sudah tersedia. Gunakan jabatan yang ada untuk mengatur penugasan.";
   return "";
 }
 export function createCoordinatorRoles() {

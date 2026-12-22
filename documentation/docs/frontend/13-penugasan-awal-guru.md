@@ -13,7 +13,7 @@ bukan menyalin jabatan ke record guru. Lintas tahun tampil di menu Riwayat
 Penugasan, bukan filter pada modal detail. Field jabatans lama hanya kompatibilitas internal wali.
 
 Jabatan/koordinator tidak memberi izin akun. Hak Akses Pengguna tetap terpisah.
-Katalog Koordinator dapat ditambah nama jabatan lain melalui menu tersebut.
+Katalog Master Jabatan dapat ditambah nama jabatan lain melalui menu tersebut.
 
 ## Tanggung jawab file
 
@@ -24,10 +24,10 @@ Katalog Koordinator dapat ditambah nama jabatan lain melalui menu tersebut.
 | teachers/models/teacherWorkbook.js | Biodata, template dua lembar data, referensi dan petunjuk |
 | teachers/controllers/useTeacherIntake.js | Rencana lengkap dan commit sinkron lintas provider |
 | teachers/controllers/TeachersProvider.jsx | prepareCreation tanpa mutasi ID; commitCreation setelah seluruh rencana valid |
-| coordinators/controllers/CoordinatorsProvider.jsx | Rencana append penugasan memakai validator batch yang sama dengan editor/impor Koordinator |
+| coordinators/controllers/CoordinatorsProvider.jsx | Rencana append penugasan memakai validator batch yang sama dengan editor/impor Master Jabatan |
 | teachers/components/TeacherInitialAssignments.jsx | Bagian opsional hanya pada Tambah Guru |
 | teachers/components/TeacherAssignmentsDetail.jsx | Informasi tahun aktif tanpa filter/tautan Kelola |
-| components/ui/MultiSelectInput.jsx | Pilihan beberapa item dan tombol lepas; dipakai form awal dan bulk Koordinator |
+| components/ui/MultiSelectInput.jsx | Pilihan beberapa item dan tombol lepas; dipakai form awal dan bulk Master Jabatan |
 | utils/assignments.js | Normalisasi alias kelas bersama impor wali dan intake guru |
 
 Pintu context.js menghindari ketergantungan balik ke view melalui index.js;
@@ -38,7 +38,7 @@ contracts.js menyediakan coordinatorRoleKey murni untuk pencocokan nama.
 useTeacherIntake.previewIntake memeriksa biodata melalui planTeacherImport,
 meminta calon guru/ID dari prepareCreation tanpa menaikkan sequence, lalu
 memeriksa seluruh penugasan. Wali memakai validateAssignment yang sama dengan
-editor Wali Kelas. Koordinator memakai coordinatorRoleKey dan rencana provider
+editor Wali Kelas. Master Jabatan memakai coordinatorRoleKey dan rencana provider
 yang meneruskan ke planCoordinatorChanges, termasuk calon guru baru.
 
 Aturan: tahun/kelas/jabatan harus tersedia, satu guru/satu kelas per tahun,
@@ -62,7 +62,7 @@ dibandingkan tanpa beda huruf besar/kecil, wajib bila dirujuk oleh penugasan.
 Kode adalah referensi file, bukan username/NIP dan tidak menjadi atribut guru.
 Tidak ada pencocokan berdasarkan nama atau auto-penugasan dari kolom Jabatan lama.
 
-Jenis utama Wali Kelas/Koordinator; Jabatan dan Jabatan / Koordinator juga diterima
+Jenis utama Wali Kelas/Jabatan; Koordinator dan Jabatan / Koordinator juga diterima
 sebagai alias koordinator. Tujuan kelas menerima alias VII A/7-A, jabatan menerima
 awalan Koord./Koordinator yang setara. Tahun menerima pemisah / atau -.
 

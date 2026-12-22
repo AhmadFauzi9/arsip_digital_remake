@@ -16,7 +16,7 @@ tersedia **12 guru contoh**, bukan data guru dari aplikasi sumber.
 Header tabel memakai hijau yang lebih tegas daripada sorotan baris terpilih,
 dengan teks hijau tua. Baris terpilih hijau lebih terang dan memiliki pemisah
 tipis. Seluruh warna mengikuti tema tabel bersama seperti Wali Kelas,
-Koordinator, master serta tabel modal.
+Master Jabatan, master serta tabel modal.
 
 ## Mencari dan memilih guru
 
@@ -57,8 +57,8 @@ Arahkan pointer atau fokuskan tombol dengan Tab untuk melihat tooltip keterangan
 4. Jika sudah diketahui, buka **Penugasan Awal — Opsional**. Pilih tahun,
    kelas wali dan satu/beberapa jabatan/koordinator. Boleh dikosongkan.
    Kelas yang sudah terisi tidak dapat dipilih; mengganti tahun mereset kelas.
-   Pilihan jabatan mengikuti katalog Koordinator. Jika belum ada, tambahkan
-   jabatan di menu Koordinator terlebih dahulu, termasuk jabatan nonkoordinator.
+   Pilihan jabatan mengikuti katalog Master Jabatan. Jika belum ada, tambahkan
+   jabatan di menu Master Jabatan terlebih dahulu, termasuk jabatan nonkoordinator.
 5. Tekan **Simpan**. Biodata dan seluruh penugasan diperiksa sebelum diterapkan
    bersama. Jika gagal, tidak ada guru/penugasan tersimpan dan draft tetap ada.
    Guru ditambahkan ke akhir daftar contoh dan halaman
@@ -73,11 +73,11 @@ Klik nama guru atau **⋮ → Detail** untuk membaca seluruh biodata.
 Tombol **Edit Guru** pada detail membuka form yang sama.
 
 Detail hanya menampilkan **Penugasan Tahun Aktif**: Wali Kelas dan
-Jabatan/Koordinator dibaca dari data terkini, termasuk setelah diubah di menu
+Jabatan dibaca dari data terkini, termasuk setelah diubah di menu
 lain. Tidak ada pilihan tahun atau tombol Kelola di modal ini. Untuk lintas
 tahun, buka [Riwayat Penugasan](13-riwayat-penugasan.md) pada kelompok Data Guru.
 Tahun ditempatkan di samping judul. Ikon **i** di dekatnya menjelaskan bahwa
-pengaturan penugasan dilakukan di menu Wali Kelas dan Koordinator.
+pengaturan penugasan dilakukan di menu Wali Kelas dan Master Jabatan.
 Tabel Data Guru tetap tanpa kolom penugasan. Jabatan/koordinator bukan hak akses
 akun; izin fitur tetap melalui Hak Akses Pengguna.
 
@@ -123,7 +123,7 @@ akun; izin fitur tetap melalui Hak Akses Pengguna.
 4. Jika ingin mengisi penugasan awal, beri **Kode Guru** unik pada setiap guru,
    misalnya `G001`. Ini penghubung antarlembar dalam file, bukan username/NIP.
    Isi lembar **Penugasan Awal** dengan Kode Guru, Tahun Ajaran, Jenis Penugasan
-   (`Wali Kelas` atau `Koordinator`) dan Tujuan (kelas atau nama jabatan).
+   (`Wali Kelas` atau `Master Jabatan`) dan Tujuan (kelas atau nama jabatan).
    Boleh memakai kode yang sama untuk beberapa koordinator atau tahun.
    Kosongkan lembar ini jika hanya ingin menambah biodata. File lama tanpa
    Kode Guru/lembar penugasan tetap diterima untuk biodata saja.
@@ -139,8 +139,8 @@ Contoh isi Penugasan Awal:
 | Kode Guru | Tahun Ajaran | Jenis Penugasan | Tujuan |
 | --- | --- | --- | --- |
 | G001 | 2026/2027 | Wali Kelas | VII A |
-| G001 | 2026/2027 | Koordinator | Koord. PIP |
-| G002 | 2026/2027 | Koordinator | Koord. PIP |
+| G001 | 2026/2027 | Jabatan | Koord. PIP |
+| G002 | 2026/2027 | Jabatan | Koord. PIP |
 
 Satu guru hanya satu kelas per tahun; kelas terisi tidak ditimpa. Satu
 jabatan boleh beberapa guru dan satu guru boleh beberapa jabatan. Penugasan
@@ -162,7 +162,7 @@ per lembar data. Rumus pada kolom yang dibaca tidak diterima.
 
 Penugasan awal boleh diisi saat Tambah Guru/impor. Perubahan setelahnya
 dikelola melalui halaman [Wali Kelas](11-wali-kelas.md) dan
-[Koordinator](12-koordinator.md).
+[Master Jabatan](12-koordinator.md).
 Tombol penugasan pada toolbar Data Guru sudah dihapus. Gunakan menu Wali Kelas
 untuk menambah, mengganti atau menghapus penugasan berdasarkan kelas/tahun.
 
@@ -173,7 +173,7 @@ penugasan contohnya. Seluruh perubahan masih sementara di memori frontend.
 Daftar kelas/tahun mengikuti [Master Kelas](08-master-kelas.md) dan
 [Master Tahun Ajaran](09-master-tahun-ajaran.md), tetap berupa data contoh lokal.
 Halaman Wali Kelas memakai penugasan yang sama.
-[Koordinator](12-koordinator.md) memakai data struktur organisasi dari Excel.
+[Master Jabatan](12-koordinator.md) memakai data struktur organisasi dari Excel.
 Semua modal Data Guru memiliki garis header dan footer penuh sampai sisi
 kiri/kanan; tombol footer tetap terlihat saat isi panjang digulir. Pesan sukses
 dan informasi singkat muncul sebagai toast beranimasi. Validasi seperti wajib

@@ -1,0 +1,5 @@
+.admin-account-tools { display:flex; gap:10px; align-items:center; margin-bottom:14px; min-width:0; }
+.admin-account-tools .data-search { min-width:0; }
+.admin-account-table { min-width:560px; }
+.admin-active-field { display:flex!important; align-items:center; gap:7px; margin-top:16px; }
+.admin-active-field input { accent-color:#0b8b57; }

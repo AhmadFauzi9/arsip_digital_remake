@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { previewRoleLabel } from "@/utils/previewRoles";
 import Icon from "@/components/ui/Icon";
 import OutlineIcon from "@/components/ui/OutlineIcon";
 import Avatar from "@/components/ui/Avatar";
@@ -110,6 +111,10 @@ export default function TopNavbar() {
                       <Icon name="calendar-days" style={{width:18,height:14}} aria-hidden="true" />
                       Master Tahun Ajaran
                     </Link>
+                    <Link href="/settings/master/siswa" role="menuitem" aria-current={pathname === "/settings/master/siswa" ? "page" : undefined} className="top-navbar-dropdown-link" prefetch={false} onClick={() => setOpenDropdown(null)}>
+                      <Icon name="address-card" style={{width:18,height:14}} aria-hidden="true" />
+                      Master Data Siswa
+                    </Link>
                   </>
                 )}
                 {canRegister && (
@@ -146,6 +151,7 @@ export default function TopNavbar() {
             <Avatar name={username} src={avatarSrc} className="top-navbar-avatar top-navbar-initials" />
             <span className="top-navbar-user-copy">
               <span className="top-navbar-username">{username}</span>
+              <span className="top-navbar-role">{previewRoleLabel(role)}</span>
             </span>
             <span className="top-navbar-chevron" aria-hidden="true" />
           </button>

@@ -78,7 +78,7 @@ diimpor sekali pada layout root. Warna hanya diubah pada token design-tokens.css
 | --table-row-selected-bg / selected-hover-bg | Sorotan pilihan, dibedakan dari header |
 | --table-row-selected-divider | Garis inset antarbaris terpilih tanpa mengubah tinggi |
 
-Data Guru, Wali Kelas, Koordinator, Riwayat Penugasan, Master Kelas/Tahun, aktivitas/
+Data Guru, Wali Kelas, Master Jabatan, Riwayat Penugasan, Master Kelas/Tahun, aktivitas/
 sesi akun dan pratinjau/editor tabel modal mengikuti token yang sama. CSS fitur
 hanya mengatur kolom, ukuran, typography dan semantik khusus. Jangan menambahkan
 warna header/hover/seleksi khusus per halaman. Tabel baru memakai data-table atau

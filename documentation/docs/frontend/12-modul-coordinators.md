@@ -1,11 +1,19 @@
 ---
-title: 12. Modul coordinators
+title: 12. Modul Master Jabatan
 sidebar_position: 12
 ---
 
 ## Model jabatan dan penugasan
 
-Route tipis `app/(dashboard)/guru/koordinator/page.jsx` mengimpor ekspor publik
+Nama produk/menu adalah Master Jabatan. Route kanonis `/guru/master-jabatan`;
+route lama `/guru/koordinator` hanya redirect agar bookmark tetap berfungsi.
+Folder modul coordinators, ID permission coordinator dan ID relasi dipertahankan
+agar penamaan UI tidak mengubah referensi data. Sidebar, pencarian, hak akses,
+modal, tabel, pesan dan workbook memakai istilah Jabatan/Master Jabatan.
+Katalog awal tetap 30 jabatan dari fixture; penamaan ini tidak menambah atau
+mengganti jabatan sumber otomatis. Jabatan umum dapat ditambahkan melalui header.
+
+Route tipis `app/(dashboard)/guru/master-jabatan/page.jsx` mengimpor ekspor publik
 modul coordinators. Provider berada di dalam TeachersProvider dan
 MasterDataProvider agar penugasan merujuk guru/tahun yang sama.
 
@@ -24,10 +32,10 @@ divalidasi di model, maksimal 200 karakter. coordinatorRoleKey menyamakan
 awalan Koord./Koordinator untuk pemeriksaan duplikat dan pencocokan impor.
 ID jabatan tambahan memakai urutan tersendiri; sourceRows kosong membedakannya
 dari referensi Excel. Jabatan baru belum memiliki penugasan dan tersedia untuk
-semua tahun. Modal create-role hanya berisi input Nama Koordinator.
+semua tahun. Modal create-role hanya berisi input Nama Jabatan.
 
 Tambah di toolbar membuka create-role sebelum pemeriksaan tahun, sedangkan
-Edit membuka form penugasan dengan Nama Koordinator yang dapat diubah.
+Edit membuka form penugasan dengan Nama Jabatan yang dapat diubah.
 draft menyimpan roleId tetap, jabatan dan teacherIds. planCoordinatorChanges
 memeriksa kandidat nama akhir melalui validateCoordinatorRole (mengecualikan
 ID sendiri), lalu mengembalikan roles/next. Provider hanya menerapkan keduanya
@@ -117,7 +125,7 @@ katalog, proteksi Master, template/impor valid/duplikat/unknown/nonaktif/tahun
 salah dan ekspor. Periksa desktop/ponsel, urutan toolbar, sinkron pemilih baris,
 modal serta navigasi/reload. Jalankan lint/build frontend dan Docusaurus.
 
-Panduan: [Koordinator](../panduan-menu/12-koordinator.md).
+Panduan: [Master Jabatan](../panduan-menu/12-koordinator.md).
 Bukti: [desktop](/evidence/coordinator-desktop.png),
 [ponsel](/evidence/coordinator-mobile.png),
 [form ponsel](/evidence/coordinator-form-mobile.png).

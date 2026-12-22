@@ -67,3 +67,14 @@
  .access-user-list { max-height:220px; }
  .access-feature { grid-template-columns:minmax(0,1fr); }
 }
+@media(max-width:1024px) {
+ .access-layout { grid-template-columns:minmax(0,1fr); --access-picker-order:-1; --access-picker-padding:12px; --access-picker-heading:none; --access-picker-search-margin:0; --access-picker-results-height:240px; --access-picker-results-gap:8px; --access-picker-idle-display:none; }
+}
+@container access-page (max-width:760px) {
+ .access-layout { --access-picker-order:-1; --access-picker-padding:12px; --access-picker-heading:none; --access-picker-search-margin:0; --access-picker-results-height:240px; --access-picker-results-gap:8px; --access-picker-idle-display:none; }
+}
+.access-users { order:var(--access-picker-order,0); padding:var(--access-picker-padding,16px 10px 10px); }
+.access-users > header { display:var(--access-picker-heading,flex); }
+.access-users > .access-search { margin:var(--access-picker-search-margin,0 6px 10px); }
+.access-user-list { max-height:var(--access-picker-results-height,510px); margin-top:var(--access-picker-results-gap,0); }
+.access-user-list:not([data-search-active="true"]) { display:var(--access-picker-idle-display,block); }

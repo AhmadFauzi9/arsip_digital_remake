@@ -28,8 +28,8 @@ export default function useCoordinatorWorkbook(state) {
       if (!template && !targets.length) { notify("Tidak ada penugasan untuk diekspor.", "validation"); return; }
       const buffer = await writeCoordinatorWorkbook(template ? state.rows : targets, state.year, { template });
       if (!alive.current) return;
-      downloadWorkbook(buffer, template ? "TEMPLATE_KOORDINATOR" : `DAFTAR_KOORDINATOR_${state.year.replace("/", "-")}`);
-      notify(template ? "Template Koordinator diunduh." : "Ekspor Koordinator berhasil dibuat.", "success");
+      downloadWorkbook(buffer, template ? "TEMPLATE_JABATAN" : `DAFTAR_JABATAN_${state.year.replace("/", "-")}`);
+      notify(template ? "Template Jabatan diunduh." : "Ekspor Jabatan berhasil dibuat.", "success");
       if (!template) state.closeDialog();
     });
   }

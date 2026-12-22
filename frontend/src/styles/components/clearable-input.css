@@ -1,7 +1,7 @@
 .ui-clearable { position:relative; display:inline-flex; align-items:center; width:100%; min-width:0; flex:1 1 0%; }
-.ui-clearable > input { min-width:0; width:100%; }
-.ui-clearable[data-locked],.ui-clearable[data-locked] > input { cursor:not-allowed; caret-color:transparent; }
-.ui-clearable.ui-clearable[data-has-value] > input { padding-right:calc(32px + var(--clear-end, 0px)) !important; }
+.ui-clearable > :is(input,textarea) { min-width:0; width:100%; }
+.ui-clearable[data-locked],.ui-clearable[data-locked] > :is(input,textarea) { cursor:not-allowed; caret-color:transparent; }
+.ui-clearable.ui-clearable[data-has-value] > :is(input,textarea) { padding-right:calc(32px + var(--clear-end, 0px)) !important; }
 .ui-clearable > input::-webkit-search-cancel-button,
 .ui-clearable > input::-webkit-search-decoration { -webkit-appearance:none; }
 .ui-clearable > input::-ms-clear,

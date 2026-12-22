@@ -1,3 +1,3 @@
-import { CoordinatorsView } from "@/modules/coordinators";
+import { redirect } from "next/navigation";
 
-export default function Page() { return <CoordinatorsView />; }
+export default function Page() { redirect("/guru/master-jabatan"); }

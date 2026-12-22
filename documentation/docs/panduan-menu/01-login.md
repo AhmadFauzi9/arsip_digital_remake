@@ -1,34 +1,46 @@
----
+﻿---
 title: 01. Login
 sidebar_position: 1
 ---
 
-## Tujuan
+## Akun contoh
 
-Mencoba tampilan awal dan interaksi login sebelum autentikasi nyata dibuat.
-Logo, ilustrasi dan geometri awal mengikuti SI-MATSAMA.
+Login masih simulasi frontend. Tampilan tetap mengikuti SI-MATSAMA.
+Semua akun berikut memakai sandi **`contoh123`**.
+
+| Peran | Username | Nama |
+| --- | --- | --- |
+| Superuser | `superuser` | Superuser |
+| Admin | `admin` | Admin Madrasah |
+| Wali Kelas | `wali` | Siti Aminah |
+| Guru Mapel | `guru` | Muhammad Yusuf |
+| Siswa | `siswa` | Aditya Pratama |
+
+Tersedia juga `admin2` (Admin Operator) dengan sandi yang sama. Peran superadmin
+setara dengan superuser; akun contoh disediakan sebagai `superuser`.
 
 ## Langkah mencoba
 
-1. Buka http://localhost:3000/login.
-2. Isi **Username atau Email**, misalnya `preview`.
-3. Isi **Password** dengan teks contoh, misalnya `contoh-preview`.
-4. Tekan ikon mata untuk menampilkan atau menyembunyikan password.
-5. Tekan **MASUK**. Halaman membuka [dashboard pratinjau](02-dashboard.md).
-6. Untuk mencoba **Lupa password?**, buka kembali login. Tombol menampilkan
-   keterangan pemulihan belum tersedia.
+1. Buka `/login`. Ikon **i** di dekat keterangan akses menampilkan akun contoh.
+2. Isi username di atas atau email, misalnya `superuser@example.test`.
+3. Isi sandi `contoh123`, lalu tekan **MASUK**.
+4. Dashboard terbuka dengan identitas dan menu sesuai peran.
+5. Untuk mengganti peran, buka menu akun, pilih **Logout**, lalu konfirmasi.
+6. Masuk kembali memakai akun lainnya.
 
-Kolom kosong membuka modal **Periksa data**. Tutup pesan lalu lengkapi kolom
-yang mendapat fokus. **Lupa password?** berada di kanan,
-dengan jarak dari tombol MASUK. Tata letak menyesuaikan desktop dan ponsel.
+Isian kosong, akun nonaktif dan sandi salah membuka modal validasi. Ikon mata
+menampilkan/menyembunyikan sandi. Pemulihan **Lupa password?** belum tersedia.
+Menu [Daftar Akun Admin](14-daftar-akun-admin.md) hanya muncul untuk Superuser.
+Dashboard/arsip masih pratinjau bersama, belum implementasi lengkap tiap peran.
 
-## Hasil dan penyimpanan
+## Hasil dan batas penyimpanan
 
-Semua isian yang lolos validasi wajib isi hanya menjadi pemicu navigasi
-pratinjau, bukan pemeriksaan akun. Tidak ada permintaan POST ke server, token
-atau penyimpanan password. Password dikosongkan sebelum berpindah ke dashboard.
-Dashboard memakai identitas contoh **Admin**, bukan username yang diketik.
-Nilai form berada pada state komponen dan tidak bertahan setelah halaman dimuat ulang.
+ID sesi demo disimpan di sessionStorage tab, tanpa sandi. Reload mempertahankan
+login akun bawaan, tetapi mengembalikan daftar akun dan perubahan fitur ke data
+contoh. Akun admin/siswa baru hanya tersedia tanpa reload. Login siswa terhubung
+ke Data Siswa dan editor akun siswa pada Profil Saya. Kredensial tabel Data Guru
+dan editor Profil Admin/Guru masih terpisah dari registry login.
 
-Panduan ini harus diperbarui sebelum proses login sebenarnya dihubungkan.
-Penjelasan kode ada di [modul auth](../frontend/01-modul-auth.md).
+Fixture akun bersifat publik di frontend. Pembatas ini belum autentikasi atau
+otorisasi server. Belum ada API, token, Go atau MySQL.
+Lihat [sesi demo dan akun admin](../frontend/16-akun-demo-dan-admin.md).

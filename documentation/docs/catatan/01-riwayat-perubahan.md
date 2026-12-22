@@ -3,6 +3,178 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## 22 Desember 2026 - Master Data Siswa mengatur kewajiban isian
+
+Pengaturan memuat Master Data Siswa untuk 68 isian biodata dan Foto Siswa.
+Sakelar Wajib/Opsional dikelompokkan sesuai bagian form, dengan pencarian,
+filter bagian, Batal, bawaan dan Simpan. Root menyimpan satu kebijakan yang
+dipakai label/aria-required, validasi tambah/edit/impor dan template Excel.
+Kondisi kelas aktif serta tanggal/alasan keluar ditulis eksplisit. Format
+tetap diperiksa untuk nilai opsional yang terisi. Nama/NIS opsional memakai
+pengenal tampilan/akun yang sesuai tanpa memalsukan biodata kosong.
+Perubahan aturan tidak menghapus data lama. Semua tetap memori frontend,
+direset saat reload. Portal siswa belum dapat mengedit biodata.
+
+Model menguji 69 aturan, wajib/opsional, format isian opsional, semua opsional,
+kondisi status, foto wajib dan snapshot template. Browser menguji pengaturan
+Golongan Darah terhadap edit dan impor, template lama tidak menimpa aturan
+terkini, Batal/bawaan/Simpan, identitas opsional dengan akun tetap valid, serta
+persistensi antarlogout dan reset saat reload. Guru/Wali/Siswa tidak mendapat
+menu dan ditolak pada route langsung. Lebar 320/390/768/1024/1440px diperiksa
+tanpa pelebaran halaman/page error. Lint frontend, build frontend dan build
+Docusaurus berhasil. [Bukti ponsel](/evidence/master-data-siswa-mobile.png).
+
+## 22 Desember 2026 - Akun siswa dan penghapusan Edit Terpilih
+
+Edit Terpilih Data Siswa dihapus beserta editor/handler massalnya. Checkbox
+tetap untuk ekspor dan hapus. Tambah/impor membuat akun siswa otomatis;
+tabel menampilkan username, password dummy dengan mata/reset dan status akun.
+Reset/status meminta konfirmasi; nonaktif menolak login dan mengosongkan
+kredensial di tabel. Hapus siswa juga menghapus akun terkait.
+
+StudentRecordsProvider menjadi satu sumber biodata/foto/akun pada root,
+bertahan saat logout/login internal. Auth menurunkan akun siswa dari sumber ini,
+bukan fixture terpisah. Profil Saya siswa dapat mengubah username/password
+dengan pemeriksaan sandi saat ini dan keunikan username. Biodata yang terlihat
+hanya siswa masuk dan masih berupa teks. Komponen mata/reset tabel serta field
+password digunakan bersama dengan guru/profil lama. Rencana diperbarui untuk
+membedakan akun yang berjalan dari pengisian mandiri/koordinasi yang belum dibuat.
+Semua masih pratinjau frontend, direset saat reload; backend belum dibuat.
+
+Browser menguji akun otomatis manual/impor, pergantian Admin–Siswa tanpa reload,
+penggantian username/sandi sendiri lalu login ulang, username global duplikat,
+sandi saat ini salah, reset/login, status/nonaktif, penghapusan dan pembatasan
+biodata ke siswa masuk. Username impor mempertahankan nol awal pada NIS.
+Toolbar tanpa Edit Terpilih dan Profil Saya siswa diperiksa pada
+320/390/768/1024/1440px tanpa pelebaran/page error. Komponen sandi Data Guru
+serta mata form Profil Admin diuji kembali. Model menguji akhiran username
+untuk tabrakan dan validasi akun. Lint, build frontend dan build Docusaurus
+berhasil. Bukti [Profil Saya siswa pada ponsel](/evidence/akun-siswa-mobile.png).
+
+## 22 Desember 2026 - Rencana biodata mandiri dan koordinasi Buku Induk
+
+Rencana pengguna dicatat pada satu halaman pengembangan: sebagian besar biodata
+diisi siswa/orang tua melalui akun tiap siswa, kelengkapan dikoordinasikan Wali
+Kelas, dan Wali Kelas dikoordinasikan Admin. Admin/operator berfokus mengisi
+Buku Induk. Admin, Guru dan Siswa tetap mengelola akun masing-masing, termasuk
+username, password dan data diri. Halaman membedakan rencana, kondisi pratinjau
+sekarang serta rincian alur yang belum ditentukan. README, panduan Data Siswa
+dan catatan modul ditautkan ke acuan yang sama. Perubahan hanya dokumentasi;
+tidak mengimplementasikan akun atau alur baru.
+
+## 22 Desember 2026 - Koreksi isian dan foto biodata siswa
+
+Nama Panggilan dihapus dari skema, form, detail dan kolom Excel. Foto dibatasi
+menjadi satu Foto Siswa; foto ayah/ibu/wali dihapus. Posisi foto berulang pada
+DOCX adalah alternatif penempatan foto siswa untuk meratakan ketebalan jilid,
+bukan kebutuhan beberapa foto. Kartu foto tunggal dipusatkan pada modal.
+Normalisasi hanya menyimpan key skema aktif untuk membuang field lama.
+Pengaturan posisi foto pada hasil cetak belum dibuat.
+
+## 22 Desember 2026 - Data Siswa untuk biodata Buku Induk
+
+Menu Data Siswa `/master_siswa` kini membuka modul students. Form/detail memakai
+skema bersama berdasarkan bagian biodata DOCX acuan dengan tambahan administrasi.
+Tabel ringkas, pencarian/filter/pagination, tambah/edit, edit beberapa siswa,
+hapus dengan konfirmasi, foto lokal dan impor/ekspor XLSX tersedia pada pratinjau.
+Fixture berisi 12 identitas fiktif; data pribadi dari DOCX tidak disalin.
+Simpan manual/bulk/impor memeriksa seluruh batch sebelum mutasi. ClearableInput
+mendukung textarea tanpa menyalin komponen silang. Backend/cetak Buku Induk dan
+integrasi jumlah siswa Wali Kelas belum dibuat.
+
+Pemeriksaan model mencakup 69 kolom, 12 fixture, keunikan/format identitas,
+tanggal/status, roundtrip Excel dengan nol awal dan penolakan rumus. Browser
+menguji tambah/validasi, detail ke edit, silang textarea, hapus, validasi tanpa
+pilihan, bulk gagal tanpa mutasi parsial lalu bulk berhasil, impor gagal seluruh
+batch lalu berhasil, ekspor dan foto lokal. Seluruh bagian form diperiksa pada
+320/390/768/1024/1440px tanpa pelebaran halaman/page error. Filter kelas/status,
+keadaan kosong, pagination dan penolakan akses guru/wali/siswa juga diperiksa.
+Screenshot: [desktop](/evidence/data-siswa-desktop.png) dan
+[form ponsel](/evidence/data-siswa-mobile-form.png). Ini tidak membuktikan backend
+atau kesamaan cetak DOCX; keduanya belum diimplementasikan.
+Lint frontend, build produksi frontend dan build Docusaurus berhasil. Jumlah
+baris atas/bawah juga diuji sinkron dua arah dan foto selain format yang didukung
+ditolak melalui modal validasi.
+
+## 22 Desember 2026 - Superuser mengatur hak akses Admin
+
+Gembok Admin kini bergantung pada peran pengguna yang masuk. Superuser/Superadmin
+dapat mengatur izin Admin, sementara hak akses Superuser sendiri selalu penuh
+dan terkunci. Admin tidak boleh mengubah izin sendiri atau Admin lain; pengaturan
+guru tetap tersedia. Alasan gembok ditampilkan lewat bantuan kontekstual.
+Model access memisahkan peran, izin bawaan dan kemampuan edit, lalu memakai
+aturan yang sama pada UI serta pemeriksaan simpan provider. Override masih
+pratinjau memori dan belum menjadi otorisasi server.
+
+Verifikasi: 28 kombinasi peran aktor/target dan pemisahan izin bawaan dari gembok
+lulus. Browser menguji simpan izin Admin oleh Superuser, konfirmasi, perpindahan
+pengguna tanpa perubahan silang, Superuser penuh/terkunci, Admin sendiri/Admin
+lain terkunci bagi Admin, serta guru tetap dapat diedit. Pemilih ponsel 390px
+tidak melebar dan tidak ada page error. Lint berhasil. Seluruh izin tetap
+direset saat reload/logout; pengujian ini tidak mencakup backend.
+
+## 22 Desember 2026 - Akun demo lintas peran dan daftar akun admin
+
+Login memeriksa fixture aktif untuk Superuser, Admin, Wali Kelas, Guru Mapel dan
+Siswa. Username utama: superuser/admin/wali/guru/siswa, sandi contoh semuanya
+contoh123. Identitas profil/navbar/sidebar mengikuti sesi. Ikon i di login
+menampilkan petunjuk akun. Sesi ID saja berada di sessionStorage; registry akun
+di memori, tanpa autentikasi server atau database.
+
+Menu Administrasi memuat Daftar Akun Admin hanya untuk superuser/superadmin.
+Pencarian navbar, akses route langsung dan controller mutasi memeriksa peran.
+Halaman menyediakan pencarian, pagination, tambah/edit, status aktif/nonaktif
+dan hapus dengan konfirmasi. Role akun baru selalu Admin. Reload mengembalikan
+fixture, sedangkan logout/login internal mempertahankan registry percobaan.
+Kredensial Data Guru/editor Profil belum terhubung ke registry login demo.
+
+Browser: login lima peran, menu/route khusus Superuser, reload sesi, sandi salah,
+username duplikat, tambah/edit/login admin baru, penonaktifan, hapus, logout dan
+redirect tanpa sesi berhasil diuji tanpa page error. Form/tabel diperiksa pada
+320, 390, 768, 1024 dan 1440px tanpa pelebaran halaman. Lint, build frontend
+dan build dokumentasi berhasil. Backend, otorisasi
+server dan portal fungsional lengkap tiap peran belum tersedia.
+
+## 22 Desember 2026 - Pemilih pengguna ringkas di ponsel/tablet
+
+Kartu pencarian pengguna ditempatkan di atas editor Hak Akses pada ponsel/tablet.
+Header dan daftar guru penuh disembunyikan di mode ringkas. Hasil hanya muncul
+ketika pengguna mengetik pencarian, lalu disembunyikan setelah memilih pengguna,
+Escape atau klik luar. Desktop tetap memakai daftar di kanan. Perlindungan
+perpindahan pengguna dengan draft belum tersimpan tetap memakai konfirmasi.
+
+Verifikasi browser pada 320, 390, 768, 820 dan 1024px: pemilih berada di atas,
+daftar awal tersembunyi, hasil pencarian/pilihan/kosong/Escape bekerja dan halaman
+tidak melebar. Desktop 1440px mempertahankan daftar kanan. Enter serta konfirmasi
+Kembali/Buang Perubahan diuji agar draft tidak hilang tanpa persetujuan.
+Lint dan build dokumentasi berhasil.
+
+## 22 Desember 2026 - Koordinator menjadi Master Jabatan
+
+Nama menu diselaraskan menjadi Master Jabatan pada sidebar, heading, breadcrumb,
+pencarian, Hak Akses, tombol, modal, tabel dan dokumentasi. Aksi tambah menjadi
+Tambah Jabatan, label Nama Jabatan/Jabatan digunakan pada form dan tabel.
+Detail Guru, penugasan awal, riwayat serta ekspor mengacu pada master yang sama.
+Workbook memakai Penugasan Jabatan dan nama berkas TEMPLATE/DAFTAR_JABATAN.
+Template guru memakai jenis Jabatan; parser tetap menerima Koordinator dari
+berkas lama. Nama jabatan sumber, folder modul dan ID permission/relasi tetap.
+
+Route baru `/guru/master-jabatan` dipakai navigasi; `/guru/koordinator` redirect
+ke route tersebut agar tautan lama tetap bekerja. Tidak ada perubahan backend.
+
+Verifikasi browser: redirect lama, menu aktif, pencarian kata lama/baru, heading,
+tabel, modal tambah/edit, penugasan jabatan umum, Detail Guru, label Hak Akses,
+ekspor Excel dan lebar ponsel berhasil. File guru dengan jenis lama Koordinator
+dan jenis baru Jabatan berhasil diimpor bersama dengan relasi jabatan yang sama.
+Lembar/file Excel hasil ekspor dibaca kembali untuk memeriksa nama baru.
+
+## 22 Desember 2026 - Salin penugasan melalui aksi per baris
+
+Dropdown Aksi Riwayat Penugasan menambahkan Salin Penugasan setelah Detail.
+Aksi membuka pratinjau untuk satu guru/tahun tanpa perlu checkbox dan tidak
+menyertakan baris lain yang dicentang. Modal, pemeriksaan konflik/tahun/duplikat
+dan penyimpanan memakai alur yang sama dengan penyalinan toolbar.
+
 ## 22 Desember 2026 - Layout edit penugasan dipadatkan
 
 Modal edit massal wali dibatasi 560px. Deretan kartu terpisah diganti satu panel

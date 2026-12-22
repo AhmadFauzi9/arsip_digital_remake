@@ -3,6 +3,16 @@ title: 05. Modul account
 sidebar_position: 5
 ---
 
+## Identitas sesi demo
+
+AccountProvider mengawali profil dari akun login pada PreviewSessionProvider.
+Nama, username, email dan peran mengikuti akun tersebut; Wali/Guru membawa
+teacherId fixture. Pergantian akun memasang ulang provider portal. Editor sandi
+Profil Admin/Guru masih simulasi terpisah. Siswa memakai StudentAccountView:
+pengaturan akunnya terhubung ke login dan biodata hanya milik siswa masuk.
+Identitas/foto navbar siswa mengikuti store yang sama. Lihat
+[Akun Siswa](../panduan-menu/16-akun-siswa.md).
+
 ## Sumber tampilan
 
 UI disalin dari SI-MATSAMA WSL:

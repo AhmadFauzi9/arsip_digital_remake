@@ -1,22 +1,27 @@
 ---
-title: 12. Koordinator
+title: 12. Master Jabatan
 sidebar_position: 12
 ---
 
 ## Alur halaman
 
-Buka **Master Data → Data Guru → Koordinator** atau cari Koordinator di navbar.
-Halaman `/guru/koordinator` menampilkan daftar jabatan lebih dahulu, seperti
+Menu **Master Jabatan** menggantikan nama Koordinator dan mencakup jabatan umum
+serta koordinator. Nama jabatan sumber seperti Koord. PIP tetap dipertahankan.
+Alamat lama `/guru/koordinator` otomatis mengarah ke `/guru/master-jabatan`.
+
+Buka **Master Data → Data Guru → Master Jabatan** atau cari Master Jabatan di navbar.
+Halaman `/guru/master-jabatan` menampilkan daftar jabatan lebih dahulu, seperti
 daftar kelas pada Wali Kelas. Setiap jabatan tetap tampil meskipun belum diisi.
 
-Kolom tabel: checkbox, No, Jabatan Koordinator, Guru yang Ditugaskan dan Aksi.
-Kondisi awal seluruh jabatan **Belum ditugaskan**. Satu jabatan dapat diisi
+Kolom tabel: checkbox, No, Jabatan, Guru yang Ditugaskan dan Aksi.
+Tahun aktif awal belum berisi penugasan; contoh tahun lama tersedia pada filter
+tahun dan Riwayat Penugasan. Satu jabatan dapat diisi
 beberapa guru pada tahun yang sama, sesuai pilihan pengguna. Satu guru juga
 dapat memegang beberapa jabatan.
 Penugasan awal juga boleh diisi saat Tambah/Impor Guru. Hubungannya sama dengan
-halaman ini; perubahan berikutnya tetap melalui Koordinator. Detail Guru membaca
+halaman ini; perubahan berikutnya tetap melalui Master Jabatan. Detail Guru membaca
 jabatan dan nama terkini per tahun. Katalog boleh ditambah jabatan nonkoordinator
-melalui Tambah Koordinator bila diperlukan.
+melalui Tambah Jabatan bila diperlukan.
 
 Kolom guru menampilkan satu nama dan badge **+N guru** jika ada guru lainnya.
 Nama panjang dipotong dengan elipsis agar baris tetap ringkas. Klik badge untuk
@@ -36,10 +41,10 @@ otomatis ditugaskan. Nama/identitas guru yang dipilih selalu berasal dari
 **Data Guru**, menggunakan ID guru. Tidak ada pencocokan nama perkiraan.
 JP WKM dan Sumber tidak lagi menjadi isian penugasan ini.
 
-## Menambah koordinator
+## Menambah jabatan
 
-Klik **Tambah Koordinator** di kanan header halaman (ikon plus pada ponsel).
-Isi Nama Koordinator, misalnya
+Klik **Tambah Jabatan** di kanan header halaman (ikon plus pada ponsel).
+Isi Nama Jabatan, misalnya
 **Koordinator BP/BK 2**, lalu **Simpan**. Form ini hanya menambah jabatan baru,
 dengan kondisi **Belum ditugaskan**. Jabatan berlaku lintas tahun dan tidak
 memerlukan pilihan tahun saat dibuat.
@@ -53,7 +58,7 @@ berpindah ke posisi jabatan baru agar langsung terlihat.
 
 1. Pilih Tahun Ajaran pada halaman. Tahun aktif dipilih saat pertama dibuka.
 2. Buka titik tiga **Aksi → Edit** pada baris jabatan, atau pilih satu/beberapa jabatan lalu Edit di toolbar.
-3. Nama Koordinator dapat diubah pada form ini. Nama wajib diisi, maksimal
+3. Nama Jabatan dapat diubah pada form ini. Nama wajib diisi, maksimal
    200 karakter dan tidak sama dengan jabatan lain (Koord./Koordinator dianggap
    setara). Perubahan nama berlaku lintas tahun karena jabatan memakai ID tetap.
    Centang satu atau beberapa guru. Gunakan pencarian nama, NIP atau username.
@@ -69,7 +74,7 @@ Guru nonaktif tidak dapat menerima penugasan baru. Guru yang dinonaktifkan
 setelah ditugaskan tetap terlihat dan dapat dipertahankan atau dilepas dari
 jabatan itu. Aktifkan kembali guru melalui Data Guru untuk penugasan baru.
 
-Perubahan nama, NIP dan status di Data Guru langsung tercermin di Koordinator.
+Perubahan nama, NIP dan status di Data Guru langsung tercermin di Master Jabatan.
 Jika guru dihapus dari Data Guru, hubungan penugasannya ikut dilepas; daftar
 jabatan tetap ada. Penugasan ini tidak mengubah hak akses akun.
 
@@ -78,7 +83,7 @@ jabatan tetap ada. Penugasan ini tidak mengubah hak akses akun.
 1. Pilih tahun ajaran dan centang minimal satu jabatan. Pilihan lintas halaman
    tetap disertakan. Tanpa pilihan, Edit menampilkan modal validasi.
 2. Satu pilihan membuka form centang guru biasa. Beberapa pilihan membuka
-   **Edit Koordinator Terpilih** berupa tabel lebar, satu jabatan per baris.
+   **Edit Jabatan Terpilih** berupa tabel lebar, satu jabatan per baris.
 3. Pilih **Tambah guru...** pada baris untuk menambahkan guru. Ulangi untuk
    beberapa guru. Satu guru boleh ditugaskan pada jabatan berbeda. Guru nonaktif
    dan guru yang sudah dipilih di baris itu tidak dapat ditambahkan lagi.
@@ -148,7 +153,7 @@ State hanya memori frontend. Navigasi internal mempertahankan hasil penugasan;
 reload/logout mengembalikan 30 jabatan beserta contoh penugasan 2024/2025 dan
 2025/2026. Tahun aktif awal 2026/2027 tetap tanpa penugasan. Contoh memakai
 guru dummy dari Data Guru, bukan penugasan asli nama-nama pada Excel. Belum ada
-backend, MySQL atau autentikasi nyata. Koordinator yang ditambahkan dan
+backend, MySQL atau autentikasi nyata. Jabatan yang ditambahkan dan
 penugasannya juga hanya tersimpan sementara selama navigasi pada tab ini.
 
 Lihat [Data Guru](07-data-guru.md), [Wali Kelas](11-wali-kelas.md) dan

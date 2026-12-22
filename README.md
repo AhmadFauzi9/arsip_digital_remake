@@ -4,12 +4,12 @@ Repository: [arsip_digital_remake](https://github.com/AhmadFauzi9/arsip_digital_
 
 Pembuatan ulang SI-MATSAMA dengan frontend Next.js, JSX, dan Tailwind CSS.
 Backend direncanakan memakai Go dengan MySQL. Saat ini tersedia frontend login,
-dashboard, Data Guru, Wali Kelas, Koordinator, Master Kelas/Tahun Ajaran, Hak Akses Pengguna, Profil Saya (termasuk biodata guru), aktivitas dan keamanan akun pratinjau, serta dokumentasi
+dashboard, Data Guru, Data Siswa (biodata Buku Induk), Wali Kelas, Master Jabatan, Master Kelas/Tahun Ajaran, Hak Akses Pengguna, Profil Saya (termasuk biodata guru), aktivitas dan keamanan akun pratinjau, serta dokumentasi
 Docusaurus; backend belum dibuat.
 
 Tambah Guru dan impor mendukung penugasan awal opsional. Detail Guru menampilkan
 penugasan tahun aktif; menu Riwayat Penugasan menampilkan lintas tahun. Perubahan
-penugasan tetap dikelola melalui Wali Kelas/Koordinator. Dari Riwayat Penugasan,
+penugasan tetap dikelola melalui Wali Kelas/Master Jabatan. Dari Riwayat Penugasan,
 pilih guru pada satu tahun lama lalu gunakan Salin ke Tahun Aktif untuk
 melanjutkan penugasan melalui pratinjau dan pemeriksaan konflik.
 
@@ -24,8 +24,10 @@ pnpm dev
 ```
 
 Buka http://localhost:3000/login. Halaman utama `/` mengarah ke `/login`.
-Isi form dengan teks contoh lalu tekan MASUK untuk membuka `/home`.
-Dashboard juga dapat dibuka langsung; belum ada autentikasi nyata.
+Masuk memakai username `superuser`, `admin`, `wali`, `guru` atau `siswa` dengan
+sandi dummy `contoh123`. Identitas dan menu mengikuti peran akun. Halaman portal
+memerlukan sesi demo; ini belum autentikasi atau otorisasi server.
+Superuser memiliki menu **Daftar Akun Admin** untuk mengelola akun admin contoh.
 Jalankan `pnpm build` untuk build produksi dan `pnpm lint` untuk pemeriksaan kode.
 Frontend berjalan melalui Next.js, bukan langsung melalui Apache XAMPP.
 
@@ -47,10 +49,17 @@ Buka http://localhost:3003. Dokumentasi utama berada di `documentation/docs/`:
 - [Mulai di sini](documentation/docs/01-mulai-di-sini.md)
 - [Menjalankan proyek](documentation/docs/02-menjalankan-proyek.md)
 - [Panduan login](documentation/docs/panduan-menu/01-login.md)
+- [Daftar Akun Admin](documentation/docs/panduan-menu/14-daftar-akun-admin.md)
+- [Sesi demo dan pengelolaan admin](documentation/docs/frontend/16-akun-demo-dan-admin.md)
 - [Panduan dashboard](documentation/docs/panduan-menu/02-dashboard.md)
+- [Data Siswa dan biodata Buku Induk](documentation/docs/panduan-menu/15-data-siswa.md)
+- [Akun Siswa dan login terkait biodata](documentation/docs/panduan-menu/16-akun-siswa.md)
+- [Master Data Siswa: isian wajib/opsional](documentation/docs/panduan-menu/17-master-data-siswa.md)
+- [Rencana biodata mandiri dan koordinasi Buku Induk](documentation/docs/pengembangan/04-rencana-biodata-mandiri.md)
+- [Modul students](documentation/docs/frontend/17-modul-students.md)
 - [Data Guru](documentation/docs/panduan-menu/07-data-guru.md) dan
   [Wali Kelas](documentation/docs/panduan-menu/11-wali-kelas.md) dan
-  [Koordinator](documentation/docs/panduan-menu/12-koordinator.md)
+  [Master Jabatan](documentation/docs/panduan-menu/12-koordinator.md)
 - [Hak Akses Pengguna](documentation/docs/panduan-menu/10-hak-akses-pengguna.md)
 - [Master Kelas](documentation/docs/panduan-menu/08-master-kelas.md) dan
   [Master Tahun Ajaran](documentation/docs/panduan-menu/09-master-tahun-ajaran.md)

@@ -38,6 +38,11 @@ prototipe sebagaimana menu lainnya.
 
 ## Penyalinan ke tahun aktif
 
+RowActionMenu menyediakan Detail dan Salin Penugasan. Controller openRowCopy
+memanggil carryForward.open([row]), sementara openCopy toolbar tetap memakai
+baris yang dicentang. Keduanya berbagi planner, modal, validasi dan commit yang
+sama; tidak ada handler penyalinan baru yang menggandakan aturan.
+
 Checkbox menyimpan ID pasangan guru/tahun. Header memilih halaman saat ini;
 tombol pilihan seluruh hasil memakai filtered lintas halaman. Penggantian
 filter mengosongkan pilihan agar data tersembunyi tidak ikut disalin.
@@ -47,7 +52,7 @@ bukan teks jabatan pada tabel. Kandidat memiliki ID stabil berdasarkan jenis,
 teacherId dan className/roleId. Planner murni memeriksa tahun sumber lebih lama
 dari tahun aktif, sumber masih ada, guru aktif, kelas/jabatan tersedia, relasi
 duplikat dan konflik wali. Aturan wali memakai validateAssignment bersama,
-tanpa allowMove. Koordinator bersifat banyak-ke-banyak.
+tanpa allowMove. Relasi jabatan bersifat banyak-ke-banyak.
 
 `controllers/useAssignmentCarryForward.js` menyimpan snapshot sumber/tujuan,
 kandidat dan ID yang dicentang. Setiap render menghitung ulang pratinjau dari
@@ -68,7 +73,7 @@ state frontend, belum transaksi database. Tidak membuat guru atau kredensial bar
 Uji pilihan sebagian/semua hasil, lintas halaman, Batal, tidak memilih,
 campuran/sama/tahun mendatang, guru nonaktif, sumber berubah, kelas/jabatan
 hilang, konflik wali, pengulangan salin, beberapa guru/koordinator, dan hasil
-terhubung di Wali Kelas/Koordinator/Detail Guru. Periksa nol mutasi jika salah
+terhubung di Wali Kelas/Master Jabatan/Detail Guru. Periksa nol mutasi jika salah
 satu pilihan invalid. Tutup tahun dan audit permanen belum diimplementasikan.
 
 TeacherAssignmentsDetail memakai activeIntakeYear, tanpa state detailYear,

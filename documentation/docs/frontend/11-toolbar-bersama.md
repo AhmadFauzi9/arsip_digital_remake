@@ -20,7 +20,7 @@ menambahkan tombol yang tidak diperlukan hanya untuk memenuhi urutan.
 
 Data Guru: Edit, Impor, Ekspor, Hapus. Penugasan dikelola di menu Wali Kelas.
 Wali Kelas: Edit, Impor, Ekspor, Hapus. Penugasan satu kelas memakai Edit di dropdown kolom Aksi.
-Tambah Guru/Koordinator/Kelas/Tahun Ajaran berada di header, dan menjadi ikon
+Tambah Guru/Master Jabatan/Kelas/Tahun Ajaran berada di header, dan menjadi ikon
 plus pada ponsel. Form Master Kelas/Tahun dibuka lewat MasterDialog; controller
 dan validasi tambah yang sama tetap digunakan.
 
@@ -98,7 +98,7 @@ daftar lokal saja, sehingga halaman/panel filter tidak ikut berpindah.
 Gunakan kelas bersama `data-filter-sort`, `data-filter-short`, dan
 `data-filter-year` untuk batas lebar jenis select, serta `ui-page-size-select`
 untuk jumlah baris. Jangan membuat aturan responsif/geser filter terpisah pada
-CSS fitur. Aturan dipakai Data Guru, Wali Kelas, Koordinator
+CSS fitur. Aturan dipakai Data Guru, Wali Kelas, Master Jabatan
 dan Riwayat Penugasan, termasuk pada ponsel.
 
 Rincian ukuran dan cakupan pemeriksaan ada pada

@@ -26,11 +26,11 @@ export function planInitialTeacherAssignments(records, created, teachers, master
         seen.add(duplicate); wali.push(draft);
       } else if (["koordinator", "jabatan", "jabatan / koordinator"].includes(kind)) {
         const matches = roles.filter(row => row.id === item.target || roleKey(row.jabatan) === roleKey(item.target));
-        if (matches.length !== 1) { reject("Jabatan/koordinator belum tersedia atau ambigu. Tambahkan melalui menu Koordinator."); continue; }
+        if (matches.length !== 1) { reject("Jabatan belum tersedia atau ambigu. Tambahkan melalui menu Master Jabatan."); continue; }
         const roleId = matches[0].id, duplicate = `${teacher.id}|${year}|${roleId}`;
-        if (seen.has(duplicate)) { reject("Penugasan jabatan/koordinator berulang."); continue; }
+        if (seen.has(duplicate)) { reject("Penugasan jabatan berulang."); continue; }
         seen.add(duplicate); coordinator.push({ year, roleId, teacherId: teacher.id });
-      } else reject("Jenis Penugasan harus Wali Kelas atau Koordinator.");
+      } else reject("Jenis Penugasan harus Wali Kelas atau Jabatan.");
     }
     return { ...record, errors };
   });
@@ -40,7 +40,7 @@ export function planInitialTeacherAssignments(records, created, teachers, master
 export function initialAssignmentsFromForm(draft) {
   return [
     ...(draft.className ? [{ kind: "Wali Kelas", year: draft.year, target: draft.className }] : []),
-    ...draft.roleIds.map(target => ({ kind: "Koordinator", year: draft.year, target })),
+    ...draft.roleIds.map(target => ({ kind: "Jabatan", year: draft.year, target })),
   ];
 }
 

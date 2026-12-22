@@ -91,15 +91,33 @@
   terkunci dibaca dari state controller, bukan FormData (disabled tidak disertakan).
 - Fokus frontend dahulu. Backend Go, autentikasi nyata dan MySQL belum
   diimplementasikan; jangan mengaktifkannya tanpa instruksi pengguna.
+  Login dummy memakai PreviewSessionProvider dan fixture publik lima peran;
+  pembatas menu/halaman hanya simulasi frontend. Daftar Akun Admin khusus
+  superuser/superadmin, dengan pemeriksaan peran juga pada mutasi controller.
+  Hak akses Superuser selalu penuh/terkunci. Hak akses Admin dapat diatur hanya
+  oleh Superuser; Admin tidak mengubah dirinya sendiri atau Admin lain. Aturan
+  model access dipakai bersama pada UI dan pemeriksaan simpan provider.
 - Data Guru hanya mengubah biodata saat Edit. Tambah/impor boleh mengisi
   penugasan awal opsional dengan validasi seluruh batch sebelum mutasi. Detail
   membaca hubungan wali/koordinator yang sama, bukan salinan pada record guru.
-  Perubahan penugasan berikutnya melalui menu Wali Kelas/Koordinator.
+  Perubahan penugasan berikutnya melalui menu Wali Kelas/Master Jabatan.
   Detail Guru hanya menampilkan tahun aktif tanpa editor/filter penugasan;
   tampilan lintas tahun berada pada menu Riwayat Penugasan.
 - Pesan fitur memakai `useFeedback`: `success` dan informasi singkat `info`
   menjadi toast; `validation` dan `error` menjadi modal. Jangan memanggil
   `useToast` langsung dari modul. Validasi native form juga ditangani bersama.
+
+- Data Siswa tidak memiliki Edit Terpilih; edit biodata per baris. Akun siswa
+  otomatis dibuat saat tambah/impor dan terhubung ke StudentRecordsProvider
+  di root. Perubahan username/password oleh siswa berlaku pada login dummy
+  dan tabel Admin. PasswordField/AccountPasswordCell bersama dipakai guru dan
+  siswa. Data siswa/akun bertahan saat logout/login internal, direset saat reload.
+
+- Kewajiban biodata siswa diatur melalui Master Data Siswa. fieldRules root
+  adalah satu sumber untuk tanda wajib, aria-required, validasi simpan/impor
+  dan informasi template. Pakai helper model students; jangan menambah daftar
+  wajib atau validasi kosong tersendiri pada view/controller. Opsional tetap
+  memeriksa format bila diisi; kondisi status mengikuti metadata requiredWhen.
 
 ## Dokumentasi dan pemeriksaan
 

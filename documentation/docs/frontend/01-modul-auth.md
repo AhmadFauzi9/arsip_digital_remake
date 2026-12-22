@@ -1,57 +1,36 @@
----
+﻿---
 title: 01. Modul auth dan komponen bersama
 sidebar_position: 1
 ---
 
 ## Tanggung jawab file
 
-Semua jalur berikut relatif terhadap `frontend/src/`.
+Jalur relatif terhadap `frontend/src/`.
 
 | File | Tanggung jawab |
 | --- | --- |
-| `app/page.jsx` | Mengarahkan `/` ke `/login` |
-| `app/(auth)/layout.jsx` | Pembungkus halaman auth |
-| `app/(auth)/login/page.jsx` | Menggunakan `LoginView` dari API publik modul |
-| `modules/auth/index.js` | Ekspor publik modul |
-| `modules/auth/models/login.js` | Nilai awal dan pesan pratinjau |
-| `modules/auth/controllers/useLoginController.js` | State username, password, mata, pesan dan handler |
-| `modules/auth/views/LoginView.jsx` | JSX asli login dan pemakaian controller |
-| `components/ui/Icon.jsx` | Renderer ikon bersama |
-| `utils/fontAwesome.mjs` | Memilih font atau SVG lokal |
-| `styles/login-reference.css` | Geometri login dan breakpoint responsif |
+| `app/(auth)/login/page.jsx` | Route tipis LoginView |
+| `modules/auth/index.js` | Ekspor publik view dan provider |
+| `modules/auth/context.js` | API provider/hook sesi untuk modul lain |
+| `modules/auth/models/login.js` | Nilai awal dan pesan pemulihan |
+| `modules/auth/models/previewAccounts.js` | Validasi akun admin, username global dan perubahan akun siswa sendiri |
+| `modules/auth/controllers/PreviewSessionProvider.jsx` | Akun staff + turunan akun siswa, login, sesi demo dan mutasi akun |
+| `modules/auth/controllers/useLoginController.js` | State form, mata, submit dan feedback |
+| `modules/auth/views/LoginView.jsx` | Markup login dan petunjuk akun dummy |
+| `modules/auth/views/PreviewPortal.jsx` | Redirect tanpa sesi dan remount saat akun berganti |
+| `data/preview-accounts.js` | Fixture staff dan petunjuk login lima peran; siswa aktual dari StudentRecordsProvider |
+| `utils/previewCredentials.js` | Sandi dummy awal/reset bersama untuk fixture, guru dan siswa |
+| `utils/previewRoles.js` | Label dan pemeriksaan peran bersama |
 
 ## Alur
 
-Alur dimulai dari route `/login`: `page.jsx` memanggil ekspor `LoginView` dari
-`modules/auth/index.js`. View memakai `useLoginController`, lalu menghubungkan
-input dan tombol ke nilai/handler yang dikembalikan hook tersebut.
+Provider sesi dipasang pada root layout. Login controller memanggil signIn dengan
+username/email dan sandi. Akun aktif yang cocok membuka `/home`; kegagalan melalui
+modal useFeedback. Password form dikosongkan setelah berhasil. PreviewPortal
+membungkus provider dashboard agar pergantian akun memasang ulang state portal.
+Logout membersihkan ID sesi demo.
 
-| Pemicu pengguna | Fungsi/state | Hasil pada layar |
-| --- | --- | --- |
-| Mengetik username | `setName` mengubah `name` | Input mengikuti ketikan |
-| Mengetik password | `setPassword` mengubah `password` | Input disamarkan secara awal |
-| Menekan mata | `setShowPassword` membalik `showPassword` | Tipe input berubah antara text dan password |
-| Menekan MASUK | `handleSubmit` mencegah submit, mengosongkan password dan `router.push("/home")` | Dashboard pratinjau terbuka |
-| Menekan Lupa password? | `handleForgotPassword` mencegah navigasi dan mengganti `message` | Pesan pemulihan belum tersedia |
-
-`initialLoginForm` menyediakan nilai awal kosong. `recoveryPreviewMessage`
-hanya didefinisikan sekali di model. Controller dapat
-dibaca seperti petugas yang menerima tindakan pengguna, lalu memberi view
-nilai baru untuk ditampilkan; view tidak perlu mengetahui proses backend.
-
-Prefetch link lupa password dimatikan karena route pemulihan belum tersedia.
-
-Tidak ada `fetch`, localStorage, token, sesi atau API autentikasi dalam modul ini.
-Nilai `loading`, `cooldown` dan `isCooldown` masih konstanta pratinjau untuk
-menjaga markup sumber; belum ada proses masuk atau pembatasan percobaan nyata.
-
-## Batas modul dan verifikasi
-
-Refactor memindahkan file model/controller/view ke `modules/auth` tanpa mengubah
-markup atau className. Handler MASUK kemudian diperbarui untuk membuka dashboard
-pratinjau. Komponen `Icon`, pemetaan ikon dan CSS dipakai
-kembali. Model dan controller tidak memiliki salinan kedua di folder lama.
-
-Jalankan lint dan build frontend. Periksa `/login`, input wajib, ikon mata,
-navigasi MASUK dan pesan lupa password pada browser. Refactor tidak membuktikan backend
-berfungsi; backend belum ada.
+ID sesi berada di sessionStorage; registry dan sandi dummy berada di memori
+JavaScript/fixture publik. Tidak ada API atau token. Ini belum pelindung data
+nyata. Lihat [batas dan verifikasi](16-akun-demo-dan-admin.md) serta
+[daftar login](../panduan-menu/01-login.md).

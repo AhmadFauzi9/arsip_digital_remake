@@ -108,7 +108,7 @@ export default function useSidebarController() {
   };
   const handleNavigation = (event, item) => {
     navigate();
-    if (!["/home", "/dashboard", "/guru/data", "/guru/koordinator", "/guru/riwayat-penugasan", "/wali-kelas", "/guru/wali-kelas"].includes(item.href)) {
+    if (!["/home", "/dashboard", "/master_siswa", "/guru/data", "/guru/koordinator", "/guru/master-jabatan", "/guru/riwayat-penugasan", "/wali-kelas", "/guru/wali-kelas", "/settings/admin-accounts"].includes(item.href)) {
       event.preventDefault();
       showPreview(`${item.label} belum dibuat pada tahap frontend dashboard ini.`);
     }

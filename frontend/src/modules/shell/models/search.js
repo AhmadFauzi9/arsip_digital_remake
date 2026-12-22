@@ -1,6 +1,10 @@
 // Hanya halaman yang sudah tersedia; pencarian data arsip menunggu backend.
+import { isAdminRole, isSuperRole } from "@/utils/previewRoles";
 export const SEARCH_PAGES = [
-  { label: "Koordinator", href: "/guru/koordinator", keywords: "guru jabatan struktur organisasi penugasan" },
+  { label: "Data Siswa", href: "/master_siswa", keywords: "master siswa nis nisn biodata buku induk orang tua wali" },
+  { label: "Master Data Siswa", href: "/settings/master/siswa", keywords: "pengaturan biodata wajib opsional isian kolom formulir siswa" },
+  { label:"Daftar Akun Admin", href:"/settings/admin-accounts", keywords:"superuser superadmin akun administrator", superOnly:true },
+  { label: "Master Jabatan", href: "/guru/master-jabatan", keywords: "guru jabatan koordinator struktur organisasi penugasan" },
   { label: "Wali Kelas", href: "/wali-kelas", keywords: "guru penugasan kelas tahun rombel" },
   { label: "Hak Akses", href: "/settings/access", keywords: "pengaturan izin user permission fitur guru" },
   { label: "Master Kelas", href: "/settings/master/kelas", keywords: "pengaturan tingkat rombel" },
@@ -13,8 +17,8 @@ export const SEARCH_PAGES = [
   { label: "Keamanan Akun", href: "/keamanan-akun", keywords: "authenticator pemulihan sesi" },
 ];
 
-export function searchPages(query) {
+export function searchPages(query, role) {
   const words = query.trim().toLocaleLowerCase("id-ID").split(/\s+/).filter(Boolean);
-  return words.length ? SEARCH_PAGES.filter(page => words.every(word =>
+  return words.length ? SEARCH_PAGES.filter(page => (!page.superOnly || isSuperRole(role)) && (isAdminRole(role) || !["/guru/", "/settings/", "/wali-kelas", "/master_siswa"].some(prefix => page.href.startsWith(prefix))) && words.every(word =>
     `${page.label} ${page.keywords}`.toLocaleLowerCase("id-ID").includes(word))) : [];
 }

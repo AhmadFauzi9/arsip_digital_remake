@@ -1,8 +1,9 @@
 import { getJakartaDate, validateIdentity } from "@/utils/identity";
+import { PREVIEW_RESET_PASSWORD } from "@/utils/previewCredentials";
 
 export const TEACHER_JOBS = ["Kepala Madrasah", "Wakil Kepala", "Guru Mapel", "Wali Kelas", "Staf Tata Usaha"];
 export const TEACHER_PAGE_SIZES = [5, 10, 25, 50];
-export const TEACHER_RESET_PASSWORD = "contoh-reset123";
+export const TEACHER_RESET_PASSWORD = PREVIEW_RESET_PASSWORD;
 export const TEACHER_FIELDS = [
   { key: "nama", label: "Nama Lengkap", required: true, maxLength: 150 },
   { key: "nip_niy", label: "NIP / NIY", maxLength: 50 },

@@ -5,7 +5,7 @@ const key = value => String(value || "").toLowerCase().replace(/[\s./_-]+/g, "")
 export async function readCoordinatorWorkbook(file, selectedYear) {
   if (!/\.xlsx$/i.test(file.name) || file.size > 2 * 1024 * 1024) throw new Error("Gunakan file .xlsx maksimal 2 MB.");
   const book = await newWorkbook();
-  try { await book.xlsx.load(await file.arrayBuffer()); } catch { throw new Error("File Excel tidak dapat dibaca. Gunakan template penugasan Koordinator."); }
+  try { await book.xlsx.load(await file.arrayBuffer()); } catch { throw new Error("File Excel tidak dapat dibaca. Gunakan template penugasan Jabatan."); }
   const sheet = book.worksheets[0], headers = new Map();
   if (!sheet || sheet.rowCount > 101 || sheet.columnCount > 16) throw new Error("Gunakan maksimal 100 baris data dan 16 kolom.");
   sheet.getRow(1).eachCell((cell, index) => {
@@ -59,7 +59,7 @@ export function planCoordinatorImport(records, roles, assignments, teachers, yea
   });
 }
 export async function writeCoordinatorWorkbook(rows, year, { template = false } = {}) {
-  const book = await newWorkbook(), sheet = book.addWorksheet("Penugasan Koordinator");
+  const book = await newWorkbook(), sheet = book.addWorksheet("Penugasan Jabatan");
   const columns = template ? ["Jabatan", "Tahun Ajaran", "Username"] : ["No", "Jabatan", "Nama Guru", "NIP / NIY", "Nomor HP", "Username", "Tahun Ajaran"];
   sheet.columns = columns.map(header => ({ header, width: header === "Jabatan" ? 65 : header === "Nama Guru" ? 30 : 23, style: { numFmt: "@" } }));
   let no = 0;

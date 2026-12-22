@@ -4,6 +4,10 @@ import ClearableInput from "@/components/ui/ClearableInput";
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import InfoHint from "@/components/ui/InfoHint";
+import { PREVIEW_ACCOUNTS } from "@/data/preview-accounts";
+import { PREVIEW_INITIAL_PASSWORD } from "@/utils/previewCredentials";
+import { previewRoleLabel } from "@/utils/previewRoles";
 import useLoginController from "../controllers/useLoginController";
 import "@/styles/login-reference.css";
 
@@ -116,6 +120,7 @@ export default function LoginView() {
                 <div className="sim-access">
                   <LoginIcon type="lock" size={15} />
                   <span>Akses khusus pengguna terdaftar</span>
+                  <InfoHint label="Lihat akun login dummy" title="Akun login dummy"><p>Untuk mencoba portal frontend. Sandi awal akun contoh: <strong>{PREVIEW_INITIAL_PASSWORD}</strong>.</p><ul>{PREVIEW_ACCOUNTS.filter(account=>account.username!=="admin2").map(account=><li key={account.id}>{previewRoleLabel(account.role)}: <strong>{account.username}</strong></li>)}</ul></InfoHint>
                 </div>
               </div>
             </section>

@@ -11,7 +11,7 @@ export default function AccessPermissions({ state }) {
       <InfoHint key={user.id} label="Informasi aturan hak akses" title="Aturan hak akses">
         <p>Izin tindakan otomatis menyertakan Lihat. Menonaktifkan Lihat menghapus seluruh izin fitur tersebut.</p>
         <p>Pola Guru, Wali Kelas atau Staf mengganti seluruh draft izin tanpa mengubah peran pengguna. Terapkan perubahan melalui Simpan Akses.</p>
-        {user.locked ? <p>Admin memiliki akses penuh. Izin ini tidak dapat diubah.</p> : !user.active ? <p>Akun nonaktif. Izin tersimpan akan digunakan saat akun diaktifkan.</p> : null}
+        {user.locked ? <p>{user.lockReason}</p> : !user.active ? <p>Akun nonaktif. Izin tersimpan akan digunakan saat akun diaktifkan.</p> : null}
       </InfoHint><span className="access-count">{state.draft.length} izin</span>
     </div></header>
     <div className="access-editor-tools">

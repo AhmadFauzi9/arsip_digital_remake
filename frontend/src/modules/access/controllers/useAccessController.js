@@ -20,7 +20,7 @@ export default function useAccessController() {
   })).filter(item => item.features.length);
   useEffect(() => { notify("Mode pratinjau: hak akses disimpan sementara.", "info", "access-preview"); }, [notify]);
   function select(id) {
-    setSelectedId(id); setDraft(store.permissionsFor(id)); setPreset(""); setDialog(null);
+    setSelectedId(id); setDraft(store.permissionsFor(id)); setPreset(""); setDialog(null); setUserQuery("");
   }
   function chooseUser(id) {
     if (id === selectedId) return;

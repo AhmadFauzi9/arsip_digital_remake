@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { searchPages } from "../models/search";
+import { useShell } from "./ShellProvider";
 
 export default function useNavbarSearch() {
   const [query, setQuery] = useState("");
@@ -13,7 +14,8 @@ export default function useNavbarSearch() {
   const router = useRouter();
   const pathname = usePathname();
   const notify = useFeedback();
-  const results = searchPages(query);
+  const { role } = useShell();
+  const results = searchPages(query, role);
 
   useEffect(() => { setOpen(false); setMobileOpen(false); setQuery(""); }, [pathname]);
   useEffect(() => {

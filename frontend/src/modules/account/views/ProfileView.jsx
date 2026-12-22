@@ -10,6 +10,8 @@ function SaveIcon(){return <Icon name="floppy-disk" style={{width:15,height:15}}
 import BiodataForm from "../components/BiodataForm";
 import useBiodataController from "../controllers/useBiodataController";
 import "@/styles/account-biodata.css";
+import { usePreviewSession } from "@/modules/auth/context";
+import { StudentAccountView } from "@/modules/students";
 
 function ProfileForm(){
  const biodata = useBiodataController();
@@ -56,4 +58,4 @@ function ProfileForm(){
  </div>
  </>;
 }
-export default function ProfileView(){return <AccountLayout title="Profile"><ProfileForm/></AccountLayout>}
+export default function ProfileView(){const {user}=usePreviewSession();return user?.role === "siswa" ? <StudentAccountView /> : <AccountLayout title="Profile"><ProfileForm/></AccountLayout>}

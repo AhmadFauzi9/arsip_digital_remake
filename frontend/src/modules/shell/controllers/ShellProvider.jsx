@@ -6,6 +6,7 @@ import Modal from "@/components/ui/Modal";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { hasPreviewPermission } from "../models/preview";
 import { useAccount } from "@/modules/account";
+import { usePreviewSession } from "@/modules/auth/context";
 
 const ShellContext = createContext(null);
 
@@ -13,6 +14,7 @@ export function ShellProvider({ children }) {
   const router = useRouter();
   const notify = useFeedback();
   const { user, resetAccount } = useAccount();
+  const { signOut } = usePreviewSession();
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -50,6 +52,7 @@ export function ShellProvider({ children }) {
     {modal && <Modal {...modal} isOpen onClose={closeModal} onConfirm={() => {
       closeModal();
       resetAccount();
+      signOut();
       router.replace("/login");
     }} />}
   </ShellContext.Provider>;

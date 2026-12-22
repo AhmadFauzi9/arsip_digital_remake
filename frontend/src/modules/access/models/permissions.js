@@ -1,3 +1,12 @@
+import { isAdminRole, isSuperRole } from "@/utils/previewRoles";
+
+export function permissionEditIssue(actorRole, targetRole) {
+  if (isSuperRole(targetRole)) return "Superuser/Superadmin memiliki akses penuh dan hak aksesnya tidak dapat diubah.";
+  if (!isAdminRole(actorRole)) return "Pengaturan hak akses hanya tersedia untuk Admin atau Superuser.";
+  if (isAdminRole(targetRole) && !isSuperRole(actorRole)) return "Hanya Superuser/Superadmin yang dapat mengatur hak akses Admin, termasuk akun Admin Anda sendiri.";
+  return "";
+}
+
 export const ACCESS_GROUPS = [
   { id: "master", label: "Master Data" },
   { id: "arsip", label: "Arsip Akademik" },
@@ -11,9 +20,10 @@ export const ACCESS_ACTIONS = {
 export const ACCESS_FEATURES = [
   { id: "teacher", label: "Data Guru", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export", "reset", "status"] },
   { id: "wali", label: "Wali Kelas", group: "master", ready: true, actions: ["read", "manage"] },
-  { id: "coordinator", label: "Koordinator", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export"] },
+  { id: "coordinator", label: "Master Jabatan", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export"] },
   { id: "assignment_history", label: "Riwayat Penugasan", group: "master", ready: true, actions: ["read", "export", "manage"] },
-  { id: "student", label: "Data Siswa", group: "master", ready: false, actions: ["read", "create", "update", "delete", "import", "export"] },
+  { id: "student", label: "Data Siswa", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export"] },
+  { id: "student_fields", label: "Master Data Siswa", group: "master", ready: true, actions: ["read", "update"] },
   { id: "class", label: "Master Kelas", group: "master", ready: true, actions: ["read", "create", "update", "delete"] },
   { id: "year", label: "Master Tahun Ajaran", group: "master", ready: true, actions: ["read", "create", "update", "delete", "activate"] },
   { id: "berkas", label: "Berkas Siswa", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
@@ -42,7 +52,7 @@ export function presetPermissions(preset) {
   return normalizePermissions(base);
 }
 export function defaultPermissions(user) {
-  if (user.locked) return [...ALL_PERMISSIONS].sort();
+  if (isAdminRole(user.roleKey)) return [...ALL_PERMISSIONS].sort();
   return presetPermissions(user.jobs.includes("Staf Tata Usaha") ? "staf" : user.jobs.includes("Wali Kelas") ? "wali" : "guru");
 }
 export function togglePermission(values, featureId, action) {

@@ -100,7 +100,7 @@ pratinjau berupa toast. Prefetch ke route tersebut dimatikan agar tidak meminta 
 yang belum tersedia. Profil Saya, Aktivitas Akun dan Keamanan Akun kini memakai
 route nyata di modul account. Data Guru membuka `/guru/data` melalui modul
 teachers dan tersedia pada pencarian navbar. Wali Kelas membuka `/wali-kelas`
-pada modul teachers; `/guru/wali-kelas` mengarah ke sana. Koordinator tersedia di `/guru/koordinator`; lihat [modul Koordinator](12-modul-coordinators.md).
+pada modul teachers; `/guru/wali-kelas` mengarah ke sana. Master Jabatan tersedia di `/guru/master-jabatan`; lihat [modul Master Jabatan](12-modul-coordinators.md).
 Riwayat Penugasan berada di `/guru/riwayat-penugasan`, pada submenu Data Guru
 dan pencarian navbar. Halaman hanya membaca penugasan lintas tahun, terpisah
 dari Detail Guru yang menampilkan tahun aktif.
@@ -113,7 +113,11 @@ Register dan notifikasi tetap berupa keterangan pratinjau. Semua halaman tersebu
 Logout meminta konfirmasi melalui `Modal` bersama. OK menjalankan navigasi
 ke `/login` setelah `resetAccount()` membersihkan profil/foto, biodata guru, aktivitas dan
 keamanan simulasi; Batal menutup dialog tanpa mereset data. Tidak ada sesi server yang dihapus karena
-proyek belum memiliki autentikasi.
+proyek belum memiliki autentikasi server. Logout juga menghapus ID sesi demo
+dari sessionStorage. Identitas shell mengikuti akun login dummy, bukan Admin
+tetap. Master Data/pengaturan ditampilkan bagi Admin/Superuser. Tautan dan hasil
+pencarian Daftar Akun Admin hanya bagi superuser/superadmin; view dan controller
+mutasinya memeriksa peran kembali. Lihat [sesi demo](16-akun-demo-dan-admin.md).
 
 Izin pada `preview.js` hanya untuk menampilkan bentuk menu Admin. Izin tersebut
 tidak boleh dipakai sebagai otorisasi saat backend nantinya dibuat.

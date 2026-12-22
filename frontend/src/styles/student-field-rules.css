@@ -1,0 +1,26 @@
+.student-rules-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.student-rules-heading h2 { margin:0; font-size:14px; font-weight:600; }
+.student-rules-heading > span { color:#718393; font-size:11px; }
+.student-rules-tools { display:flex; gap:10px; margin-bottom:18px; min-width:0; }
+.student-rules-tools .data-search { flex:1; min-width:0; }
+.student-rules-tools :is(select,.ui-filter-select-trigger) { width:190px; max-width:45%; min-width:0; }
+.student-rules-tools :is(select,.ui-filter-select-trigger) { height:36px; padding:8px 10px; border:1px solid #dce7e1; border-radius:var(--radius-input); background:#f2f6f7; color:#52675d; font:inherit; }
+.student-rules-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.student-rules-section { padding:14px; border:1px solid #e1ebe5; }
+.student-rules-section h3 { font-size:12px; font-weight:600; margin:0 0 8px; color:#075443; }
+.student-rule { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #edf2ef; cursor:pointer; }
+.student-rule:last-child { border-bottom:0; }
+.student-rule > span:first-child { min-width:0; }
+.student-rule strong { display:block; font-size:12px; font-weight:400; overflow-wrap:anywhere; }
+.student-rule small { display:block; color:#718393; font-size:10px; margin-top:3px; }
+.student-rule-control { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.student-rule-control small { min-width:42px; text-align:right; }
+.student-rule input { appearance:none; width:32px; height:18px; margin:0; border-radius:999px; background:#d9e4de; position:relative; cursor:pointer; transition:background .15s; }
+.student-rule input::before { content:""; position:absolute; width:14px; height:14px; left:2px; top:2px; background:#fff; border-radius:50%; transition:transform .15s; box-shadow:0 1px 3px #18304026; }
+.student-rule input:checked { background:#0b8b57; }
+.student-rule input:checked::before { transform:translateX(14px); }
+.student-rules-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; padding-top:16px; border-top:1px solid #edf2ef; }
+.student-rules-footer > div { display:flex; gap:8px; }
+@media(max-width:760px) { .student-rules-groups { grid-template-columns:1fr; } }
+@media(max-width:480px) { .student-rules-heading { align-items:flex-start; flex-direction:column; gap:4px; } .student-rules-footer > div { margin-left:auto; } }
+@media(prefers-reduced-motion:reduce) { .student-rule input,.student-rule input::before { transition:none; } }

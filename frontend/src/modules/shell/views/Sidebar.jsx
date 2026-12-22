@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import Avatar from "@/components/ui/Avatar";
+import { previewRoleLabel } from "@/utils/previewRoles";
 import useSidebarController from "../controllers/useSidebarController";
 
 export default function Sidebar() {
@@ -66,7 +67,7 @@ export default function Sidebar() {
       <div className="sidebar-user-footer sidebar-account-footer">
         <div className="profile-section sidebar-account-profile">
           <Avatar name={user.name} src={user.photo_url} size={36} className="profile-avatar sidebar-account-avatar" />
-          <div className="sidebar-account-label" aria-hidden={visualCollapsed ? "" : undefined}><strong>{user?.username || user?.name || "Guest"}</strong><span>{role || "User"}</span></div>
+          <div className="sidebar-account-label" aria-hidden={visualCollapsed ? "" : undefined}><strong>{user?.username || user?.name || "Guest"}</strong><span>{previewRoleLabel(role)}</span></div>
         </div>
       </div>
     </aside>

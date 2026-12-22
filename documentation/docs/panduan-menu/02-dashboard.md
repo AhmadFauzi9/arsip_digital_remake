@@ -6,12 +6,12 @@ sidebar_position: 2
 ## Tujuan
 
 Mencoba halaman utama beserta navigasi SI-MATSAMA sebelum backend disambungkan.
-Buka http://localhost:3000/home, atau isi form login dan tekan **MASUK**.
+Masuk memakai [akun dummy](01-login.md), lalu buka `/home`.
 Rute `/dashboard` juga mengarah ke `/home`.
 
 ## Isi dashboard
 
-- Banner kampus dan sapaan **ADMIN** memakai desain SI-MATSAMA.
+- Banner kampus dan sapaan sesuai akun masuk memakai desain SI-MATSAMA.
 - Empat kartu: Total Siswa, Total Guru, Total Kelas, Tahun Ajaran.
 - Tiga panel: kelengkapan berkas, kelengkapan raport STS/SAS semester 1–6,
   serta status pengambilan ijazah.
@@ -24,7 +24,8 @@ berkas dan pengambilan ijazah bukan populasi yang sama.
 
 ## Langkah mencoba navigasi
 
-Sidebar dibagi menjadi MASTER DATA (guru/siswa), ARSIP AKADEMIK
+Menu mengikuti peran demo. MASTER DATA hanya tersedia untuk Admin/Superuser;
+Daftar Akun Admin hanya untuk Superuser. Sidebar dibagi menjadi MASTER DATA (guru/siswa), ARSIP AKADEMIK
 (berkas, raport, ijazah, SKL, buku induk) dan ADMINISTRASI (surat menyurat).
 Judul kelompok memakai garis pemisah; Dashboard tetap berada paling atas.
 Pada sidebar mengecil, teks kelompok disembunyikan dan garis tetap terlihat.

@@ -5,6 +5,11 @@ sidebar_position: 3
 
 ## Membuka Profil Saya
 
+Untuk peran Siswa, halaman ini menampilkan identitas/NIS/NISN, pengaturan
+username/password yang berlaku pada login dummy, serta biodata siswa sebagai
+teks. Ikuti [panduan Akun Siswa](16-akun-siswa.md). Uraian form biodata guru
+di bawah berlaku untuk portal Admin/Guru.
+
 Buka **Akun → Profil Saya**, atau cari `biodata`, `NIP` atau `profil` di navbar.
 Halaman `/profil` menggabungkan profil dan biodata. Tautan lama `/biodata`
 mengarahkan ke halaman ini. Aktivitas dan Keamanan Akun tetap terpisah.

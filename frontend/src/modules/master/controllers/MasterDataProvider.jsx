@@ -28,7 +28,7 @@ export function MasterDataProvider({ children }) {
     const issue = validateMaster(kind, draft, rows, previous, assignments);
     if (issue) return issue;
     const data = normalizeMaster(kind, draft);
-    if (kind === "tahun" && previous && data.name !== previous.name && hasYearReference(previous.name)) return "Tahun ajaran ini sedang dipakai penugasan organisasi. Hapus atau pindahkan penugasannya terlebih dahulu.";
+    if (kind === "tahun" && previous && data.name !== previous.name && hasYearReference(previous.name)) return "Tahun ajaran ini sedang dipakai penugasan atau biodata siswa. Hapus atau pindahkan data terkait terlebih dahulu.";
     const newId = id || `master-${++sequence.current}`;
     (kind === "tahun" ? setYears : setClasses)(old => id ? old.map(row => row.id === id ? { ...data, id } : row) : [...old, { ...data, id: newId }]);
     return "";
@@ -38,7 +38,7 @@ export function MasterDataProvider({ children }) {
     if (!row) return "Data tidak lagi tersedia.";
     const issue = deletionIssue(kind, row, activeYearId, assignments);
     if (issue) return issue;
-    if (kind === "tahun" && hasYearReference(row.name)) return "Tahun ajaran ini sedang dipakai penugasan organisasi. Hapus atau pindahkan penugasannya terlebih dahulu.";
+    if (kind === "tahun" && hasYearReference(row.name)) return "Tahun ajaran ini sedang dipakai penugasan atau biodata siswa. Hapus atau pindahkan data terkait terlebih dahulu.";
     (kind === "tahun" ? setYears : setClasses)(old => old.filter(item => item.id !== id));
     return "";
   }

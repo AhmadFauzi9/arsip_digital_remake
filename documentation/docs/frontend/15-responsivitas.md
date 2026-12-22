@@ -22,7 +22,7 @@ sidebar_position: 15
 - Toolbar ikon berubah menjadi menu kebab pada kartu sampai 820px atau layar
   sampai 640px. Isi/urutan aksi dan validasinya tetap sama. Master Kelas/Tahun
   Ajaran tetap memakai tombol ikon langsung pada kolom Aksi sesuai ketentuan.
-- Tambah Guru/Koordinator/Kelas/Tahun Ajaran berada di kanan header halaman,
+- Tambah Guru/Master Jabatan/Kelas/Tahun Ajaran berada di kanan header halaman,
   dengan ikon plus pada ponsel. Tambah master membuka modal, bukan form inline.
 - Sidebar ponsel berada di atas navbar dengan tombol tutup, backdrop, scroll
   internal dan footer akun. Konten belakang tidak bisa diklik/di-Tab saat terbuka.
@@ -65,7 +65,7 @@ radius/fokus/palet bersama. Tidak ada perubahan backend atau penyimpanan data.
 ## Pemeriksaan dan batasnya
 
 Periksa login, dashboard, profil, aktivitas akun, keamanan akun, Data Guru,
-Wali Kelas, Koordinator, Riwayat Penugasan, Master Kelas/Tahun dan Hak Akses.
+Wali Kelas, Master Jabatan, Riwayat Penugasan, Master Kelas/Tahun dan Hak Akses.
 Gunakan lebar 320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1440 dan 1920px,
 serta orientasi mendatar 844 × 390. Pastikan kontrol filter tidak melampaui
 container dan tidak memiliki scroll horizontal, tabel hanya bergulir lokal,

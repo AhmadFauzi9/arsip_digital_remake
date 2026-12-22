@@ -1,4 +1,4 @@
-// Data UI saja. Belum ada akun, sesi, penyimpanan kredensial, atau API.
+// Form login untuk akun dummy frontend; belum ada API/autentikasi server.
 export const initialLoginForm = { name: "", password: "" };
 
 export const recoveryPreviewMessage =

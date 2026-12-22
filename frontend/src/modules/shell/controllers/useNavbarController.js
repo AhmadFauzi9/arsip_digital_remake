@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShell } from "./ShellProvider";
+import { isAdminRole } from "@/utils/previewRoles";
 
 export default function useNavbarController() {
   const pathname = usePathname();
@@ -33,7 +34,7 @@ export default function useNavbarController() {
   return {
     pathname, isCollapsed, toggleSidebar, role, username: user.display_name, avatarSrc: user.photo_url,
     openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef,
-    canShowSettings: true, canOpenSettingsPage: true, canRegister: true,
+    canShowSettings: isAdminRole(role), canOpenSettingsPage: isAdminRole(role), canRegister: false,
     isRegisterOpen: false,
     openRegister() {
       setOpenDropdown(null);

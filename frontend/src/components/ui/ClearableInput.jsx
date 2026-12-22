@@ -3,7 +3,8 @@
 import { forwardRef, useEffect, useRef, useState } from "react";
 import "@/styles/components/clearable-input.css";
 
-const ClearableInput = forwardRef(function ClearableInput({ value, defaultValue = "", onValueChange, clearLabel, clearOffset = 0, ...props }, forwardedRef) {
+const ClearableInput = forwardRef(function ClearableInput({ as = "input", value, defaultValue = "", onValueChange, clearLabel, clearOffset = 0, ...props }, forwardedRef) {
+  const Element = as === "textarea" ? "textarea" : "input";
   const inputRef = useRef(null);
   const [localValue, setLocalValue] = useState(defaultValue);
   const currentValue = value === undefined ? localValue : value;
@@ -23,7 +24,7 @@ const ClearableInput = forwardRef(function ClearableInput({ value, defaultValue 
     onValueChange?.(next);
   }
   return <span className="ui-clearable" data-locked={locked || undefined} data-has-value={canClear || undefined} style={{ "--clear-end": `${clearOffset}px` }}>
-    <input {...props} disabled={locked} aria-label={props["aria-label"] || clearLabel} value={currentValue} onChange={event => update(event.target.value)} ref={node => {
+    <Element {...props} disabled={locked} aria-label={props["aria-label"] || clearLabel} value={currentValue} onChange={event => update(event.target.value)} ref={node => {
       inputRef.current = node;
       if (typeof forwardedRef === "function") forwardedRef(node);
       else if (forwardedRef) forwardedRef.current = node;

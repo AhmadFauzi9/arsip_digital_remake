@@ -15,7 +15,7 @@ tombol Kelola.
 ## Membaca dan menyaring
 
 1. Tabel menampilkan No, Tahun Ajaran, Guru, NIY, Wali Kelas,
-   serta Jabatan/Koordinator. Satu baris adalah satu guru pada satu tahun.
+   serta Jabatan. Satu baris adalah satu guru pada satu tahun.
    NIY ditampilkan pada kolom sendiri setelah nama guru, menggunakan identitas
    yang sama dari Data Guru. Nilai yang belum diisi ditampilkan sebagai —.
 2. Awalnya semua tahun tampil, tahun terbaru terlebih dahulu. Pilih tahun
@@ -35,7 +35,7 @@ sekaligus menjadi koordinator PIP. Pada 2025/2026 ia juga mengisi BP/BK
 bersama Siti Aminah. Ada pula guru yang hanya bertugas sebagai koordinator.
 
 Data memakai identitas contoh dari Data Guru dan hubungan yang sama dengan
-menu Wali Kelas/Koordinator. Pilih tahun lama pada menu tersebut untuk mencoba
+menu Wali Kelas/Master Jabatan. Pilih tahun lama pada menu tersebut untuk mencoba
 mengubah penugasannya; hasilnya langsung tercermin di riwayat. Tahun aktif
 2026/2027 tetap tanpa penugasan awal. Muat ulang halaman bila contoh belum
 terlihat setelah pembaruan aplikasi; perubahan sementara akan kembali ke contoh.
@@ -54,6 +54,12 @@ tetap disertakan. Jika hasil kosong, muncul modal validasi. Ekspor mengikuti
 filter, bukan checkbox pilihan untuk penyalinan.
 
 ## Melanjutkan penugasan ke tahun aktif
+
+Untuk satu guru, buka **Aksi → Salin Penugasan** pada baris yang diinginkan.
+Tidak perlu mencentang checkbox. Pratinjau hanya memuat penugasan guru/tahun
+pada baris tersebut, meskipun checkbox guru lain sedang dipilih. Pilih penugasan
+yang diteruskan lalu simpan. Aturan tahun, konflik dan duplikat sama dengan
+penyalinan melalui toolbar. Batal tidak mengubah pilihan checkbox.
 
 1. Aktifkan tahun tujuan melalui **Master Tahun Ajaran**. Misalnya 2027/2028.
    Penugasan tahun lama tetap tersimpan pada tahunnya; tidak dipindahkan atau
@@ -74,21 +80,21 @@ filter, bukan checkbox pilihan untuk penyalinan.
 6. Baris dengan guru nonaktif, sumber yang berubah, kelas/jabatan hilang,
    penugasan yang sudah ada atau konflik diberi keterangan. Kelas yang sudah
    memiliki wali dan guru yang sudah menjadi wali kelas lain tidak ditimpa.
-   Koordinator boleh diisi beberapa guru, tetapi pasangan guru/jabatan yang
+   Satu jabatan boleh diisi beberapa guru, tetapi pasangan guru/jabatan yang
    sudah ada tidak diduplikasi.
 7. Klik **Salin Penugasan**. Minimal satu penugasan harus dipilih. Seluruh
    pilihan diperiksa kembali sebelum perubahan diterapkan bersama. Jika ada
    masalah pada pilihan, tidak ada penugasan lain yang disimpan sebagian.
    **Batal** menutup pratinjau tanpa perubahan.
 
-Hasil tampil di Wali Kelas/Koordinator dan Detail Guru pada tahun aktif,
+Hasil tampil di Wali Kelas/Master Jabatan dan Detail Guru pada tahun aktif,
 serta menjadi baris tahun tujuan pada Riwayat Penugasan. Data tahun sumber
 tetap utuh. Penyalinan ulang menandai yang sudah ada sehingga tidak menggandakan
-data. Perubahan setelah penyalinan dilakukan melalui menu Wali Kelas/Koordinator.
+data. Perubahan setelah penyalinan dilakukan melalui menu Wali Kelas/Master Jabatan.
 Penyalinan tidak mengubah biodata, username, atau sandi guru.
 
 Halaman digunakan untuk meninjau dan mengekspor. Perubahan penugasan tetap melalui Wali Kelas atau
-Koordinator, sedangkan biodata melalui Data Guru. Keterangan lebih lanjut
+Master Jabatan, sedangkan biodata melalui Data Guru. Keterangan lebih lanjut
 tersedia pada ikon **i** di judul halaman. Pada ponsel, tabel dapat digeser
 di dalam kartu tanpa melebarkan seluruh halaman.
 

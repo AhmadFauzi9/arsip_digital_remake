@@ -17,9 +17,10 @@ pnpm --dir frontend dev
 ```
 
 Buka http://localhost:3000/login. Rute `/` mengarah ke `/login`.
-Form berisi teks contoh dapat membuka dashboard `/home`; `/dashboard` menjadi
-alias yang mengarah ke `/home`. Halaman dashboard dapat diakses langsung karena
-belum ada backend atau penjagaan sesi.
+Masuk dengan salah satu [akun dummy](panduan-menu/01-login.md) untuk membuka
+dashboard `/home`; `/dashboard` menjadi alias `/home`. Tanpa sesi demo, halaman
+portal mengarah ke login. Pembatas ini hanya berjalan di frontend; belum ada
+autentikasi backend atau otorisasi server.
 Frontend berjalan melalui Next.js, bukan langsung dari Apache XAMPP.
 Go dan MySQL belum dibutuhkan untuk mencoba login.
 

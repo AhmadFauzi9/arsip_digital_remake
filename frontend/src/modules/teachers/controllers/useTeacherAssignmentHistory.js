@@ -37,7 +37,7 @@ export default function useTeacherAssignmentHistory() {
     } finally { exporting.current = false; }
   }
   return { year, query, pageSize, pages, currentPage, start, total: filtered.length, shown,
-    carryForward, openCopy: () => carryForward.open(selected), selectedCount: selected.length,
+    carryForward, openCopy: () => carryForward.open(selected), openRowCopy: row => carryForward.open([row]), selectedCount: selected.length,
     allFilteredSelected: filtered.length > 0 && selected.length === filtered.length,
     selectFiltered: () => setSelectedIds(filtered.map(row => row.id)), clearSelection: () => setSelectedIds([]),
     isSelected: id => selectedIds.includes(id), allPageSelected,

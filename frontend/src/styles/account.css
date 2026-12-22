@@ -66,10 +66,6 @@
 .account-page .account-summary .account-photo-remove:hover:not(:disabled) { background:#fff1f3; color:#a62c3e; }
 
 /* Password input with inline eye toggle inside the right edge (RADISTER style). */
-.account-password-field { position:relative; display:flex; align-items:center; }
-.account-page form input.account-input-password { padding-right:38px; }
-.account-page form button.account-eye-btn { position:absolute; right:4px; top:50%; transform:translateY(-50%); display:inline-grid; place-items:center; width:30px; min-width:30px; height:30px; min-height:30px; margin:0; padding:0; border:0; border-radius:8px; background:transparent; color:#64748b; }
-.account-page form button.account-eye-btn:hover:not(:disabled) { background:#f1f5f9; color:#183040; }
 
 .account-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; padding-top:16px; margin-top:20px; border-top:1px solid #edf2f7; }
 
