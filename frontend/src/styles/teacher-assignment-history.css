@@ -32,4 +32,3 @@
 .assignment-copy-item .assignment-copy-kind { color:#7c9186; font-size:10px; }
 .assignment-copy-item small { color:#ad5d19; font-size:11px; }
 .assignment-copy-item.has-issue { background:#fffaf2; border-color:#eadcc7; }
-@media(max-width:640px) { .assignment-history-filters { flex-basis:100%; flex-wrap:wrap; }.assignment-history-filters .data-search { flex-basis:100%; max-width:none; } }

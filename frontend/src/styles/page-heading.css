@@ -29,11 +29,17 @@
 
 /* Existing category labels sit beside the title, using the Master Data badge palette. */
 .dashboard-compact [data-page-heading="ijazah"] .page-heading-title-row {
-  display:flex; align-items:center; gap:8px; min-width:0;
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0;
 }
 .dashboard-compact [data-page-heading="ijazah"] .page-heading-title-row h1 { min-width:0; }
 .dashboard-compact [data-page-heading="ijazah"] .page-heading-category {
   display:inline-block; flex-shrink:0; padding:4px 7px; border-radius:8px;
   background:#e5f2ec; color:#075443; font-size:10px; font-weight:700;
   line-height:1.2; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap;
+}
+.dashboard-compact [data-page-heading="ijazah"] > .ui-page-add { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:9px 13px; border:0; border-radius:var(--radius-control); background:#075443; color:#fff; font:inherit; font-size:12px; font-weight:500; cursor:pointer; box-shadow:0 2px 4px #18304026; }
+.dashboard-compact [data-page-heading="ijazah"] > .ui-page-add:hover { background:#0b7754; }
+@media(max-width:640px) {
+ .dashboard-compact [data-page-heading="ijazah"] > .ui-page-add { width:38px; padding:0; }
+ .ui-page-add > span { display:none; }
 }

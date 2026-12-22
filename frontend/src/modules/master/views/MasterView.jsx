@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Icon from "@/components/ui/Icon";
+import PageAddButton from "@/components/ui/PageAddButton";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import useMasterController from "../controllers/useMasterController";
 import MasterDialog from "../components/MasterDialog";
@@ -17,6 +18,7 @@ export default function MasterView({ kind }) {
       <div><div className="page-heading-title-row"><h1>{config.title}</h1><span className="page-heading-category">Pengaturan</span></div>
         <Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Pengaturan", href: "/settings/master" }, { label: config.title }]} />
       </div>
+      <PageAddButton label={`Tambah ${config.singular}`} onClick={() => state.openDialog("create")} />
     </header>
     <div className="master-settings-content">{kind === "kelas" ? <MasterClassesPanel state={state} /> : <MasterYearsPanel state={state} />}</div>
     <MasterDialog state={state} />

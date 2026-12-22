@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import OutlineIcon from "@/components/ui/OutlineIcon";
 import Avatar from "@/components/ui/Avatar";
@@ -26,6 +27,7 @@ export default function TopNavbar() {
             aria-hidden="true"
           />
         </button>
+        <Link href="/home" className="top-navbar-mobile-brand" aria-label="Beranda SI-MATSAMA"><Image src="/logos/SI-MATSAMA_logo_hijau.svg" alt="SI-MATSAMA" width={1171} height={273} /></Link>
       </div>
 
       <NavbarSearch />

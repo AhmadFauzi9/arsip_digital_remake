@@ -29,12 +29,15 @@ Koordinator, master serta tabel modal.
    berpindah halaman. Keterangan jumlah mengikuti hasil pencarian.
 4. Centang guru yang dipilih. Checkbox paling atas memilih semua guru pada
    halaman saat ini, bukan seluruh hasil pada halaman lain.
-5. **Edit Guru Terpilih** menerima satu atau beberapa guru, termasuk pilihan
+5. **Edit Terpilih** menerima satu atau beberapa guru, termasuk pilihan
    pada halaman berbeda. Hapus di toolbar masih menerima tepat satu guru.
    Pilihan dibersihkan saat pencarian, pengurutan atau ukuran halaman berubah.
 
-Tambah Guru berada di awal toolbar. Urutannya: Tambah, Edit, Impor Excel,
-Ekspor Excel, lalu Hapus. Hapus selalu paling akhir.
+**Tambah Guru** berada di kanan header halaman; pada ponsel berupa ikon plus.
+Toolbar tabel berurutan Edit Terpilih, Impor Excel, Ekspor Excel, lalu Hapus
+Terpilih. Label aksi tidak mengulang nama menu. Pada ruang sempit, buka aksi
+melalui kebab dan pilihan filter melalui ikon filter; pencarian berada di
+antara kedua tombol pada ponsel.
 
 Toolbar hanya menampilkan ikon, tanpa teks jumlah `N dipilih`. Pilihan tetap
 ditandai lewat checkbox dan warna baris, serta digunakan oleh edit/hapus/ekspor.
@@ -81,8 +84,8 @@ akun; izin fitur tetap melalui Hak Akses Pengguna.
 ## Mengedit beberapa guru sekaligus
 
 1. Centang beberapa guru, atau checkbox kepala tabel untuk memilih satu halaman.
-2. Klik **Edit Guru Terpilih**. Pilihan satu guru membuka form Edit Guru biasa;
-   pilihan lebih dari satu membuka **Edit Guru Terpilih**.
+2. Klik **Edit Terpilih**. Pilihan satu guru membuka form Edit Guru biasa;
+   pilihan lebih dari satu membuka **Edit Terpilih**.
 3. Modal lebar menampilkan tabel input seperti Edit Terpilih Arsip Ijazah
    SI-MATSAMA. Setiap guru memiliki satu baris. Ubah biodata langsung pada sel;
    geser tabel ke kanan untuk kolom berikutnya. Header tetap terlihat saat daftar

@@ -29,6 +29,7 @@ export default function StatsCards({ stats = {}, loading = false }) {
     },
     {
       title: "TAHUN AJARAN",
+      compactValue: true,
       value: stats?.tahun_ajaran_aktif || "-",
       subtext: stats?.total_tahun_ajaran != null ? `Total ${stats.total_tahun_ajaran} tahun tercatat` : "Tahun pelajaran aktif",
       icon: "calendar-days",
@@ -37,7 +38,7 @@ export default function StatsCards({ stats = {}, loading = false }) {
 
   return <>{cards.map(c => <article className="overview-stat-card" key={c.title}>
     <div className="overview-stat-label"><Icon name={c.icon} source="fontawesome" aria-hidden="true" /><span>{c.title}</span></div>
-    <strong className="overview-stat-value">{loading ? "…" : c.value}</strong>
+    <strong className={`overview-stat-value${c.compactValue ? " is-year" : ""}`}>{loading ? "…" : c.value}</strong>
     <p>{c.subtext}</p>
   </article>)}</>;
 }

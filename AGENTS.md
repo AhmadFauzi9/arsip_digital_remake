@@ -30,11 +30,21 @@
   DRY bukan alasan membuat abstraksi tanpa kebutuhan.
 - Toolbar aksi memakai `components/ui/ActionToolbar.jsx` dengan acuan desain
   Data Guru: grup hijau, ikon solid, tooltip dan hover per aksi. Urutan wajib
-  Tambah → Edit → Impor → Ekspor → aksi khusus → Hapus, diatur terpusat oleh
-  ActionToolbar melalui id add/edit/delete/import/export. Aksi yang tidak ada
+  Edit → Impor → Ekspor → aksi khusus → Hapus, diatur terpusat oleh
+  ActionToolbar melalui id edit/delete/import/export. Tambah memakai
+  PageAddButton bersama di kanan header halaman, bukan toolbar. Aksi yang tidak ada
   dilewati; jangan menambah tombol hanya untuk melengkapi urutan. Isi aksi tetap
   milik fitur; jangan menyalin CSS toolbar ke modul. Panduan teknis ada di
   `documentation/docs/frontend/11-toolbar-bersama.md`.
+- Responsivitas mengikuti lebar container: filter tidak bergulir horizontal,
+  kontrol dipadatkan dan dibuka melalui ikon/panel DataToolbar pada ponsel;
+  pencarian tabel sejajar di antara filter dan kebab pada ponsel, serta baris
+  kedua hanya ketika lebar filter/aksi menyisakan kurang dari 180px untuk
+  pencarian. Gunakan pengukuran DataToolbar bersama. ActionToolbar berubah menjadi
+  kebab saat ruang sempit melalui RowActionMenu bersama dengan urutan/callback
+  yang sama. Sidebar ponsel harus tampil di atas navbar, dapat ditutup, dan
+  mengunci fokus/scroll konten belakang. Acuan:
+  `documentation/docs/frontend/15-responsivitas.md`.
 - Tombol toolbar tetap aktif saat syarat data/pilihan belum terpenuhi. Periksa
   syarat di controller saat diklik dan tampilkan modal validasi via useFeedback;
   jangan memakai disabled untuk kondisi tersebut.

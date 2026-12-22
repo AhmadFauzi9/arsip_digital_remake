@@ -51,6 +51,3 @@
 .coordinator-file input { width:100%; min-width:0; padding:10px; border:1px dashed #b7d2c4; border-radius:var(--radius-input); background:#f7faf8; }
 .coordinator-import-preview { min-width:440px; margin-top:16px; }
 .coordinator-import-preview td { overflow-wrap:anywhere; }
-@media(max-width:640px) {
- .coordinator-filters { flex-basis:100%; }.coordinator-filters select { flex:1; min-width:110px; max-width:100%; }.coordinator-filters .data-search { flex-basis:100%; }
-}

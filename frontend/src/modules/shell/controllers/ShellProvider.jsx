@@ -13,17 +13,27 @@ export function ShellProvider({ children }) {
   const router = useRouter();
   const notify = useFeedback();
   const { user, resetAccount } = useAccount();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const isCollapsed = isMobile ? !mobileOpen : desktopCollapsed;
   const [hydrated, setHydrated] = useState(false);
   const [modal, setModal] = useState(null);
 
   useEffect(() => {
-    // Sidebar ponsel mulai tertutup. Preferensi hanya hidup selama layout terpasang.
-    setIsCollapsed(window.matchMedia("(max-width: 768px)").matches);
+    const media = window.matchMedia("(max-width: 768px)");
+    const sync = () => { setIsMobile(media.matches); setMobileOpen(false); };
+    sync();
+    media.addEventListener("change", sync);
     setHydrated(true);
+    return () => media.removeEventListener("change", sync);
   }, []);
 
-  const toggleSidebar = useCallback(() => setIsCollapsed(value => !value), []);
+  const toggleSidebar = useCallback(() => {
+    if (isMobile) setMobileOpen(value => !value);
+    else setDesktopCollapsed(value => !value);
+  }, [isMobile]);
+  const closeSidebar = useCallback(() => setMobileOpen(false), []);
   const showPreview = useCallback(message => notify(message), [notify]);
   const requestLogout = useCallback(() => setModal({
     type: "confirm", title: "Konfirmasi Logout",
@@ -32,7 +42,7 @@ export function ShellProvider({ children }) {
   const closeModal = useCallback(() => setModal(null), []);
 
   return <ShellContext.Provider value={{
-    isCollapsed, toggleSidebar, hydrated,
+    isCollapsed, isMobile, toggleSidebar, closeSidebar, hydrated,
     user, role: user.role, loading: false,
     hasPermission: hasPreviewPermission, showPreview, requestLogout,
   }}>

@@ -59,6 +59,7 @@ Buka http://localhost:3003. Dokumentasi utama berada di `documentation/docs/`:
   [Keamanan Akun dan Logout](documentation/docs/panduan-menu/05-keamanan-akun-dan-logout.md)
 - [Modular, MVC dan DRY](documentation/docs/pengembangan/01-arsitektur-modular.md)
 - [Standar toolbar aksi](documentation/docs/frontend/11-toolbar-bersama.md)
+- [Responsivitas aplikasi](documentation/docs/frontend/15-responsivitas.md)
 - [Aturan dokumentasi](documentation/docs/pengembangan/02-pola-dokumentasi.md)
 - [Pesan, validasi dan notifikasi](documentation/docs/frontend/08-pesan-dan-notifikasi.md)
 - [Riwayat perubahan](documentation/docs/catatan/01-riwayat-perubahan.md)

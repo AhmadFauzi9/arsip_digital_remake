@@ -1,5 +1,7 @@
 "use client";
-import ActionToolbar from "@/components/ui/ActionToolbar";
+import PageAddButton from "@/components/ui/PageAddButton";
+import FilterSelect from "@/components/ui/FilterSelect";
+import DataToolbar from "@/components/ui/DataToolbar";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ClearableInput from "@/components/ui/ClearableInput";
 import Icon from "@/components/ui/Icon";
@@ -22,22 +24,22 @@ export default function CoordinatorsView() {
         <p>Jabatan tetap terlihat meskipun belum diisi. Penugasan awal kosong; nama pada Excel tidak otomatis dipetakan ke akun guru. Pilih satu atau beberapa guru dari Data Guru untuk setiap jabatan dan tahun.</p>
         <p>Hapus hanya melepas penugasan tahun terpilih. Perubahan sementara selama navigasi; reload/logout mengembalikan daftar jabatan dengan penugasan kosong.</p>
       </InfoHint></div><Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Koordinator" }]} /></div>
+    <PageAddButton label="Tambah Koordinator" onClick={() => state.toolbar("add")} />
     </header>
     <section className="data-card" aria-label="Penugasan koordinator">
-      <div className="data-toolbar"><div className="data-filters coordinator-filters">
+      <DataToolbar label="Aksi Koordinator" search={<label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput type="search" aria-label="Cari koordinator" placeholder="Cari jabatan atau nama guru..." value={state.query} onValueChange={state.setQuery} /></label>} actions={[
+        { id: "edit", icon: "pen-to-square", onClick: () => state.toolbar("edit") },
+        { id: "import", icon: "upload", onClick: () => state.toolbar("import") },
+        { id: "export", icon: "file-excel", onClick: () => state.toolbar("export") },
+        { id: "delete", icon: "trash-can", onClick: () => state.toolbar("delete") },
+      ]}>
         <PageSizeSelect value={state.pageSize} sizes={COORDINATOR_PAGE_SIZES} onChange={state.setPageSize} includeAll />
-        <select aria-label="Urutkan koordinator" value={state.sort} onChange={event => state.setSort(event.target.value)}><option value="">Urutkan</option><option value="role">Jabatan A → Z</option><option value="teacher">Nama Guru A → Z</option></select>
-        <select aria-label="Status penugasan koordinator" value={state.status} onChange={event => state.setStatus(event.target.value)}><option value="">Semua Penugasan</option><option value="assigned">Sudah Diisi</option><option value="empty">Belum Diisi</option></select>
-        <select aria-label="Tahun ajaran koordinator" value={state.year} onChange={event => state.setYear(event.target.value)}><option value="">Pilih tahun ajaran</option>{state.years.map(year => <option key={year.id} value={year.name}>{year.name}</option>)}</select>
-        <label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput type="search" aria-label="Cari koordinator" placeholder="Cari jabatan atau nama guru..." value={state.query} onValueChange={state.setQuery} /></label>
+        <FilterSelect className="data-filter-sort" aria-label="Urutkan koordinator" value={state.sort} onChange={event => state.setSort(event.target.value)}><option value="">Urutkan</option><option value="role">Jabatan A → Z</option><option value="teacher">Nama Guru A → Z</option></FilterSelect>
+        <FilterSelect className="data-filter-wide" aria-label="Status penugasan koordinator" value={state.status} onChange={event => state.setStatus(event.target.value)}><option value="">Semua Penugasan</option><option value="assigned">Sudah Diisi</option><option value="empty">Belum Diisi</option></FilterSelect>
+        <FilterSelect className="data-filter-year" aria-label="Tahun ajaran koordinator" value={state.year} onChange={event => state.setYear(event.target.value)}><option value="">Pilih tahun ajaran</option>{state.years.map(year => <option key={year.id} value={year.name}>{year.name}</option>)}</FilterSelect>
+
         {(state.query || state.status || state.sort) && <button type="button" className="data-reset" onClick={state.resetFilters}>Reset</button>}
-      </div><ActionToolbar label="Aksi Koordinator" actions={[
-        { id: "add", label: "Tambah Koordinator", tooltip: "Tambah Koordinator", icon: "plus", onClick: () => state.toolbar("add") },
-        { id: "edit", label: "Edit Koordinator Terpilih", tooltip: "Edit koordinator terpilih", icon: "pen-to-square", onClick: () => state.toolbar("edit") },
-        { id: "import", label: "Impor Excel Koordinator", tooltip: "Impor Excel", icon: "upload", onClick: () => state.toolbar("import") },
-        { id: "export", label: "Ekspor Excel Koordinator", tooltip: "Ekspor Excel", icon: "file-excel", onClick: () => state.toolbar("export") },
-        { id: "delete", label: "Hapus Koordinator Terpilih", tooltip: "Hapus penugasan", icon: "trash-can", onClick: () => state.toolbar("delete") },
-      ]} /></div>
+      </DataToolbar>
       <CoordinatorTable state={state} />
       <Pagination label="Halaman Koordinator" page={state.currentPage} pages={state.pages} total={state.filtered.length} start={state.start} end={state.start + state.shown.length} onChange={state.setPage} pageSize={state.pageSize} pageSizes={COORDINATOR_PAGE_SIZES} onPageSizeChange={state.setPageSize} includeAll />
     </section>

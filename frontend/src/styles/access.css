@@ -1,4 +1,4 @@
-.access-page { min-width:0; color:#183040; }
+.access-page { container:access-page / inline-size; min-width:0; color:#183040; }
 .access-page *,.access-page *::before { box-sizing:border-box; }
 .access-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:20px; align-items:start; min-width:0; }
 .access-users,.access-editor { min-width:0; border:1px solid #e3ebe6; background:#fff; box-shadow:0 1px 3px #18304006; }
@@ -62,3 +62,8 @@
 @media(max-width:767px) { .access-layout { grid-template-columns:minmax(0,1fr); }.access-user-list { max-height:190px; }.access-editor { padding:16px; }.access-editor-tools > .access-search { flex-basis:100%; }.access-editor-tools > select { flex:1; width:0; }.access-permissions { max-height:540px; } }
 
 .access-inline-heading { display:flex; align-items:center; gap:6px; min-width:0; }
+@container access-page (max-width:760px) {
+ .access-layout { grid-template-columns:minmax(0,1fr); }
+ .access-user-list { max-height:220px; }
+ .access-feature { grid-template-columns:minmax(0,1fr); }
+}

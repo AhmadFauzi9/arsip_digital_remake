@@ -5,6 +5,30 @@ sidebar_position: 4
 
 ## Alur layout
 
+Navbar sampai 640px menampilkan logo hijau dan ikon pencarian. Ikon pencarian
+memakai ukuran bersama 21px, sama dengan notifikasi dan pengaturan. Navbar
+menampilkan logo ponsel sedikit lebih besar (lebar 104–140px). Sidebar khusus
+layar sampai 640px memakai lebar maksimal 256px, sementara tablet tetap 280px.
+NavbarSearch menggunakan state/hasil pencarian yang sama untuk input desktop dan FormDialog
+ponsel, sehingga algoritme/rute tidak disalin. Modal berfokus ke input; hasil
+dibuka melalui Link atau Enter. Controller menutup modal saat navigasi berhasil.
+
+Pada ponsel sampai 768px, sidebar menjadi drawer di atas navbar (lapisan 80,
+backdrop 70, navbar 50), dengan logo dan tombol tutup sendiri. Konten belakang
+memakai inert dan scroll halaman dikunci selama drawer terbuka. Fokus keyboard
+tetap di drawer, Escape/backdrop/tombol tutup/navigasi dapat menutupnya, lalu
+fokus dikembalikan. Drawer ponsel mulai tertutup tanpa kilatan sidebar desktop.
+
+Drawer ponsel bergeser keluar selama 200ms sebelum visibility disembunyikan.
+Lebar dan susunan isi tetap utuh selama animasi; class collapsed hanya berlaku
+pada sidebar desktop. Backdrop tetap terpasang dan memudar bersama drawer,
+lalu tidak menerima interaksi ketika tertutup. Reduced motion meniadakan transisi.
+
+ShellProvider memisahkan preferensi sidebar desktop dari status drawer ponsel.
+Perubahan breakpoint menutup drawer dan mempertahankan preferensi desktop,
+sehingga resize/orientasi tidak meninggalkan backdrop atau body terkunci.
+Rincian halaman responsif ada di [Responsivitas aplikasi](15-responsivitas.md).
+
 Teks menu sidebar aktif dan induk yang terbuka memakai ketebalan 500, sama
 dengan menu biasa. Warna latar/ikon tetap menjadi penanda menu aktif.
 Menu aktif pada flyout sidebar mengecil juga mengikuti ketebalan teks biasa.

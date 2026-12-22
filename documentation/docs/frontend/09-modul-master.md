@@ -14,9 +14,9 @@ controller dengan panel kelas/tahun terpisah. Route hanya mengimpor `MasterView`
 | `controllers/MasterDataProvider.jsx` | State kelas, tahun, ID tahun aktif dan penugasan sementara; mutasi memeriksa aturan model |
 | `controllers/useMasterController.js` | Draft tambah/edit terpisah, editor baris tahun, modal dan feedback |
 | `views/MasterView.jsx` | Heading sumber dan pemilihan panel kelas/tahun melalui prop `kind` |
-| `components/MasterDialog.jsx` | Edit kelas serta konfirmasi hapus/aktifkan melalui FormDialog |
-| `components/MasterClassesPanel.jsx` | Form tambah langsung dan tiga tabel tingkat 7/8/9 |
-| `components/MasterYearsPanel.jsx` | Kartu tahun aktif, form tambah serta editor tahun di dalam baris |
+| `components/MasterDialog.jsx` | Tambah kelas/tahun, edit kelas serta konfirmasi hapus/aktifkan melalui FormDialog |
+| `components/MasterClassesPanel.jsx` | Tiga tabel tingkat 7/8/9 |
+| `components/MasterYearsPanel.jsx` | Kartu tahun aktif, tabel dan editor tahun di dalam baris |
 | `components/MasterRowActions.jsx` | Tombol ikon langsung untuk kedua panel master |
 | `index.js` | Ekspor provider, hook dan view untuk routing/modul konsumen |
 
@@ -67,10 +67,11 @@ komponen lokal dan tooltip, sedangkan ClearableInput tetap dipakai. Label input
 aksesibel kini memakai clearLabel saat tersedia agar nama tidak berubah setelah
 silang muncul di dalam label.
 
-Tab dan tabel generik lama dihapus. Kelas memakai tiga tabel per tingkat serta form Tingkat/Bagian/Pratinjau/Tambah
-di atasnya. Filter dan pencarian kelas dihapus sesuai permintaan berikutnya;
-state/handler serta CSS terkait juga dihapus. Tahun memakai kartu aktif di kiri dan panel form/tabel di kanan.
-Tambah berlangsung langsung di halaman; edit tahun di baris tabel, edit kelas
+Tab dan tabel generik lama dihapus. Kelas memakai tiga tabel per tingkat.
+Filter dan pencarian kelas tidak ditampilkan. Tahun memakai kartu aktif di kiri
+dan tabel di kanan. Tombol tambah kedua halaman memakai PageAddButton di kanan
+header; modal MasterDialog berisi Tingkat/Bagian/Pratinjau atau Tahun Mulai/Format.
+Form submit tetap memakai state.add dan createDraft yang sama. Edit tahun di baris tabel, edit kelas
 tetap modal. Khusus kedua menu master, aksi memakai tombol ikon langsung:
 Edit/Hapus pada kelas, Aktifkan/Edit/Hapus pada tahun. Simpan/Batal
 editor tahun tetap langsung agar submit form dapat dijalankan. Daftar digulir tanpa pagination.

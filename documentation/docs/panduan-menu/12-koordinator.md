@@ -38,7 +38,8 @@ JP WKM dan Sumber tidak lagi menjadi isian penugasan ini.
 
 ## Menambah koordinator
 
-Klik **Tambah Koordinator** di awal toolbar. Isi Nama Koordinator, misalnya
+Klik **Tambah Koordinator** di kanan header halaman (ikon plus pada ponsel).
+Isi Nama Koordinator, misalnya
 **Koordinator BP/BK 2**, lalu **Simpan**. Form ini hanya menambah jabatan baru,
 dengan kondisi **Belum ditugaskan**. Jabatan berlaku lintas tahun dan tidak
 memerlukan pilihan tahun saat dibuat.

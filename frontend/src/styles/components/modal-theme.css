@@ -1,6 +1,7 @@
-/* Shared modal skin. Scoped to modal surfaces, including portals; no page,
+/* Shared modal skin. The navigation drawer has dialog semantics but keeps its own skin.
+   Scoped to modal surfaces, including portals; no page,
    navbar, login form or table outside a modal is restyled. Permission/disabled states, PDF viewers and destructive semantics survive. */
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"]) {
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"]:where(:not(#sidebar))) {
   --modal-green: var(--md-green, #075443);
   --modal-green-hover: #064e3b;
   --modal-soft: #ecfdf5;
@@ -23,7 +24,7 @@
 :is(.modal-overlay, .tutorial-modal-overlay) { background: #102c285c !important; backdrop-filter: blur(3px) !important; }
 .app-modal-overlay > .absolute { background: #102c285c !important; backdrop-filter: blur(3px) !important; }
 .master-data-dialog::backdrop { background: #102c285c !important; backdrop-filter: blur(3px); }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-heading, .md-dialog-heading, .modal-header, .tutorial-modal-header, header.bg-gradient-to-r) {
   display: flex;
   align-items: center;
@@ -37,12 +38,12 @@
   border-bottom: 1px solid var(--modal-line) !important;
   flex-shrink: 0;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-heading, .md-dialog-heading, .modal-header, .tutorial-modal-header, header.bg-gradient-to-r) :is(h1,h2,h3) {
   margin: 0 !important; color: var(--modal-green-hover) !important;
   font-size: 16px !important; font-weight: 650; line-height: 1.4; letter-spacing: 0 !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, .tutorial-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-heading, .md-dialog-heading, .modal-header, .tutorial-modal-header, header.bg-gradient-to-r) > button {
   display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; min-height: 32px; padding: 0 !important;
@@ -54,41 +55,41 @@
 :is(.master-data-dialog, .app-modal-panel, .modal-box, .custom-modal-content) :is(.md-dialog-actions,.ms-dialog-actions,.modal-footer,.teacher-account-dialog-actions) {
   gap: 8px; flex-wrap: wrap; background: #fff !important; border-color: var(--modal-line) !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, [role="dialog"]) button {
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, [role="dialog"]:where(:not(#sidebar))) button {
   border-radius: 8px; transition: background-color .15s, border-color .15s;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, .modal-container, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-confirm,.app-modal-dismiss,.btn-save,.btn-submit,.ms-primary,.mk-primary,.master-settings-primary,button.bg-gradient-to-r) {
   background: var(--modal-green) !important; background-image: none !important;
   border: 1px solid var(--modal-green) !important; color: #fff !important;
   box-shadow: none !important; border-radius: 8px !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-confirm,.app-modal-dismiss,.btn-save,.btn-submit,.ms-primary,.mk-primary,.master-settings-primary,button.bg-gradient-to-r):hover:not(:disabled) {
   background: var(--modal-green-hover) !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(.app-modal-cancel,.btn-cancel,.md-secondary,.master-settings-control:not(.master-settings-danger)) {
   color: var(--modal-green-hover) !important; background: #fff !important;
   border: 1px solid var(--modal-line) !important; box-shadow: none !important; border-radius: 8px !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {
   min-width: 0; max-width: 100%; background-color: #fff !important;
   color: #243e35; border: 1px solid #d3dfd9 !important; border-radius: var(--radius-input) !important;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[type="file"] {
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar))) input[type="file"] {
   width: 100%; padding: 6px; font-size: 12px;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[type="file"]::file-selector-button {
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar))) input[type="file"]::file-selector-button {
   margin-right: 10px; padding: 7px 12px; border: 0; border-radius: var(--radius-input);
   background: var(--modal-soft); color: var(--modal-green); font: inherit; font-weight: 600; cursor: pointer;
 }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--modal-green); }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"])
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar)))
 :is(button,summary):focus-visible { outline: 2px solid #059669 !important; outline-offset: 3px; }
-:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]) input[aria-invalid="true"] { border-color: #dc2626 !important; }
+:is(.app-modal-panel, .master-data-dialog, .modal-box, .custom-modal-content, [role="dialog"]:where(:not(#sidebar))) input[aria-invalid="true"] { border-color: #dc2626 !important; }
 .app-modal-status-icon { width: 36px !important; height: 36px !important; font-size: 20px !important; box-shadow: none !important; }
 .modal-help { color: #475569; font-size: 12px; line-height: 1.6; min-width: 0; }
 .modal-help > summary {
@@ -110,11 +111,11 @@
   :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content)
   :is(.app-modal-heading,.md-dialog-heading,.modal-header,header.bg-gradient-to-r) { padding: 14px 16px !important; }
 }
-:is(.app-modal-panel,[role="dialog"]) .bg-gradient-to-r:has(> :is(h1,h2,h3)) {
+:is(.app-modal-panel,[role="dialog"]:where(:not(#sidebar))) .bg-gradient-to-r:has(> :is(h1,h2,h3)) {
   background: #f5fbf8 !important; background-image: none !important;
   color: var(--modal-green, #075443) !important; border-bottom: 1px solid #dce8e3;
 }
-:is(.app-modal-panel,[role="dialog"]) .bg-gradient-to-r:has(> :is(h1,h2,h3)) :is(h1,h2,h3,button) { color: #064e3b !important; }
+:is(.app-modal-panel,[role="dialog"]:where(:not(#sidebar))) .bg-gradient-to-r:has(> :is(h1,h2,h3)) :is(h1,h2,h3,button) { color: #064e3b !important; }
 :is(.app-modal-panel,.master-data-dialog,.custom-modal-content,.modal-box) button[class*="bg-indigo"],
 :is(.app-modal-panel,.master-data-dialog,.custom-modal-content,.modal-box) button[class*="bg-violet"] {
   background: var(--modal-green, #075443) !important; color: #fff !important; box-shadow: none !important;
@@ -122,7 +123,7 @@
 .app-modal-panel > :is(h2,h3) { color: #064e3b !important; }
 .app-modal-panel .text-brand-100 { color: var(--modal-green, #075443); }
 .app-modal-panel .bg-brand-100 { background: #ecfdf5; color: var(--modal-green, #075443); }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,[role="dialog"]) button:disabled {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,[role="dialog"]:where(:not(#sidebar))) button:disabled {
   opacity: .5; cursor: not-allowed;
 }
 .app-modal-panel [class*="border-t-indigo"] { border-top-color: #059669 !important; }
@@ -136,18 +137,18 @@
 .master-data-dialog .md-dialog-heading > .md-close { grid-column: 3; grid-row: 1; }
 .master-data-dialog .md-dialog-heading > .modal-help[open] { grid-column: 1 / -1; grid-row: 2; }
 :is(.app-modal-heading,.modal-header) > :is(h1,h2,h3) { flex: 1; min-width: 0; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) :is(.btn-primary,.btn-confirm),
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.btn-primary,.btn-confirm),
 .master-data-dialog .teacher-account-dialog-actions > button:last-child {
   background: var(--modal-green, #075443) !important; background-image: none !important; color: #fff !important; border-color: var(--modal-green, #075443) !important; box-shadow: none !important;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) .bg-brand-50 {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]:where(:not(#sidebar))) .bg-brand-50 {
   background-color: #ecfdf5 !important; color: #064e3b !important;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) :is(.border-brand-100,.border-brand-200,.border-brand-100) { border-color: #dce8e3 !important; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]) .help-icon-btn {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.border-brand-100,.border-brand-200,.border-brand-100) { border-color: #dce8e3 !important; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]:where(:not(#sidebar))) .help-icon-btn {
   color: var(--modal-green); background: var(--modal-soft); border-color: #b8d9ca; width: 26px; height: 26px;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"])
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,[role="dialog"]:where(:not(#sidebar)))
 :is(.btn-danger,.master-settings-danger,button[data-variant="danger"],button[data-action-tone="danger"]) {
   background: #fef2f2 !important; color: #b91c1c !important;
   border: 1px solid #fecaca !important; box-shadow: none !important;
@@ -181,10 +182,10 @@
   flex: 1 1 auto; min-height: 0 !important; overflow-y: auto !important;
   overscroll-behavior-y: contain;
 }
-:is(.app-modal-panel,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) > :is(.modal-header,.app-modal-heading,.tutorial-modal-header,header) {
+:is(.app-modal-panel,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) > :is(.modal-header,.app-modal-heading,.tutorial-modal-header,header) {
   flex: 0 0 auto; position: sticky; top: 0; z-index: 3;
 }
-:is(.app-modal-panel,.modal-box,.custom-modal-content,.modal-container,[role="dialog"]) > :is(.modal-footer,footer) {
+:is(.app-modal-panel,.modal-box,.custom-modal-content,.modal-container,[role="dialog"]:where(:not(#sidebar))) > :is(.modal-footer,footer) {
   flex: 0 0 auto; position: sticky; bottom: 0; z-index: 3; background: #fff !important;
 }
 .master-data-dialog .md-dialog-shell { min-height: 0; overflow: hidden; }
@@ -208,10 +209,10 @@
 .app-modal-notice .app-modal-message { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 .app-modal-notice .app-modal-notice-footer { width: 100%; }
 /* Existing custom panels with inline headers/forms keep their own contracts. */
-.app-modal-custom > [role="dialog"] { min-height: 0; max-height: inherit; overscroll-behavior-y: contain; }
-.app-modal-custom [role="dialog"] > :is(h2,h3) { position: sticky; top: 0; z-index: 3; background: #fff; }
-.app-modal-custom [role="dialog"] > form > :last-child:is([class*="justify-end"],.modal-footer),
-.app-modal-custom [role="dialog"] > :last-child:is([class*="justify-end"],button) {
+.app-modal-custom > [role="dialog"]:where(:not(#sidebar)) { min-height: 0; max-height: inherit; overscroll-behavior-y: contain; }
+.app-modal-custom [role="dialog"]:where(:not(#sidebar)) > :is(h2,h3) { position: sticky; top: 0; z-index: 3; background: #fff; }
+.app-modal-custom [role="dialog"]:where(:not(#sidebar)) > form > :last-child:is([class*="justify-end"],.modal-footer),
+.app-modal-custom [role="dialog"]:where(:not(#sidebar)) > :last-child:is([class*="justify-end"],button) {
   position: sticky; bottom: 0; z-index: 3; background-color: #fff;
 }
 .modal-container:not(:has(> .modal-body)) { max-height: min(90dvh, calc(100dvh - 24px)); overflow-y: auto; }
@@ -226,7 +227,7 @@
 
 /* RADISTER density: 12px content, 32px controls, bounded forms and wide tables.
    Keep this shared by portals as well as dashboard-owned dialogs. */
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) {
   --modal-font-size: 12px;
   box-sizing: border-box;
   font-size: var(--modal-font-size);
@@ -248,40 +249,40 @@
   max-width: min(1080px, calc(100vw - 24px)) !important;
 }
 .master-data-dialog .md-dialog-shell { max-height: min(calc(85dvh - 2px), calc(100dvh - 26px)); }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(p,li,dt,dd,td,th,input,select,textarea,button,summary,.text-sm,.text-base,.text-lg,.text-xl,.text-2xl,.modal-body span:not(.icon-mask):not(.simatsama-fa-glyph)):not(label) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(p,li,dt,dd,td,th,input,select,textarea,button,summary,.text-sm,.text-base,.text-lg,.text-xl,.text-2xl,.modal-body span:not(.icon-mask):not(.simatsama-fa-glyph)):not(label) {
   font-size: var(--modal-font-size) !important;
   line-height: 1.5;
 }
 /* Label lebih kecil dari nilai input; token juga berlaku pada portal. */
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) label:not(.sr-only) { font-size: var(--font-size-label) !important; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(small,.text-xs,.modal-help,.ms-helper) { font-size: 11px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(h1,h2,h3,h4) { font-size: 14px !important; line-height: 1.4; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header,header.bg-gradient-to-r) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) label:not(.sr-only) { font-size: var(--font-size-label) !important; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(small,.text-xs,.modal-help,.ms-helper) { font-size: 11px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(h1,h2,h3,h4) { font-size: 14px !important; line-height: 1.4; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header,header.bg-gradient-to-r) {
   padding: 10px 16px !important; gap: 8px;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header,header.bg-gradient-to-r) :is(h1,h2,h3) { font-size: 14px !important; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.modal-body,.md-dialog-body,.tutorial-modal-body) { padding: 12px 16px; gap: 10px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.modal-footer,.md-dialog-footer,.tutorial-modal-footer) { padding: 10px 16px; gap: 8px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),select) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header,header.bg-gradient-to-r) :is(h1,h2,h3) { font-size: 14px !important; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.modal-body,.md-dialog-body,.tutorial-modal-body) { padding: 12px 16px; gap: 10px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.modal-footer,.md-dialog-footer,.tutorial-modal-footer) { padding: 10px 16px; gap: 8px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),select) {
   box-sizing: border-box; height: 32px; min-height: 32px; padding: 5px 10px;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) textarea { box-sizing: border-box; min-height: 64px; padding: 7px 10px; resize: vertical; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.btn,.btn-save,.btn-submit,.btn-cancel,.ms-button,.mk-primary,.md-secondary,.app-modal-confirm,.app-modal-cancel,.app-modal-dismiss) {
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) textarea { box-sizing: border-box; min-height: 64px; padding: 7px 10px; resize: vertical; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.btn,.btn-save,.btn-submit,.btn-cancel,.ms-button,.mk-primary,.md-secondary,.app-modal-confirm,.app-modal-cancel,.app-modal-dismiss) {
   min-height: 32px; padding: 6px 12px !important;
 }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) .icon-mask { width: 16px !important; height: 16px !important; flex-shrink: 0; vertical-align: middle; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.modal-close,.modal-close-btn,.md-close) { width: 32px; height: 32px; min-height: 32px; padding: 0 !important; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.space-y-4,.space-y-5,.space-y-6) > :not([hidden]) ~ :not([hidden]) { margin-top: 12px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.gap-4,.gap-5,.gap-6,.ms-form-grid) { gap: 12px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.p-5,.p-6,.p-7,.p-8) { padding: 16px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.px-5,.px-6,.px-8) { padding-left: 16px; padding-right: 16px; }
-:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.py-4,.py-5,.py-6) { padding-top: 12px; padding-bottom: 12px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) .icon-mask { width: 16px !important; height: 16px !important; flex-shrink: 0; vertical-align: middle; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.modal-close,.modal-close-btn,.md-close) { width: 32px; height: 32px; min-height: 32px; padding: 0 !important; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.space-y-4,.space-y-5,.space-y-6) > :not([hidden]) ~ :not([hidden]) { margin-top: 12px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.gap-4,.gap-5,.gap-6,.ms-form-grid) { gap: 12px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.p-5,.p-6,.p-7,.p-8) { padding: 16px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.px-5,.px-6,.px-8) { padding-left: 16px; padding-right: 16px; }
+:is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.py-4,.py-5,.py-6) { padding-top: 12px; padding-bottom: 12px; }
 .app-modal-panel.app-modal-notice { max-width: min(384px, calc(100vw - 24px)) !important; padding: 20px; }
 /* The custom wrapper must accommodate wide child dialogs without clipping. */
-.app-modal-custom > [role="dialog"] { max-width: 100%; }
+.app-modal-custom > [role="dialog"]:where(:not(#sidebar)) { max-width: 100%; }
 @media (max-width: 480px) {
-  :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.modal-body,.md-dialog-body,.tutorial-modal-body) { padding-inline: 12px; }
-  :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header) { padding-inline: 12px !important; }
+  :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.modal-body,.md-dialog-body,.tutorial-modal-body) { padding-inline: 12px; }
+  :is(.app-modal-panel,.master-data-dialog,.modal-box,.custom-modal-content,.modal-container,.tutorial-modal-content,[role="dialog"]:where(:not(#sidebar))) :is(.app-modal-heading,.md-dialog-heading,.modal-header,.tutorial-modal-header) { padding-inline: 12px !important; }
 }
 
 /* Preserve the intended size tiers instead of expanding every full-width card. */

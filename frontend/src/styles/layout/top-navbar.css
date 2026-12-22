@@ -113,7 +113,8 @@
   background: #f3f6f8;
 }
 
-.top-navbar-settings .icon-mask {
+.top-navbar-settings .icon-mask,
+.top-navbar-search-toggle .icon-mask {
   width: 21px;
   height: 21px;
   color: #075443;
@@ -339,4 +340,25 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+}
+.top-navbar-mobile-brand,.top-navbar-search-toggle { display:none; }
+.navbar-search-dialog { width:min(520px,100%); }
+.navbar-search-dialog-input { display:flex; align-items:center; gap:8px; height:42px; padding:0 12px; border:1px solid #dce8e3; border-radius:var(--radius-input); color:#587084; }
+.navbar-search-dialog-input > .ui-clearable { height:100%; }
+.navbar-search-dialog-input input { width:100%; min-width:0; height:100%; padding:0; border:0; background:none; color:#183040; font:inherit; }
+.navbar-search-dialog ul { margin:12px 0 0; padding:0; list-style:none; }
+.navbar-search-dialog li a { display:block; padding:12px; border-radius:var(--radius-menu); color:#183040; text-decoration:none; }
+.navbar-search-dialog li a:hover,.navbar-search-dialog li a:focus-visible { background:#e7f5ed; color:#075443; }
+@media(max-width:640px) {
+ .dashboard-top-navbar { padding-inline:8px; }
+ .top-navbar-start { min-width:0; gap:4px; }
+ .top-navbar-mobile-brand { display:block; width:clamp(104px,33vw,140px); }
+ .top-navbar-mobile-brand img { width:100%; height:auto; }
+ .top-navbar-search { display:none; }
+ .top-navbar-search-toggle { display:grid; place-items:center; flex:0 0 34px; width:34px; height:36px; margin-left:auto; border:0; border-radius:var(--radius-menu); background:none; color:#075443; cursor:pointer; }
+ .top-navbar-toggle { width:34px; }
+ .top-navbar-end { gap:2px; }
+ .top-navbar-settings { width:32px; }
+ .top-navbar-account-button { padding:4px; }
+ .top-navbar-account-button > .top-navbar-chevron { display:none; }
 }

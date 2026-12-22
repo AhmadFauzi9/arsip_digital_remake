@@ -1,5 +1,5 @@
 /* Account pages only. Card layout follows RADISTER Profil; header uses Ijazah. */
-.account-page { color:#183040; min-width:0; }
+.account-page { container:account-page / inline-size; color:#183040; min-width:0; }
 .account-page *, .account-page *::before, .account-page *::after { box-sizing:border-box; }
 .account-page p { margin:0; font-size:12px; line-height:1.6; }
 
@@ -115,7 +115,7 @@
 @media(min-width:768px) {
  .account-form-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
-@media(min-width:1024px) {
+@container account-page (min-width:900px) {
  .account-profile-grid { grid-template-columns:minmax(240px,320px) minmax(0,1fr); gap:24px; }
 }
 @media(max-width:900px) {

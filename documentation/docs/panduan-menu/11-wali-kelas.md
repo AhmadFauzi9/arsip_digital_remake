@@ -36,6 +36,16 @@ kolom untuk membaca penjelasannya. Jumlah siswa belum ikut dalam ekspor Excel.
 
 ## Memilih tahun dan mencari kelas
 
+Pada layar yang menyempit, lebar filter dan pencarian ikut menyesuaikan.
+Toolbar berubah menjadi tombol titik tiga (kebab) saat ruang kartu terbatas.
+Tekan tombol tersebut untuk membuka aksi yang sama, dengan label ringkas
+seperti **Impor Excel** dan **Ekspor Excel**. Pada ponsel, tekan ikon **Filter**
+untuk membuka pilihan jumlah baris, urutan, tingkat, bagian dan tahun. Pilihan
+langsung diterapkan; tutup lewat silang, tombol filter, Escape atau klik luar.
+Pada ponsel, pencarian sejajar di antara ikon filter dan menu kebab. Area filter
+tidak perlu digeser ke samping. Tabel yang memiliki banyak kolom tetap dapat
+digeser di dalam kartu untuk melihat kolom di sebelah kanan.
+
 1. Tahun aktif dipilih ketika halaman dibuka. Gunakan pilihan tahun untuk
    meninjau tahun lain tanpa mengganti tahun aktif aplikasi.
 2. Filter mengikuti SI-MATSAMA: jumlah baris **10/25/50/100**, **Urutkan**
@@ -56,6 +66,11 @@ penugasan dibuka melalui Edit dalam dropdown Aksi setiap kelas.
 Arahkan pointer atau fokuskan tombol untuk membaca tooltip.
 
 1. **Edit Terpilih**: centang kelas, lalu ubah wali masing-masing pada modal.
+   Tiap baris hanya berisi kelas dan pilihan guru; NIP/NIY maupun nomor HP
+   tidak ditampilkan agar form lebih ringkas.
+   Daftar memakai satu panel dengan judul kolom Kelas/Wali Kelas, pemisah tipis,
+   badge kelas serta pilihan guru yang memenuhi sisa lebar. Tahun dan jumlah
+   kelas terpilih tampil di atas daftar.
    Pilihan Tanpa wali melepas penugasan. Satu guru tidak boleh dipakai dua kali.
 
 2. **Impor Excel**: unduh template, pilih file .xlsx dan periksa pratinjau.

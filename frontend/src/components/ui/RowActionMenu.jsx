@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Icon from "./Icon";
 import "@/styles/components/row-action-menu.css";
 
-export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-vertical", disabled = false }) {
+export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-vertical", disabled = false, menuWidth = 144, iconSource }) {
   const [position, setPosition] = useState(null);
   const trigger = useRef(null), panel = useRef(null);
   const menuId = useId();
@@ -26,7 +26,7 @@ export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-ve
   function toggle() {
     if (position) { setPosition(null); return; }
     const rect = trigger.current.getBoundingClientRect();
-    const width = Math.min(144, window.innerWidth - 24);
+    const width = Math.min(menuWidth, window.innerWidth - 24);
     const height = Math.min(items.length * 34 + 12, window.innerHeight - 24);
     setPosition({ width, left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: Math.max(12, rect.bottom + height + 8 > window.innerHeight ? rect.top - height - 6 : rect.bottom + 6) });
   }
@@ -42,7 +42,7 @@ export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-ve
         buttons[event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length]?.focus();
       }
     }}>
-      {items.map(item => <button key={item.label} role="menuitem" type="button" className={item.danger ? "is-danger" : ""} disabled={item.disabled} onClick={() => { setPosition(null); trigger.current?.focus(); item.onSelect(); }}><Icon name={item.icon} /><span>{item.label}</span></button>)}
+      {items.map(item => <button key={item.label} role="menuitem" type="button" className={item.danger ? "is-danger" : ""} disabled={item.disabled} onClick={() => { setPosition(null); trigger.current?.focus(); item.onSelect(); }}><Icon name={item.icon} source={iconSource} /><span>{item.label}</span></button>)}
     </div>, document.body)}
   </>;
 }

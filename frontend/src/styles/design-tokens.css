@@ -2,6 +2,7 @@
 :root {
   --page-heading-gap: 20px; /* Jarak header halaman ke container pertama */
   --font-size-label: 11px; /* Label input pada halaman dan modal */
+  --font-size-filter: 12px; /* Teks kontrol dan opsi filter tabel */
   --label-gap: 4px; /* Jarak vertikal label ke input */
   --label-inset: 6px; /* Jarak kiri teks label, tanpa menggeser kontrol */
   --select-arrow-inset: 12px; /* Jarak panah dropdown dari sisi kanan */

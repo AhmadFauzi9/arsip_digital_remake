@@ -123,9 +123,26 @@
 @media (max-width: 640px) {
   .overview-berkas .overview-donut-layout { gap: 12px; }
   .overview-berkas .overview-legend { gap: 10px; }
+  .overview-raport-row { grid-template-columns:124px minmax(0,1fr); }
+  .overview-raport .overview-raport-label { font-size:10px; }
+  .overview-welcome-art { inset:0; }
+  .overview-welcome-copy { background:linear-gradient(90deg,#075443ed,#0b8b57b3); }
 }
 
 .overview-berkas .overview-legend li { display: flex; align-items: center; }
+.dashboard-overview { container:overview / inline-size; }
+@container overview (max-width:1000px) {
+ .overview-chart-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .overview-chart-grid > :last-child { grid-column:1/-1; }
+}
+@container overview (max-width:660px) {
+ .overview-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .overview-chart-grid { grid-template-columns:minmax(0,1fr); }
+ .overview-chart-grid > :last-child { grid-column:auto; }
+}
+@media(max-width:400px) {
+ .overview-stat-value.is-year { font-size:clamp(16px,5.5vw,22px); white-space:nowrap; }
+}
 .overview-berkas .overview-legend b { margin-left: 3px; white-space: nowrap; }
 
 .overview-raport-separator { color: #718298; }

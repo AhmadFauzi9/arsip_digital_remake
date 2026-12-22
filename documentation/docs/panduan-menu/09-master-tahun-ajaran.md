@@ -8,15 +8,16 @@ sidebar_position: 9
 Buka ikon pengaturan navbar → **Master Tahun Ajaran**, atau cari `master tahun`.
 Halaman berada di `/settings/master/tahun`.
 
-Susunan mengikuti SI-MATSAMA: kartu Tahun Pelajaran Aktif di kiri, lalu form
-tambah dan tabel di kanan. Pada ponsel, kartu aktif berada di atas form/tabel.
+Susunan mengikuti SI-MATSAMA: kartu Tahun Pelajaran Aktif di kiri, lalu tabel
+di kanan. Tambah Tahun Ajaran berada di kanan header dan membuka modal.
+Pada ponsel, kartu aktif berada di atas tabel dan tombol tambah berupa ikon plus.
 Data awal 2024/2025 sampai 2027/2028; tahun aktif awal 2026/2027.
 
 ## Menambah dan mengedit
 
-1. Isi **Tahun Mulai** langsung pada form di atas tabel, misalnya `2028`.
+1. Klik **Tambah Tahun Ajaran** di header, lalu isi **Tahun Mulai**, misalnya `2028`.
 2. Format Tahun Ajaran dihitung otomatis menjadi `2028/2029`.
-3. Klik **Tambah**. Tahun mulai harus empat angka antara 2000–2199, tanpa
+3. Klik **Simpan**. Tahun mulai harus empat angka antara 2000–2199, tanpa
    duplikat. Tahun baru berstatus **Tidak aktif**.
 4. Klik ikon **Edit** pada kolom Aksi. Isian tahun mulai muncul langsung di tabel;
    ubah misalnya menjadi `2029`, lalu klik **Simpan** untuk menjadi `2029/2030`.

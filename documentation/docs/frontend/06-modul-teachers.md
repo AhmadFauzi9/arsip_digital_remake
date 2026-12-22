@@ -294,7 +294,8 @@ Filter mengikuti SI-MATSAMA (baris, urutan, tingkat, bagian, tahun, pencarian);
 filter status/ringkasan lama dilepas. Tabel digulir lokal pada ponsel.
 Toolbar, aksi massal dan Excel dijelaskan di [toolbar bersama](11-toolbar-bersama.md).
 
-Toolbar Data Guru kini hanya Tambah/Edit/Impor/Ekspor/Hapus. Pintasan Penugasan
+Tambah Guru berada di header melalui PageAddButton. Toolbar tabel memakai
+Edit/Impor/Ekspor/Hapus melalui DataToolbar/ActionToolbar bersama. Pintasan Penugasan
 Wali Kelas dihapus; pengelolaan penugasan dilakukan melalui halaman Wali Kelas.
 Informasi penugasan pada detail guru tetap dibaca dari provider bersama.
 

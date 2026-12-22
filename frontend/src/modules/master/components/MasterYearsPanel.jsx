@@ -15,11 +15,6 @@ export default function MasterYearsPanel({ state }) {
     </aside>
     <div className="master-year-main">
       <header className="master-settings-section-heading"><div><h2>Master Tahun Ajaran</h2><p>Daftar tahun ajaran berlaku untuk semua modul.</p></div></header>
-      <form className="master-settings-add-form master-year-add" aria-label="Tambah Tahun Ajaran" onSubmit={state.add}>
-        <label>Tahun Mulai<ClearableInput aria-label="Tahun mulai" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required value={state.createDraft.start} onValueChange={value => state.changeCreate("start", value)} placeholder="Contoh: 2026" /></label>
-        <div><span>Format Tahun Ajaran</span><p aria-live="polite">{/^\d{4}$/.test(state.createDraft.start) ? `${Number(state.createDraft.start)}/${Number(state.createDraft.start) + 1}` : "YYYY-YYYY"}</p></div>
-        <button type="submit" className="master-settings-primary">Tambah</button>
-      </form>
       <p className="master-settings-help">Tahun baru tidak otomatis aktif. Aktivasi tidak memindahkan siswa atau mengubah histori.</p>
       <div className="master-settings-table-wrap">
         <div className="master-settings-table-caption"><h3>Daftar Tahun Ajaran</h3><span>{state.sortedRows.length} Data</span></div>

@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShell } from "./ShellProvider";
 import { buildSidebarNavigation } from "../models/navigation";
+import { lockBodyScroll } from "@/utils/scrollLock";
 
 export default function useSidebarController() {
   const pathname = usePathname();
-  const { isCollapsed, toggleSidebar, hydrated, user, role, loading, hasPermission, showPreview } = useShell();
-  const [isMobile, setIsMobile] = useState(false);
+  const { isCollapsed, isMobile, toggleSidebar, closeSidebar, hydrated, user, role, loading, hasPermission, showPreview } = useShell();
   const [transitionsReady, setTransitionsReady] = useState(false);
   const [tooltip, setTooltip] = useState(null);
   const sidebarRef = useRef(null);
@@ -20,11 +20,20 @@ export default function useSidebarController() {
   useEffect(() => { setOpenMenu(activeGroup || null); }, [pathname, activeGroup]);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+    if (!isMobile || isCollapsed) return;
+    const previous = document.activeElement;
+    const unlock = lockBodyScroll();
+    const controls = () => [...sidebarRef.current.querySelectorAll('a[href],button:not(:disabled),[tabindex="0"]')].filter(el => el.getClientRects().length && !el.closest('[inert]'));
+    controls()[0]?.focus();
+    const trap = event => {
+      if (event.key !== "Tab") return;
+      const items = controls(), first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { unlock(); document.removeEventListener("keydown", trap); if (previous?.isConnected) previous.focus(); };
+  }, [isMobile, isCollapsed]);
   useEffect(() => {
     if (!hydrated) return;
     const frame = requestAnimationFrame(() => setTransitionsReady(true));
@@ -41,8 +50,8 @@ export default function useSidebarController() {
       if (event.key !== "Escape") return;
       dismiss();
       setFlyout(null);
-      setOpenMenu(null);
-      if (isMobile && !isCollapsed) toggleSidebar();
+      if (!isMobile) setOpenMenu(null);
+      if (isMobile && !isCollapsed) closeSidebar();
     };
     window.addEventListener("resize", dismiss);
     window.addEventListener("scroll", dismiss, true);
@@ -52,7 +61,7 @@ export default function useSidebarController() {
       window.removeEventListener("scroll", dismiss, true);
       document.removeEventListener("keydown", escape);
     };
-  }, [isMobile, isCollapsed, toggleSidebar]);
+  }, [isMobile, isCollapsed, closeSidebar]);
 
   const dismissTooltip = () => { tooltipAnchor.current = null; setTooltip(null); };
   const showTooltip = (event, text) => {
@@ -95,7 +104,7 @@ export default function useSidebarController() {
   const navigate = () => {
     dismissTooltip();
     setFlyout(null);
-    if (isMobile && !isCollapsed) toggleSidebar();
+    if (isMobile && !isCollapsed) closeSidebar();
   };
   const handleNavigation = (event, item) => {
     navigate();

@@ -13,4 +13,5 @@
 .data-primary,.ui-form-dialog .data-primary { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 14px; border:1px solid transparent; border-radius:var(--radius-control); background:#075443; color:#fff; font-size:12px; font-weight:600; }
 .data-primary:hover,.ui-form-dialog .data-primary:hover { background:#0b7754; }
 .ui-form-dialog button:focus-visible { outline:2px solid #0b8b57; outline-offset:2px; }
-@media(max-width:480px) { .ui-form-dialog > header { padding:14px 16px; } .ui-form-dialog-body { padding:16px; } .ui-form-dialog-footer { padding:14px 16px; } }
+@media(max-width:480px) { .ui-form-dialog-overlay { padding:10px; }.ui-form-dialog { max-height:calc(100dvh - 20px); }.ui-form-dialog > header { padding:14px 16px; } .ui-form-dialog-body { padding:16px; } .ui-form-dialog-footer { padding:12px 16px max(12px,env(safe-area-inset-bottom)); } }
+@media(max-height:480px) { .ui-form-dialog-overlay { padding:8px; }.ui-form-dialog { max-height:calc(100dvh - 16px); }.ui-form-dialog > header,.ui-form-dialog-footer { padding-block:10px; } }

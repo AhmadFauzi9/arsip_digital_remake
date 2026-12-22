@@ -1,6 +1,7 @@
 "use client";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import ActionToolbar from "@/components/ui/ActionToolbar";
+import FilterSelect from "@/components/ui/FilterSelect";
+import DataToolbar from "@/components/ui/DataToolbar";
 import RowActionMenu from "@/components/ui/RowActionMenu";
 import AssignmentHistoryDetail from "../components/AssignmentHistoryDetail";
 import AssignmentCarryForwardDialog from "../components/AssignmentCarryForwardDialog";
@@ -19,12 +20,12 @@ export default function TeacherAssignmentHistoryView() {
   return <section className="master-data-page">
     <header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon name="clock-rotate-left" /></span><div><div className="page-heading-title-row"><h1>Riwayat Penugasan</h1><span className="page-heading-category">Master Data</span><InfoHint label="Informasi riwayat penugasan" title="Penugasan guru per tahun"><p>Menampilkan penugasan wali kelas dan jabatan/koordinator per tahun dari data yang tersedia. Satu baris mewakili satu guru pada satu tahun.</p><p>Tersedia contoh dummy 2024/2025 dan 2025/2026 yang terhubung dengan menu Wali Kelas dan Koordinator. Tahun aktif awal tetap tanpa penugasan.</p><p>Pilih guru dari satu tahun, lalu Salin ke Tahun Aktif untuk melanjutkan sebagian atau seluruh penugasannya. Konflik diperiksa di pratinjau.</p><p>Data mengikuti perubahan pada menu Wali Kelas dan Koordinator; ini bukan catatan setiap pengeditan. Guru yang dihapus atau penugasan yang dilepas tidak lagi muncul. Data masih sementara di memori frontend.</p></InfoHint></div><Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Riwayat Penugasan" }]} /></div></header>
     <section className="data-card" aria-label="Riwayat penugasan guru">
-      <div className="data-toolbar"><div className="data-filters assignment-history-filters">
+      <DataToolbar label="Toolbar riwayat penugasan" search={<label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput type="search" aria-label="Cari riwayat penugasan" placeholder="Cari guru, kelas, atau jabatan..." value={state.query} onValueChange={state.setQuery} /></label>} actions={[{ id: "export", icon: "file-excel", onClick: state.exportHistory }, { id: "copy", label: "Salin ke Tahun Aktif", icon: "copy", tone: "assignment", onClick: state.openCopy }]}>
         <PageSizeSelect value={state.pageSize} sizes={TEACHER_PAGE_SIZES} includeAll onChange={state.setPageSize} />
-        <select aria-label="Tahun riwayat penugasan" value={state.year} onChange={event => state.setYear(event.target.value)}><option value="">Semua tahun ajaran</option>{state.years.map(year => <option key={year.id} value={year.name}>{year.name}</option>)}</select>
-        <label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput type="search" aria-label="Cari riwayat penugasan" placeholder="Cari guru, kelas, atau jabatan..." value={state.query} onValueChange={state.setQuery} /></label>
+        <FilterSelect className="data-filter-year" aria-label="Tahun riwayat penugasan" value={state.year} onChange={event => state.setYear(event.target.value)}><option value="">Semua tahun ajaran</option>{state.years.map(year => <option key={year.id} value={year.name}>{year.name}</option>)}</FilterSelect>
+
         {(state.query || state.year) && <button type="button" className="data-reset" onClick={state.reset}>Reset</button>}
-      </div><ActionToolbar label="Toolbar riwayat penugasan" actions={[{ id: "export", label: "Ekspor Riwayat Penugasan", tooltip: "Ekspor hasil filter", icon: "file-excel", onClick: state.exportHistory }, { id: "copy", label: "Salin ke Tahun Aktif", icon: "copy", tone: "assignment", onClick: state.openCopy }]} /></div>
+      </DataToolbar>
       {state.selectedCount > 0 && <div className="assignment-history-selection"><span>{state.selectedCount} guru/tahun dipilih</span>{!state.allFilteredSelected && <button type="button" onClick={state.selectFiltered}>Pilih semua {state.total} hasil filter</button>}<button type="button" onClick={state.clearSelection}>Batalkan pilihan</button></div>}
       <div className="data-table-scroll" role="region" aria-label="Tabel riwayat penugasan" tabIndex={0}><table className="data-table assignment-history-table">
         <colgroup><col className="history-col-check" /><col className="history-col-number" /><col className="history-col-year" /><col className="history-col-teacher" /><col className="history-col-niy" /><col className="history-col-class" /><col /><col className="history-col-action" /></colgroup>

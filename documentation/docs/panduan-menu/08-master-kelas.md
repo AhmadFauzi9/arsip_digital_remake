@@ -8,18 +8,19 @@ sidebar_position: 8
 Buka ikon pengaturan navbar → **Master Kelas**, atau cari `master kelas` pada
 navbar. Alamat halaman adalah `/settings/master/kelas`.
 
-Layout mengadopsi SI-MATSAMA dengan form tambah langsung dan tiga tabel
+Layout mengadopsi SI-MATSAMA dengan tombol tambah di kanan header dan tiga tabel
 terpisah untuk tingkat 7, 8, 9. Pada ponsel, tabel tersusun ke bawah. Daftar kelas
 berlaku lintas tahun; data awal berisi VII A/B, VIII A/B dan IX A/B.
 
 ## Menambah kelas
 
-Form tambah memiliki background abu-abu muda dan garis abu-abu yang sama
-dengan form Master Tahun Ajaran, dengan padding tetap pada ponsel.
+Klik **Tambah Kelas** di kanan header (ikon plus pada ponsel) untuk membuka
+modal. Isian memiliki background abu-abu muda dan garis abu-abu yang sama
+dengan form Master Tahun Ajaran.
 
-1. Pada form tambah di atas tabel, pilih **Tingkat**, misalnya `7`.
+1. Pada modal tambah, pilih **Tingkat**, misalnya `7`.
 2. Pilih **Bagian**, misalnya `C`. Pratinjau menampilkan `VII C`.
-3. Klik **Tambah**. Kelas langsung masuk ke tabel tingkat yang sesuai.
+3. Klik **Simpan**. Kelas langsung masuk ke tabel tingkat yang sesuai.
 4. Kelas baru tersedia di modal penugasan wali kelas pada Data Guru, dan jumlah
    kelas pada dashboard ikut berubah.
 

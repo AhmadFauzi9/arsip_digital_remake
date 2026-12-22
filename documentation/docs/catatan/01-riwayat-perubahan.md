@@ -3,6 +3,153 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## 22 Desember 2026 - Layout edit penugasan dipadatkan
+
+Modal edit massal wali dibatasi 560px. Deretan kartu terpisah diganti satu panel
+berpemisah tipis, judul kolom Kelas/Wali Kelas dan badge kelas. Dropdown guru
+mengisi seluruh sisa lebar. Badge tahun serta jumlah kelas merapikan konteks
+di atas daftar. Validasi dan alur simpan tetap sama.
+
+## 22 Desember 2026 - Modal edit penugasan lebih ringkas
+
+Baris Edit Penugasan Terpilih hanya menampilkan kelas dan pilihan guru.
+Kolom informasi di kanan (nomor HP pada tampilan sebelumnya) dihapus dan
+pilihan guru diperlebar. NIP/NIY juga tidak ditampilkan pada modal massal ini.
+Data identitas guru dan detail penugasan tunggal tetap memakai sumber yang sama.
+
+## 22 Desember 2026 - Dropdown toolbar lebih ringkas
+
+Lebar menu kebab toolbar diperkecil dari 196px menjadi 164px agar ruang kosong
+di samping label berkurang. Ukuran teks, ikon, jarak baris dan urutan aksi tetap.
+
+## 22 Desember 2026 - Dua filter ponsel berdampingan
+
+Panel dengan maksimal dua kontrol menampilkan jumlah baris di kiri dan filter
+berikutnya di kanan, termasuk tahun pada Riwayat Penugasan. Kolom kiri 68px
+dan kolom kanan fleksibel. Reset tetap pada baris terpisah; panel dengan banyak
+filter mempertahankan susunannya. Aturan berasal dari DataToolbar bersama.
+
+## 22 Desember 2026 - Pencarian tablet mengikuti ruang filter
+
+DataToolbar mengukur lebar filter dan aksi untuk menentukan posisi pencarian.
+Jika masih cukup ruang, pencarian sejajar dengan filter; jika filter padat,
+pencarian turun ke baris kedua selebar kartu. Pengukuran bersama mengikuti
+resize/sidebar serta perubahan filter tanpa konfigurasi khusus tiap menu.
+Ponsel tetap menampilkan pencarian di antara ikon filter dan kebab.
+
+Verifikasi browser pada empat menu dan enam lebar 390–1440px: pencarian tablet
+sejajar saat cukup, filter padat turun baris, lebar pencarian minimal 180px
+di mode tablet/desktop, dan toolbar tidak melampaui container. Lint berhasil.
+
+## 22 Desember 2026 - Proporsi toolbar, popover dan navigasi ponsel
+
+Pencarian ditempatkan satu baris di antara ikon filter dan kebab pada kartu
+sampai 600px. Panel filter dibatasi 280px dan menu toolbar 196px agar ringkas
+serta tetap di dalam viewport. Logo navbar ponsel diperbesar menjadi 104–140px.
+Sidebar khusus ponsel sampai 640px dipersempit dari 280px menjadi 256px;
+tablet dan sidebar desktop mempertahankan ukuran sebelumnya.
+
+Verifikasi browser: 28 kombinasi empat menu/lebar 320–1024px memastikan
+filter/pencarian/kebab sejajar, kedua popover muat di viewport dan halaman tidak
+melebar. Lebar sidebar ponsel/tablet dan logo navbar juga diperiksa. Lint berhasil.
+
+## 22 Desember 2026 - Animasi tutup sidebar ponsel/tablet
+
+Visibility drawer disembunyikan setelah animasi geser 200ms, bukan langsung.
+Sidebar ponsel tidak lagi menyusut menjadi mode collapsed desktop saat ditutup,
+sehingga logo/teks tetap utuh selama bergeser. Backdrop memudar dengan transisi
+yang sama dan tidak menerima interaksi saat tertutup. Reduced motion tetap dihormati.
+
+Verifikasi browser pada 390px dan 768px: lebar sidebar tetap, posisi pertengahan
+animasi masih terlihat, backdrop memudar, dan keadaan akhir tersembunyi dengan
+interaksi konten kembali normal. Mode reduced motion langsung menutup tanpa
+animasi. Lint dan build dokumentasi berhasil.
+
+## 22 Desember 2026 - Opsi filter ponsel/tablet mengikuti font aplikasi
+
+Filter tabel memakai FilterSelect bersama pada layar sampai 1024px. Daftar opsi
+memakai Rubik 12px normal dan palet hijau aplikasi, menggantikan popup sistem
+yang bisa terlihat lebih besar. PageSizeSelect atas/footer memakai komponen
+yang sama. Seleksi, keyboard, Escape, klik luar dan posisi daftar ditangani
+bersama; desktop lebih lebar tetap select native. Form biodata tidak diubah.
+
+Pemeriksaan browser: 65 dropdown pada Data Guru, Wali Kelas, Koordinator dan
+Riwayat Penugasan di ukuran ponsel/tablet/mendatar. Panah terlihat, opsi tetap
+di dalam viewport, Home/End/Enter berfungsi, dan pengguliran opsi tetap lokal.
+Pemilihan mouse, Escape bertingkat, ukuran font 12px normal, sinkronisasi jumlah
+baris atas/bawah dan kembalinya select native desktop juga diperiksa.
+
+## 22 Desember 2026 - Ukuran ikon pencarian navbar
+
+Ikon kaca pembesar navbar disamakan menjadi 21px dengan ikon notifikasi dan
+pengaturan, memakai satu aturan CSS bersama tanpa override ukuran ponsel.
+
+## 22 Desember 2026 - Tipografi dan susunan panel filter
+
+Font kontrol/option filter diseragamkan melalui token --font-size-filter 12px
+dengan ketebalan normal. Panel dirapikan dengan tinggi kontrol 38px dan jarak
+10px; status Koordinator serta tahun memenuhi satu baris, tanpa menyisakan
+kolom kosong atau memotong teks Semua Penugasan. Aturan tampilan tetap bersama.
+
+## 22 Desember 2026 - Pencarian ponsel, panel filter dan tambah di header
+
+Navbar ponsel memakai logo dan ikon kaca pembesar yang membuka modal pencarian
+halaman. DataToolbar bersama menampilkan ikon/panel filter pada ruang sangat
+sempit, dengan pencarian tabel selebar kartu pada baris kedua. Pilihan filter
+langsung diterapkan tanpa duplikasi state; panel dapat ditutup dan menyesuaikan
+ruang viewport. Label toolbar dipersingkat terpusat menjadi Impor Excel,
+Ekspor Excel, Edit Terpilih dan Hapus Terpilih.
+
+Tambah Guru/Koordinator/Kelas/Tahun Ajaran dipindah ke kanan header memakai
+PageAddButton bersama, berupa ikon plus pada ponsel. Tambah master kini melalui
+modal dengan controller/validasi yang sama. Aksi per baris master tetap ikon
+langsung. Perubahan hanya frontend; data masih sementara di memori.
+
+Pemeriksaan browser mencakup 110 kombinasi halaman/viewport (320–1920px dan
+mendatar), navigasi pencarian modal/desktop, pemilihan/penutupan filter,
+sinkronisasi jumlah baris, label kebab ringkas, pembuatan master lewat modal dan
+validasi duplikat/Batal tanpa perubahan. Tidak ada halaman melebar atau kontrol
+navbar/header/filter melewati viewport. Perangkat fisik belum diuji langsung.
+Lint/build frontend dan build Docusaurus berhasil.
+
+## 22 Desember 2026 - Filter tanpa geser, toolbar kebab dan drawer ponsel
+
+Menggantikan pendekatan filter bergeser: kontrol dipadatkan dan berubah menjadi
+grid pada kartu sempit, tanpa scroll horizontal. Toolbar memakai menu kebab
+saat ruang terbatas, dengan urutan dan fungsi aksi yang sama. Sidebar ponsel
+berada di atas navbar, memiliki tombol tutup, focus trap, inert dan scroll lock.
+Status drawer dipisah dari preferensi sidebar desktop agar resize aman.
+
+Kartu dashboard, profil, master data dan hak akses menyesuaikan lebar konten
+melalui container query. Judul dapat membungkus, modal menyesuaikan layar pendek
+dan safe area, grafik/banner dashboard diperbaiki pada ponsel. Tabel lebar tetap
+bergulir lokal; login desktop dan penugasan/backend tidak diubah.
+
+Verifikasi Chrome headless: 144 kombinasi halaman/viewport pada 12 halaman,
+ditambah 260 lebar bertahap pada empat menu data dengan pencarian aktif.
+Tidak ada halaman melebar, kontrol filter terpotong atau scroll horizontal
+filter. Urutan menu kebab sama dengan toolbar desktop; pencarian bertahan saat
+resize. Sebanyak 51 pemeriksaan modal pada ponsel/tablet/mendatar memastikan
+panel dan footer berada dalam viewport. Drawer diuji terhadap navbar, focus
+trap, inert, scroll lock, tombol tutup/backdrop/Escape/link dan pergantian ukuran.
+Lint/build frontend dan build Docusaurus berhasil.
+Menu yang belum dibuat tetap placeholder. Perangkat fisik/keyboard layar belum
+diuji langsung.
+
+## 22 Desember 2026 - Filter responsif satu baris (digantikan)
+
+Lebar filter dan pencarian menyusut saat layar mengecil, dengan batas lebar
+bersama untuk urutan, pilihan singkat, tahun, dan jumlah baris. Pencarian tidak
+lagi turun baris. Toolbar aksi tetap terlihat; pada ruang sangat sempit, area
+filter dapat digeser horizontal. Aturan terpusat pada master-data.css untuk
+Data Guru, Wali Kelas, Koordinator dan Riwayat Penugasan; override pembungkus
+baris dari CSS fitur dihapus.
+
+Verifikasi browser pada empat menu dan delapan lebar layar (390–1440px): filter
+tetap satu baris, toolbar berada di viewport, dan halaman tidak melebar. Pencarian
+serta tahun tetap tersimpan saat resize, termasuk saat sidebar terbuka. Lint
+frontend berhasil.
+
 ## 21 Desember 2026 - Perataan vertikal Riwayat Penugasan
 
 Isi seluruh sel tabel Riwayat Penugasan diratakan ke tengah secara vertikal.

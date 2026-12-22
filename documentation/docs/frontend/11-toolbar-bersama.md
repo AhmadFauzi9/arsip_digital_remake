@@ -9,17 +9,24 @@ Toolbar Data Guru menjadi acuan toolbar aksi pada aplikasi. Gunakan
 `frontend/src/components/ui/ActionToolbar.jsx` untuk menu baru maupun perubahan
 toolbar; jangan menyalin markup/CSS ke modul. Data Guru dan Wali Kelas sudah
 memakai komponen ini. Isi aksi mengikuti kebutuhan setiap menu, dengan urutan
-tetap **Tambah → Edit → Impor → Ekspor → aksi khusus → Hapus**.
+tetap **Edit → Impor → Ekspor → aksi khusus → Hapus**. Tombol tambah memakai
+PageAddButton bersama di kanan header halaman, terpisah dari toolbar tabel.
 
 Urutan diatur sekali melalui `ACTION_ORDER` pada ActionToolbar, memakai id
-`add`, `edit`, `delete`, `import`, `export`. Komponen mengurutkan salinan array;
+`edit`, `delete`, `import`, `export`. Komponen mengurutkan salinan array;
 array pemanggil tidak diubah. Aksi yang tidak tersedia dilewati. Aksi khusus
 diletakkan sebelum Hapus dengan urutan relatif sesuai konfigurasi menu. Jangan
 menambahkan tombol yang tidak diperlukan hanya untuk memenuhi urutan.
 
-Data Guru: Tambah, Edit, Impor, Ekspor, Hapus. Penugasan dikelola di menu Wali Kelas.
+Data Guru: Edit, Impor, Ekspor, Hapus. Penugasan dikelola di menu Wali Kelas.
 Wali Kelas: Edit, Impor, Ekspor, Hapus. Penugasan satu kelas memakai Edit di dropdown kolom Aksi.
-Tambah Guru kini berada di awal toolbar, menggantikan tombol di header.
+Tambah Guru/Koordinator/Kelas/Tahun Ajaran berada di header, dan menjadi ikon
+plus pada ponsel. Form Master Kelas/Tahun dibuka lewat MasterDialog; controller
+dan validasi tambah yang sama tetap digunakan.
+
+Label standar disediakan ACTION_LABELS pada ActionToolbar: Edit Terpilih,
+Impor Excel, Ekspor Excel dan Hapus Terpilih. Fitur cukup mengirim id, ikon dan
+callback; jangan menambahkan nama menu pada label aksi standar.
 
 Style tunggal berada di `styles/components/action-toolbar.css`: grup hijau
 gelap, tombol 30 × 30px, ikon Font Awesome solid 16px, jarak 3px, padding 4px.
@@ -40,19 +47,77 @@ validasi melalui useFeedback dan hentikan aksi. Fokus keyboard diberi outline
 hijau muda. Hover tetap memakai warna masing-masing aksi. Disabled hanya
 disediakan untuk kondisi proses yang memang perlu mencegah klik ganda.
 
+## Filter saat layar menyempit
+
+DataToolbar bersama menerima children filter, node search, label dan daftar
+actions. `styles/master-data.css` memadatkan lebar select dan pencarian tanpa
+gulir horizontal. Container `data-panel` mengikuti lebar kartu, termasuk
+perubahan akibat sidebar. Pada kartu sampai 820px, ActionToolbar
+menjadi menu kebab lewat RowActionMenu bersama, dengan urutan, label, status
+disabled dan callback yang sama. Menu memakai portal agar tidak terpotong kartu.
+Pada layar sampai 640px, toolbar juga selalu berbentuk kebab.
+
+Pada kartu lebih lebar dari 600px, DataToolbar mengukur lebar kontrol filter,
+toolbar aksi dan ruang pencarian minimal 180px melalui ResizeObserver. Pencarian
+tetap sejajar jika cukup, dan menjadi baris kedua selebar kartu jika tidak.
+Pengukuran mengikuti resize/sidebar serta perubahan kontrol, bukan jumlah
+filter yang ditentukan manual per menu. Pada kartu
+sampai 600px, filter disembunyikan di balik ikon dan search berada satu baris
+di antara ikon filter dan kebab (kolom 38px / fleksibel / 38px). Panel filter
+dibatasi 280px atau lebar kartu, sedangkan menu kebab 164px atau ruang viewport.
+Panel filter dibuka tanpa
+menggandakan field/state; pilihan langsung diterapkan dan tetap tersimpan ketika
+panel ditutup. Escape, klik luar, silang dan tombol pemicu menutup panel.
+Perubahan ukuran menutup panel; tinggi/arah panel dihitung dari ruang viewport.
+Panel memakai dua kolom untuk jumlah baris/urutan atau pilihan singkat. Status
+koordinator memakai data-filter-wide, sedangkan tahun memakai data-filter-year;
+keduanya memenuhi satu baris agar teks tidak terpotong. Tinggi kontrol panel
+38px, jarak 10px, dan font kontrol/option mengikuti --font-size-filter (12px)
+dengan ketebalan 400. Judul panel memakai ketebalan 500.
+Jika hanya ada satu atau dua kontrol filter, DataToolbar menandai compact-pair:
+jumlah baris di kiri (68px) dan pilihan berikutnya di kanan dengan sisa lebar,
+termasuk tahun riwayat. Reset tidak dihitung sebagai kontrol filter dan memakai
+baris tersendiri. Panel dengan banyak filter tetap mengikuti susunan sebelumnya.
+Desktop yang cukup lebar tetap memakai filter/pencarian satu baris.
+
+Filter memakai FilterSelect bersama. Sampai lebar layar 1024px, opsi dibuka
+dengan combobox/listbox khusus agar ukuran font dan warna mengikuti aplikasi,
+bukan popup bawaan sistem. Font opsi 12px Rubik normal; posisi/tinggi daftar
+mengikuti ruang viewport dan portal mencegah daftar terpotong panel filter.
+PageSizeSelect memakai komponen yang sama, termasuk pilihan jumlah baris footer.
+Di atas 1024px, FilterSelect memakai select native dengan value/handler yang sama.
+Ini komponen controlled untuk filter tabel, bukan pengganti input form umum.
+
+Keyboard mendukung Arrow Up/Down, Home/End, Enter/Spasi, pencarian awalan dan
+Escape/Tab. Escape pertama menutup opsi tanpa menutup panel filter; Escape
+berikutnya menutup panel. Klik opsi tidak dianggap klik luar oleh DataToolbar.
+Perubahan ukuran/scroll luar menutup daftar tanpa mengubah pilihan.
+Indikator panah tetap memakai token select bersama. Navigasi opsi menggulir
+daftar lokal saja, sehingga halaman/panel filter tidak ikut berpindah.
+
+Gunakan kelas bersama `data-filter-sort`, `data-filter-short`, dan
+`data-filter-year` untuk batas lebar jenis select, serta `ui-page-size-select`
+untuk jumlah baris. Jangan membuat aturan responsif/geser filter terpisah pada
+CSS fitur. Aturan dipakai Data Guru, Wali Kelas, Koordinator
+dan Riwayat Penugasan, termasuk pada ponsel.
+
+Rincian ukuran dan cakupan pemeriksaan ada pada
+[Responsivitas aplikasi](15-responsivitas.md).
+
 ## Pemakaian
 
 ```jsx
 <ActionToolbar label="Aksi wali kelas" actions={[
-  { id: "edit", label: "Edit Terpilih", icon: "pen-to-square",
+  { id: "edit", icon: "pen-to-square",
     onClick: () => state.openToolbarAction("bulk-edit") },
-  { id: "import", label: "Impor Excel Wali Kelas", tooltip: "Impor Excel",
+  { id: "import",
     icon: "upload", onClick: openImport },
 ]} />
 ```
 
-Setiap aksi memiliki `id` unik, `label`, `icon`, `onClick`; `tooltip` memakai
-label jika tidak diberikan. `tone` opsional memakai id jika tidak diberikan.
+Setiap aksi memiliki `id` unik, `icon`, `onClick`; label standar mengikuti id.
+Aksi khusus memberikan `label` sendiri. `tooltip` memakai label jika tidak
+diberikan. `tone` opsional memakai id jika tidak diberikan.
 Komponen tidak mengimpor modul fitur: pilihan baris, validasi, modal, unduhan dan
 notifikasi tetap ditangani controller fitur. Pesan memakai useFeedback.
 

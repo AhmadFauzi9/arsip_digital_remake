@@ -121,12 +121,26 @@
 /* Match the sidebar width transition; do not animate every content property. */
 .dashboard-compact .sidebar-grouped ~ .content.dashboard-content { transition: margin-left 200ms ease; }
 @media (max-width: 768px) {
-  #sidebar.sidebar-grouped.mobile-hidden { transform: translateX(-100%); }
+  .dashboard-compact .sidebar-grouped ~ .content.dashboard-content { margin-left:0; transition:none; }
+  #sidebar.sidebar-grouped { z-index:80; width:min(280px,calc(100vw - 44px)); padding-bottom:env(safe-area-inset-bottom); transform:translateX(0); visibility:visible; transition:transform var(--sidebar-motion) ease,visibility 0s linear 0s!important; }
+  #sidebar.sidebar-grouped:not(.is-mobile-open) { transform:translateX(-100%); visibility:hidden; pointer-events:none; transition:transform var(--sidebar-motion) ease,visibility 0s linear var(--sidebar-motion)!important; }
+  #sidebar.sidebar-grouped.no-transition { transition:none!important; }
+  .sidebar-mobile-backdrop { z-index:70; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 200ms ease,visibility 0s linear 200ms; }
+  .sidebar-mobile-backdrop.is-open { opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
+  #sidebar.sidebar-grouped .sidebar-brand-header { position:relative; padding-right:48px; }
+  #sidebar.sidebar-grouped .sidebar-brand { padding-inline:0; }
+  .sidebar-mobile-close { position:absolute; top:18px; right:10px; display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:var(--radius-menu); background:#ffffff14; color:#fff; cursor:pointer; }
+  .sidebar-mobile-close .icon-mask { width:18px; height:18px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sidebar-mobile-backdrop { transition:none!important; }
   #sidebar.sidebar-grouped,
+  #sidebar.sidebar-grouped:not(.is-mobile-open),
   #sidebar.sidebar-grouped *,
   .dashboard-compact .sidebar-grouped ~ .content.dashboard-content { transition: none !important; }
+}
+@media(max-width:640px) {
+ #sidebar.sidebar-grouped { width:min(256px,calc(100vw - 44px)); }
 }
 
 /* SI-MATSAMA parent menus. Existing sidebar dimensions, type and motion stay. */

@@ -1,6 +1,6 @@
 ﻿/* Scoped adaptation of RADISTES master-kelas layout: panel p4/sm:p5,
    xl columns 3fr/2fr, slate-900 captions, brand-600 green controls. */
-.master-settings-layout { display:grid; gap:0; min-width:0; color:#334155; padding-bottom:24px; }
+.master-settings-layout { container:master-settings / inline-size; display:grid; gap:0; min-width:0; color:#334155; padding-bottom:24px; }
 .master-settings-layout *, .master-settings-layout *::before { box-sizing:border-box; }
 .master-settings-layout .master-settings-panel { min-width:0; padding:16px; border:1px solid #e2e8f0; border-radius:var(--radius-card); background:#fff; }
 .master-settings-layout .master-settings-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
@@ -46,7 +46,8 @@
 .master-settings-layout .master-settings-alert { border:1px solid #fecaca; border-radius:12px; padding:12px; font-size:12px; color:#991b1b; background:#fef2f2; }
 .master-settings-layout button:focus-visible { outline:2px solid var(--simatsama-500); outline-offset:2px; }
 @media(min-width:640px) { .master-settings-layout .master-settings-panel { padding:20px; } }
-@media(min-width:768px) { .master-settings-layout .master-class-grade-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@container master-settings (min-width:620px) { .master-class-grade-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container master-settings (min-width:960px) { .master-class-grade-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(min-width:1280px) { .master-settings-layout .master-settings-columns { grid-template-columns:minmax(0,3fr) minmax(330px,2fr); } }
 @media(max-width:639px) { .master-settings-layout .master-settings-heading-actions { width:100%; } .master-settings-layout .master-settings-row-actions { min-width:90px; } .master-settings-layout .master-year-add > div { flex-basis:100%; } }
 /* Keep the existing searchable wali selector usable within compact grade cards. */
@@ -84,7 +85,7 @@
 .master-year-current-status dd { margin:0; font-size:13px; font-weight:700; color:#183040; }
 .master-year-main { min-width:0; padding:20px; border:1px solid #e2e8f0b3; border-radius:var(--radius-card); background:#fff; box-shadow:0 1px 2px #0f172a0d; }
 @media(min-width:640px) { .master-year-current-cover { height:144px; } .master-year-main { padding:24px; } }
-@media(min-width:1024px) { .master-year-layout { grid-template-columns:minmax(240px,320px) minmax(0,1fr); gap:24px; } }
+@container master-settings (min-width:900px) { .master-year-layout { grid-template-columns:minmax(240px,320px) minmax(0,1fr); gap:24px; } }
 /* Form tambah kelas mengikuti master-kelas.css SI-MATSAMA. */
 .master-kelas-panel .master-class-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; min-width:0; }
 .master-settings-layout .master-class-controls .master-class-add { display:grid; grid-template-columns:minmax(0,130px) minmax(0,130px) minmax(0,72px) max-content; align-items:end; flex:0 0 auto; width:max-content; max-width:100%; margin-bottom:0; }
@@ -107,3 +108,4 @@
  .master-settings-layout .master-class-controls .master-class-add { width:100%; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
 .master-settings-layout .master-year-current-card .master-year-current-body .master-year-current-code { font-size:22px; }
+.master-create-fields { padding:14px; border:1px solid #e2e8f0; border-radius:var(--radius-inset); background:#f8fafc; }

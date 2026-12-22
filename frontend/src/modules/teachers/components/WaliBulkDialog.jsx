@@ -5,20 +5,19 @@ import InfoHint from "@/components/ui/InfoHint";
 export default function WaliBulkDialog({ state }) {
   const formId = useId(), removing = state.dialog.kind === "bulk-remove";
   const targets = new Set(state.bulkDraft.map(row => row.className));
-  return <FormDialog title={removing ? "Hapus Penugasan Terpilih" : "Edit Penugasan Terpilih"} onClose={state.closeDialog} footer={<>
+  return <FormDialog title={removing ? "Hapus Penugasan Terpilih" : "Edit Penugasan Terpilih"} className={removing ? "" : "wali-bulk-dialog"} onClose={state.closeDialog} footer={<>
     <button type="button" onClick={state.closeDialog}>Batal</button>
     <button type="submit" form={formId} className={removing ? "data-danger" : "data-primary"}>{removing ? "Hapus Penugasan" : "Simpan"}</button>
   </>}>
     <form id={formId} className="data-editor" onSubmit={state.saveBulk}>
-      <div className="wali-dialog-context"><span>Tahun {state.year}</span><InfoHint label="Informasi aksi massal" title="Penugasan terpilih"><p>Perubahan berlaku pada kelas terpilih dan tahun ini. Mengosongkan wali melepas penugasannya. Akun guru dan penugasan tahun lain tetap tersimpan.</p><p>Setiap guru hanya dapat memegang satu kelas pada tahun yang sama. Seluruh perubahan diperiksa sebelum diterapkan.</p></InfoHint></div>
+      <div className={`wali-dialog-context${!removing ? " wali-bulk-context" : ""}`}><span className={!removing ? "wali-bulk-year" : ""}>{state.year}</span>{!removing && <span className="wali-bulk-count">{state.bulkDraft.length} kelas</span>}<InfoHint label="Informasi aksi massal" title="Penugasan terpilih"><p>Perubahan berlaku pada kelas terpilih dan tahun ini. Mengosongkan wali melepas penugasannya. Akun guru dan penugasan tahun lain tetap tersimpan.</p><p>Setiap guru hanya dapat memegang satu kelas pada tahun yang sama. Seluruh perubahan diperiksa sebelum diterapkan.</p></InfoHint></div>
       {removing ? <><p className="wali-remove">Hapus penugasan untuk {state.bulkDraft.length} kelas berikut?</p><ul className="wali-target-list">{state.dialog.targets.map(row => <li key={row.id}><strong>{row.className}</strong><span>{row.teacher?.nama || "Guru tidak tersedia"}</span></li>)}</ul></>
-        : <div className="wali-bulk-editor">{state.bulkDraft.map(row => {
+        : <div className="wali-bulk-editor"><div className="wali-bulk-columns" aria-hidden="true"><span>Kelas</span><span>Wali Kelas</span></div>{state.bulkDraft.map(row => {
           const current = state.assignments.find(item => item.year === state.year && item.className === row.className);
-          const teacher = state.teachers.find(item => item.id === Number(row.teacherId));
           return <div key={row.className} className="wali-bulk-row"><strong>{row.className}</strong><label><span className="sr-only">Wali {row.className}</span><select aria-label={`Wali ${row.className}`} value={row.teacherId} onChange={event => state.changeBulk(row.className, event.target.value)}><option value="">Tanpa wali</option>{state.teachers.map(item => {
             const elsewhere = state.assignments.find(assignment => assignment.year === state.year && assignment.teacherId === item.id && !targets.has(assignment.className));
             return <option key={item.id} value={item.id} disabled={Boolean(elsewhere || (!item.active && current?.teacherId !== item.id))}>{item.nama}{elsewhere ? ` — Wali ${elsewhere.className}` : !item.active ? " — Nonaktif" : ""}</option>;
-          })}</select></label><small>{teacher?.no_hp || "—"}</small></div>;
+          })}</select></label></div>;
         })}</div>}
     </form>
   </FormDialog>;
