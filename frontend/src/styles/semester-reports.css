@@ -1,0 +1,42 @@
+.semester-reports-page .semester-report-note { display:flex; align-items:center; gap:8px; margin:0 0 12px; padding:10px 12px; border:1px solid #dbe9e2; border-radius:var(--radius-inset); background:#f4f8f5; color:#58766a; font-size:11px; }
+.semester-report-note .icon-mask { width:14px; height:14px; flex:0 0 auto; color:#16815b; }
+.semester-report-table { min-width:880px; }
+.semester-report-edit-table { min-width:950px; table-layout:fixed; }
+.semester-edit-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.semester-edit-heading .teacher-bulk-count { margin:0; }
+.semester-edit-tabs { display:flex; gap:4px; padding:4px; background:#eff5f1; border-radius:var(--radius-control); }
+.semester-edit-tabs button { padding:7px 18px; border:0; border-radius:var(--radius-control); background:transparent; color:#58766a; font-size:12px; }
+.semester-edit-tabs button[aria-selected="true"] { background:#075443; color:#fff; }
+.semester-report-edit-table thead th { position:sticky; top:0; z-index:1; }
+.semester-report-edit-table td { overflow-wrap:anywhere; padding-block:10px; }
+.semester-edit-term { color:#075443; font-size:11px; }
+.semester-edit-file { display:flex; align-items:center; gap:8px; min-width:0; min-height:38px; padding:4px 8px 4px 4px; border:1px solid #dce7e1; border-radius:var(--radius-input); background:#fff; }
+.data-editor label.semester-edit-picker { position:relative; display:inline-flex; flex-shrink:0; padding:6px 10px; border:0; border-radius:var(--radius-input); color:#075443; background:#f2f8f5; cursor:pointer; }
+.data-editor .semester-edit-picker input[type="file"] { position:absolute; inset:0; width:100%; height:100%; padding:0; opacity:0; cursor:pointer; }
+.semester-edit-filename { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#718393; font-size:10px; }
+.semester-edit-file > button { flex-shrink:0; border:0; background:transparent; color:#a43949; padding:4px; }
+.semester-report-edit-table td { vertical-align:middle; }
+.semester-report-edit-table td:last-child { min-width:260px; text-align:left; }
+.semester-report-edit-table small { display:block; overflow-wrap:anywhere; }
+.semester-report-table td { vertical-align:middle; }
+.semester-report-table .semester-report-name { min-width:155px; color:#183040; font-weight:600; }
+.semester-report-status { display:inline-flex; max-width:210px; align-items:center; padding:5px 9px; border-radius:999px; background:#f1f5f3; color:#73847c; font-size:10px; line-height:1.35; }
+.semester-report-status[data-state="available"] { background:#e5f4ec; color:#087a50; }
+.semester-report-status[data-state="pending"] { background:#fff4e4; color:#a66a00; }
+.semester-report-queue { margin-top:20px; padding-top:16px; border-top:1px solid #e8efeb; }
+.semester-report-queue > div:first-child { display:flex; align-items:center; gap:9px; margin-bottom:10px; }
+.semester-report-queue h2 { margin:0; color:#183040; font-size:13px; font-weight:600; }
+.semester-report-queue > div:first-child > span { padding:3px 8px; border-radius:999px; background:#e7f2ec; color:#087a50; font-size:10px; }
+.semester-report-queue > p { margin:0; color:#718393; font-size:11px; }
+.semester-report-upload { width:min(620px,100%); }
+.semester-report-file-field { grid-column:1/-1; }
+.semester-report-file-field input[type="file"] { height:auto; padding:8px; background:#f7faf8; }
+.semester-report-file-list { display:grid; gap:6px; padding:0; margin:10px 0 0; list-style:none; }
+.semester-report-file-list li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 10px; border:1px solid #e3ece6; border-radius:var(--radius-input); background:#f7faf8; color:#294252; font-size:11px; }
+.semester-report-file-list li span { min-width:0; overflow-wrap:anywhere; }
+.semester-report-file-list li small { flex:0 0 auto; color:#718393; }
+@media(max-width:520px) {
+  .semester-reports-page .data-card { padding:12px; }
+  .semester-report-queue { margin-top:16px; }
+  .semester-report-status { white-space:normal; }
+}

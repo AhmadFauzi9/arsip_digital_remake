@@ -16,13 +16,13 @@ export default function DataToolbar({ label, children, search, actions }) {
       const controls = [...filters.children].filter(child => getComputedStyle(child).display !== "none");
       const filtersWidth = controls.reduce((sum, child) => sum + child.getBoundingClientRect().width, 0) + Math.max(0, controls.length - 1) * filterGap;
       const gap = parseFloat(getComputedStyle(toolbar).columnGap) || 0;
-      setSearchWrap(filtersWidth + actions.getBoundingClientRect().width + 180 + gap * 2 > toolbar.clientWidth);
+      setSearchWrap(filtersWidth + actions.getBoundingClientRect().width + (search ? 180 : 0) + gap * 2 > toolbar.clientWidth);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(toolbar); observer.observe(filters); observer.observe(actions);
     measure();
     return () => observer.disconnect();
-  }, [children]);
+  }, [children, search]);
   useEffect(() => {
     if (!open) return;
     const outside = event => { if (!ref.current?.querySelector(".data-filters")?.contains(event.target) && !toggleRef.current?.contains(event.target)) setOpen(false); };
@@ -40,7 +40,7 @@ export default function DataToolbar({ label, children, search, actions }) {
     setPanel({ side: top ? "top" : "bottom", maxHeight: Math.max(80, Math.min(360, top ? above : below)) });
     setOpen(value => !value);
   }
-  return <div className="data-toolbar" ref={ref} data-search-wrap={searchWrap}>
+  return <div className="data-toolbar" ref={ref} data-search-wrap={searchWrap} data-has-search={Boolean(search)}>
     <button ref={toggleRef} type="button" className="data-filter-toggle" aria-label="Tampilkan filter" data-ui-tooltip="Filter" aria-expanded={open} aria-controls={id} onClick={toggle}><Icon name="filter" source="fontawesome" /></button>
     <div id={id} className="data-filters" role="group" aria-label="Filter tabel" data-compact-pair={compactPair} data-open={open} data-side={panel.side} style={open ? { maxHeight: panel.maxHeight } : undefined}>
       <div className="data-filter-panel-heading"><strong>Filter</strong><button type="button" aria-label="Tutup filter" onClick={() => { setOpen(false); toggleRef.current?.focus(); }}><Icon name="xmark" /></button></div>

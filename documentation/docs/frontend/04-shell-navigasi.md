@@ -5,6 +5,13 @@ sidebar_position: 4
 
 ## Alur layout
 
+Halaman Berkas Siswa mendaftarkan pencarian kontekstual melalui
+`controllers/usePageSearch.js`. ShellProvider menyimpan konfigurasi field;
+useNavbarSearch dan NavbarSearch memakai konfigurasi yang sama pada input desktop
+dan modal ponsel. Pencarian ini menyaring record berkas, tidak menampilkan hasil
+pencarian halaman. Cleanup saat keluar halaman mengembalikan pencarian navigasi.
+Lihat [modul student-files](18-modul-student-files.md).
+
 Navbar sampai 640px menampilkan logo hijau dan ikon pencarian. Ikon pencarian
 memakai ukuran bersama 21px, sama dengan notifikasi dan pengaturan. Navbar
 menampilkan logo ponsel sedikit lebih besar (lebar 104–140px). Sidebar khusus

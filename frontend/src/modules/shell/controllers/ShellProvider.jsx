@@ -21,6 +21,7 @@ export function ShellProvider({ children }) {
   const isCollapsed = isMobile ? !mobileOpen : desktopCollapsed;
   const [hydrated, setHydrated] = useState(false);
   const [modal, setModal] = useState(null);
+  const [pageSearch, setPageSearch] = useState(null);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 768px)");
@@ -47,6 +48,7 @@ export function ShellProvider({ children }) {
     isCollapsed, isMobile, toggleSidebar, closeSidebar, hydrated,
     user, role: user.role, loading: false,
     hasPermission: hasPreviewPermission, showPreview, requestLogout,
+    pageSearch, setPageSearch,
   }}>
     {children}
     {modal && <Modal {...modal} isOpen onClose={closeModal} onConfirm={() => {

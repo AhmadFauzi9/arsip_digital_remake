@@ -1,6 +1,9 @@
 // Hanya halaman yang sudah tersedia; pencarian data arsip menunggu backend.
 import { isAdminRole, isSuperRole } from "@/utils/previewRoles";
 export const SEARCH_PAGES = [
+  { label: "Arsip Tersimpan Berkas Siswa", href: "/berkas_siswa/arsip", keywords: "arsip tersimpan tahun berkas ijazah kk" },
+  { label: "Raport Semester", href: "/raport_siswa/semester", keywords: "arsip raport ganjil genap pdf batch ocr" },
+  { label: "Arsip Berkas Siswa", href: "/berkas_siswa", keywords: "ijazah depan transkrip kk berkas upload dokumen siswa" },
   { label: "Data Siswa", href: "/master_siswa", keywords: "master siswa nis nisn biodata buku induk orang tua wali" },
   { label: "Master Data Siswa", href: "/settings/master/siswa", keywords: "pengaturan biodata wajib opsional isian kolom formulir siswa" },
   { label:"Daftar Akun Admin", href:"/settings/admin-accounts", keywords:"superuser superadmin akun administrator", superOnly:true },

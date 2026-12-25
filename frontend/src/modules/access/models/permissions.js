@@ -26,7 +26,7 @@ export const ACCESS_FEATURES = [
   { id: "student_fields", label: "Master Data Siswa", group: "master", ready: true, actions: ["read", "update"] },
   { id: "class", label: "Master Kelas", group: "master", ready: true, actions: ["read", "create", "update", "delete"] },
   { id: "year", label: "Master Tahun Ajaran", group: "master", ready: true, actions: ["read", "create", "update", "delete", "activate"] },
-  { id: "berkas", label: "Berkas Siswa", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
+  { id: "berkas", label: "Berkas Siswa", group: "arsip", ready: true, actions: ["read", "upload", "update", "delete", "download"] },
   { id: "raport", label: "Arsip Raport", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
   { id: "ijazah", label: "Arsip Ijazah", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
   { id: "skl", label: "SKL", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },

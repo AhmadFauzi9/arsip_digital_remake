@@ -3,6 +3,322 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## 25 Desember 2026 - Halaman catatan Pemantauan Berkas
+
+Menu Pemantauan Berkas sekarang membuka ringkasan rancangan yang ditata dalam
+kartu prinsip idempotensi, alur otomatis, tabel kendala, peran admin, kondisi
+implementasi dan rujukan dokumentasi. Layout dua kolom menjadi satu di ponsel.
+Halaman khusus Admin/Superuser dengan pemeriksaan route tampilan; tidak ada
+worker, polling atau proses recovery yang diaktifkan. Dokumentasi diperbarui.
+Lint frontend, build frontend dan build Docusaurus berhasil. Tautan dokumentasi
+mengikuti routeBasePath situs yang berada di root. Uji browser belum dilakukan.
+
+## 25 Desember 2026 - Rencana pemantauan ditangani sistem
+
+Catatan pengguna tentang Pemantauan Berkas SI-MATSAMA ditambahkan pada panduan
+utama Berkas Siswa. Arah perbaikan: idempotensi, rekonsiliasi dan recovery otomatis
+untuk upload/cleanup/pemindahan/restore; admin menangani konflik yang membutuhkan
+keputusan. Rancangan teknis mencakup key/payload, outbox, lease, retry, snapshot
+hasil storage, keamanan cleanup dan kesehatan worker. Upload sukses dibedakan
+dari cleanup tertunda; dijadwalkan tidak dianggap selesai. Sumber catatan dan
+batas verifikasi dinyatakan. Dokumentasi saja, belum mengubah kode/backend.
+
+## 25 Desember 2026 - Log Upload Berkas
+
+Menu riwayat membuka tabel log, filter kalender/status/urutan/pencarian,
+checkbox, pagination dan toolbar Ekspor/Periksa/Hapus. Disediakan 12 log dummy;
+simpan upload lokal menambah catatan simulasi. Detail menampilkan metadata lokal.
+Ekspor mengunduh semua hasil filter. Hapus memberi validasi karena kontrak hapus
+log sumber belum tersedia. Tidak ada polling/retry/backend yang diaktifkan.
+Data tetap memori. Panduan dan teknis diperbarui.
+Lint, build frontend dan build Docusaurus berhasil. Model diuji untuk filter
+status/tanggal dan pergantian hari Asia/Jakarta. Uji browser belum dilakukan.
+
+## 25 Desember 2026 - Nama menu Sampah Berkas
+
+Nama submenu, header dan breadcrumb diselaraskan menjadi Sampah Berkas agar
+singkat dan jelas. README serta panduan terkait diperbarui. Route tetap
+`/berkas_siswa/trash_berkas_siswa`; fungsi pemulihan/penghapusan tetap sama.
+
+## 25 Desember 2026 - Lebar dropdown Sampah
+
+Dropdown aksi per baris Sampah Berkas Siswa diperkecil dari 196px menjadi 152px
+agar pas untuk Pulihkan dan Hapus Permanen. Memakai properti menuWidth pada
+RowActionMenu bersama; ukuran font, ikon dan perilaku tetap.
+
+## 25 Desember 2026 - Ikon Pulihkan pada dropdown
+
+Fallback rotate-left menunjuk undo-green.svg yang tidak tersedia. Mapping
+fallback dihapus agar resolver memakai glyph font lokal yang sudah tersedia.
+Ikon Pulihkan kini memakai sumber yang sama dengan toolbar. Dokumentasi diperbarui.
+
+## 25 Desember 2026 - Sampah Berkas Siswa
+
+Menu Sampah kini membuka tabel/filter/toolbar/pagination yang tetap tampil
+meskipun kosong. Tersedia enam snapshot dummy dengan Induk TRASH dan PDF contoh
+sesuai keterangan. Aksi pulihkan/hapus permanen per baris atau pilihan meminta
+konfirmasi; tanpa pilihan memberi validasi. Akses dan mutasi dibatasi Admin/
+Superuser dalam pratinjau. Biodata/akun siswa tidak ikut dihapus. Restore kembali
+ke daftar aktif; hapus permanen menghapus entry berkas dari store. View, model,
+filter, checkbox dan generator PDF dipakai ulang. Dokumentasi diperbarui.
+Lint, build frontend dan build Docusaurus berhasil. Pemeriksaan model memastikan
+enam fixture sampah terpisah, restore muncul aktif dan hapus permanen mengurangi
+record sampah tanpa mengubah populasi arsip. Uji browser belum dilakukan.
+
+## 25 Desember 2026 - Menyelaraskan file contoh dengan keterangan
+
+Fixture arsip kini membuat PDF lokal bertanda DUMMY sesuai bagian yang tersedia.
+Kurang KK memiliki depan/transkrip, Kurang Depan memiliki transkrip/KK dan Kurang
+Belakang memiliki depan/KK. Centang dan tindakan lihat/download membaca File
+nyata. Data Belum Lengkap tetap kosong. File disiapkan saat provider terpasang,
+tanpa menimpa file yang sudah ada. Panduan dan catatan teknis diperbarui.
+Pemeriksaan memastikan pasangan file sesuai keterangan dan semua PDF dummy
+dapat dibaca sebagai PDF satu halaman. Lint dan build Docusaurus berhasil.
+
+## 25 Desember 2026 - Data dummy Arsip Tersimpan
+
+Ditambahkan 12 snapshot identitas fiktif untuk tahun 2025/2026 dan 2024/2025,
+kelas IX A/IX B, dengan variasi keterangan dan Induk berawalan DUMMY. Fixture
+terpisah dari data/akun siswa aktif. File tidak disertakan; kolom file tidak
+mengaku tersedia. Halaman menampilkan penanda dummy. Panduan diperbarui.
+Lint, build frontend dan build Docusaurus berhasil. Tampilan browser belum
+diuji ulang pada penambahan fixture ini.
+
+## 25 Desember 2026 - Tabel arsip selalu tampil
+
+Arsip Tersimpan langsung membuka tabel beserta filter dan toolbar meskipun
+belum ada data. Indeks kartu tahun diganti pemakaian view daftar bersama dalam
+archiveMode; filter tahun tersedia pada indeks dan route khusus tahun tetap
+didukung. ZIP/cetak tetap aktif dengan validasi bila kelas/data belum sesuai.
+Dokumentasi diperbarui.
+Lint frontend, build frontend dan build Docusaurus berhasil. Tampilan browser
+belum diuji ulang untuk perubahan indeks arsip ini.
+
+## 25 Desember 2026 - Arsip Tersimpan Berkas Siswa
+
+Ditambahkan indeks kartu tahun dan tabel per tahun mengikuti source SI-MATSAMA
+WSL. Record berasal dari tindakan arsip kelas 9 pada store yang sama, tanpa
+fixture arsip palsu. Snapshot identitas/kelas disimpan saat arsip, dengan file
+tetap terhubung. Komponen daftar aktif dipakai ulang dalam mode baca: lihat,
+download, ZIP dan cetak; mutasi dibatasi pada controller dan UI. Sidebar,
+pencarian dan dokumentasi diperbarui. Data masih memori, belum arsip permanen.
+Lint frontend dan pemeriksaan model snapshot berhasil. Model memastikan arsip
+tidak tampil di daftar aktif dan identitas/kelas historis tidak mengikuti
+perubahan siswa aktif. Uji browser alur arsip belum dijalankan pada pekerjaan ini.
+Build frontend dan build Docusaurus berhasil.
+
+## 24 Desember 2026 - Batas ukuran PDF menjadi 1 MB
+
+PDF Raport Semester dibatasi maksimal 1 MB per file, untuk upload batch maupun
+PDF pengganti Edit Terpilih. Konstanta model dipakai bersama oleh validasi,
+pesan dan informasi dialog. Jumlah file tetap maksimal 50 per batch.
+Panduan dan persyaratan backend diperbarui.
+
+## 24 Desember 2026 - Batas 50 PDF per batch
+
+Upload PDF Batch Raport Semester menerima maksimal 50 file per batch.
+Pemeriksaan jumlah dipusatkan pada model dan dipakai saat memilih serta
+menyimpan antrean. Lebih dari 50 menampilkan modal validasi berisi jumlah pilihan;
+file tidak dipotong atau dimasukkan sebagian. Batas ditampilkan pada dialog dan
+dicatat sebagai persyaratan backend. Batas ukuran tetap 10 MB per PDF.
+
+## 24 Desember 2026 - Border isian PDF edit raport
+
+Pembungkus isian PDF diberi border penuh dan latar putih dengan radius input
+bersama, mencakup tombol pilih, nama file dan hapus. Border tombol di dalam
+dihilangkan agar tidak terlihat bertumpuk. Perubahan hanya tampilan.
+
+## 24 Desember 2026 - Merapikan modal dan tab semester
+
+Dropdown semester Edit Terpilih diganti tab Ganjil/Genap dan kolom Semester.
+Lebar kolom disusun tetap, header sticky, pemilih PDF diringkas dengan nama file
+ellipsis dan tombol hapus file. Pilihan file disimpan per siswa/semester, tetap
+ada saat tab berganti dan diajukan dari kedua tab pada Simpan. Filter semester
+halaman tidak berubah saat tab modal diganti. Panduan dan teknis diperbarui.
+Uji browser berhasil untuk pergantian tab, file berbeda pada Ganjil/Genap,
+pilihan tetap tersimpan saat kembali ke tab, pengajuan kedua semester, serta
+lebar modal ponsel tanpa page error. Lint dan build Docusaurus berhasil.
+
+## 24 Desember 2026 - Modal Edit Raport Terpilih
+
+Edit Terpilih memakai pola Data Guru: modal lebar, jumlah pilihan, tabel satu
+siswa per baris, PDF pengganti opsional dan footer Batal/Simpan. Identitas
+ditampilkan sebagai teks tetap. Controller menyimpan file per ID dan mengajukan
+file terisi ke antrean OCR sebagai kandidat siswa; belum menandai identitas
+terverifikasi atau mengganti arsip final. Panduan dan catatan teknis diperbarui.
+
+## 23 Desember 2026 - Label urutan nama A–Z dan Z–A
+
+Label pengurutan nama dikembalikan menjadi Nama A–Z dan Nama Z–A.
+NIS, Kelas dan Tahun tetap memakai panah ↑/↓. Logika pengurutan tetap sama.
+Panduan diperbarui; perubahan hanya teks label.
+
+## 23 Desember 2026 - Label urutan memakai panah
+
+Label filter urutan Raport Semester disingkat menjadi Nama ↑/↓, NIS ↑/↓,
+Kelas ↑/↓ dan Tahun ↑/↓ sesuai permintaan pengguna. Nilai opsi dan logika
+pengurutan tetap. Panduan diperbarui. Perubahan hanya teks label.
+
+## 23 Desember 2026 - Pengurutan dua arah Raport Semester
+
+Urutan kini mencakup Nama A–Z/Z–A, NIS kecil–besar/besar–kecil, Kelas naik/turun
+dan Tahun terlama/terbaru. Opsi dipusatkan pada model. Kelas memakai nama master
+dan tingkat numerik, bukan ID kelas; NIS memakai pembanding numerik dengan teks
+asli tetap utuh. Nilai kosong di akhir dan hasil seri memakai pembanding stabil.
+Perubahan sort mengembalikan pagination ke awal. Panduan dan catatan teknis diperbarui.
+Pemeriksaan model berhasil untuk delapan pilihan arah, NIS numerik dengan nol
+awal tetap utuh, kelas Romawi berdasarkan nama master (bukan ID), dan urutan
+tahun. Lint frontend dan build Docusaurus berhasil; UI sort belum diuji ulang
+di browser pada perubahan ini.
+
+## 23 Desember 2026 - Filter tingkat dan bagian Raport Semester
+
+Filter kelas tunggal diganti Tingkat dan Bagian mengikuti menu Berkas Siswa.
+Bagian mengikuti Master Kelas dan aktif setelah tingkat dipilih. Perubahan
+tingkat mengosongkan bagian; tanpa bagian tabel mencakup seluruh tingkat.
+Pagination kembali ke halaman pertama saat filter berubah. Parsing kelas
+digunakan bersama melalui utils/assignments. Dokumentasi diperbarui.
+Uji browser berhasil untuk tingkat, bagian, reset bagian saat berganti tingkat,
+kondisi nonaktif awal, serta panel filter ponsel tanpa pelebaran halaman.
+Lint frontend dan build Docusaurus berhasil.
+
+## 23 Desember 2026 - Perbaikan breadcrumb Raport Semester
+
+Label kelompok Arsip Raport tidak memiliki href, tetapi sebelumnya dirender
+sebagai Next Link karena bukan item terakhir. Breadcrumb bersama kini menampilkan
+setiap item tanpa href sebagai teks; tautan yang punya tujuan tetap memakai Link.
+aria-current hanya diberikan kepada item terakhir. Perbaikan berlaku juga untuk
+halaman lain yang memakai label kelompok tanpa tujuan navigasi.
+Browser memastikan Raport Semester dan tabelnya terbuka tanpa page error,
+Arsip Raport menjadi teks, Beranda tetap berupa tautan, dan aria-current hanya
+pada halaman terakhir. Lint frontend serta build Docusaurus berhasil.
+
+## 23 Desember 2026 - Pratinjau Arsip Raport Semester dan batch PDF
+
+Ditambahkan rute Raport Semester dengan satu baris per siswa/tahun dan kolom
+Ganjil/Genap, checkbox, menu aksi, filter kelas,
+tahun ajaran, semester, pencarian, pagination, toolbar Edit/Excel/Batch/ZIP/Hapus, dan
+antrean pratinjau. Upload menerima banyak PDF dan memeriksa tipe/ukuran di
+browser dengan batas 10 MB per file. File tetap berstatus Menunggu OCR backend;
+tabel tidak menganggapnya sudah cocok dengan siswa. State file hanya ada di
+provider frontend dan hilang saat reload.
+Susunan tabel/tindakan dibaca dari halaman induk raport SI-MATSAMA WSL.
+Ekspor Excel metadata berjalan lokal. Lihat/Download/ZIP/Hapus memvalidasi
+ketersediaan arsip; edit/upload masih pengajuan PDF ke antrean. Versi arsip,
+Trash, restore, dan penyimpanan final sumber belum diaktifkan. Antrean dapat
+membuka PDF asli dan menghapus file. Tidak ada hasil OCR simulasi yang dianggap
+sebagai identitas terverifikasi.
+
+OCR, pencocokan NIS/NISN/nama, konfirmasi manual kasus ambigu, API, penyimpanan
+server, dan database belum dibuat. Tahapan backend dijelaskan di
+[catatan teknis student-reports](../frontend/19-modul-student-reports.md), dan
+alur pratinjau di [panduan menu](../panduan-menu/19-arsip-raport-semester.md).
+Lint frontend, build frontend pada `.next-verify`, dan build Docusaurus berhasil;
+uji browser belum dilakukan.
+
+## 23 Desember 2026 - Menghapus impor Excel Berkas Siswa
+
+Atas permintaan pengguna, toolbar desktop dan kebab ponsel Berkas Siswa tidak
+lagi menyediakan Impor Excel. Modal, handler, state, model workbook dan parser
+xlsx khusus fitur tersebut dihapus. Sumber identitas tetap Master Data Siswa;
+Tambah Siswa memakai pemilihan master. Impor menu Data Siswa/guru/penugasan
+tetap memakai ExcelJS. Record sementara yang sudah ada tidak dihapus; pembacaan
+snapshot lama tetap kompatibel sampai reload. Panduan, README dan catatan teknis
+diperbarui untuk mencerminkan alur saat ini.
+Pemeriksaan browser memastikan impor hilang pada desktop/kebab ponsel, tombol
+lain tetap ada, pemilihan siswa master dan checkbox berjalan, serta impor Data
+Siswa tetap tersedia. Tidak ditemukan pelebaran halaman ponsel atau page error.
+Lint, build frontend dan build Docusaurus berhasil.
+
+## 23 Desember 2026 - Checkbox Berkas Siswa
+
+Atas permintaan pengguna, tabel Berkas Siswa mendapat checkbox per baris dan
+pilih semua pada halaman terlihat, termasuk indikator sebagian dan warna baris
+terpilih dari tema bersama. Pilihan bertahan antarfilter/halaman, dibersihkan
+ketika record tidak lagi aktif, dan hilang saat halaman dimuat ulang. Hook
+useRowSelection digunakan bersama Data Siswa agar handler tidak disalin.
+Toolbar kelas dan cetak tetap memakai cakupan sebelumnya; belum ada aksi baru
+yang bekerja berdasarkan pilihan checkbox. Panduan dan catatan teknis diperbarui.
+Browser memeriksa pilihan satu/semua/sebagian, pagination, pencarian, pembersihan
+record yang dihapus, lebar ponsel dan regresi pilihan Data Siswa. Lint, build
+frontend dan build Docusaurus berhasil.
+
+## 23 Desember 2026 - Pembaruan tombol tambah dan impor Berkas Siswa
+
+Sumber WSL diperiksa ulang setelah pembaruan pengguna. Pengalihan lama ke
+Data Siswa diganti sesuai callback terbaru: Tambah Siswa membuka modal dengan
+pemilihan siswa master, kelas/tahun, identitas otomatis, keterangan dan file;
+tombol toolbar menjadi Impor Excel yang memerlukan filter tingkat. Tidak ada
+tombol Pilih dari Master Data Siswa yang sekadar pindah halaman lagi.
+
+Pemilihan master memakai studentId dan tidak membuat biodata/akun duplikat.
+Fixture awal tetap ada; siswa master baru baru menjadi record berkas setelah
+ditambahkan. Roster pratinjau hanya tersedia untuk tahun aktif. Impor xlsx/xls
+memakai lima kolom dan alias sumber, memeriksa seluruh katalog sebelum mutasi,
+melaporkan duplikasi/kegagalan per baris, dan menyimpan record berkas lama yang
+tidak otomatis ditautkan ke master atau dibuatkan akun. Kenaikan kelas menangani
+record bertaut master dan record Excel. xlsx 0.18.5 ditambahkan sesuai versi
+sumber, dimuat saat impor. Panduan dan hash acuan diperbarui.
+
+Browser menguji validasi tingkat, modal tambah, pemilihan identitas, pembaruan
+tanpa duplikasi, xlsx dan xls nyata, kegagalan tingkat yang tidak memasukkan
+baris valid lebih awal, serta hasil impor sebagian saat duplikat. Modal tambah
+dan halaman diperiksa pada 320/390/768/1024px tanpa pelebaran atau page error.
+Model memeriksa alias judul, NIS bertipe teks, baris kosong/ganda, kelas/tahun,
+hubungan master eksplisit dan rencana kenaikan record impor. Browser memastikan
+record impor dapat diunggahi file lalu naik kelas dengan file tetap tersedia.
+Lint frontend, build frontend dan build Docusaurus berhasil.
+Bukti [modal tambah](/evidence/student-files-add.png).
+Penyimpanan tetap memori frontend; kontrak preview/confirm/readback server,
+roster historis dan backend belum diaktifkan.
+
+## 23 Desember 2026 - Arsip Berkas Siswa mengikuti halaman aktif SI-MATSAMA
+
+Halaman `/berkas_siswa` dan rute tingkat memakai modul student-files dengan
+model/controller/view. Acuan adalah sumber WSL aktif: tabel dua header, filter,
+pencarian di navbar, konteks kelas/wali/tahun, empat mode ijazah, KK dan sebelas
+keterangan. Tambah/pilih membuka Data Siswa, mengikuti pengalihan sumber.
+Tidak menambahkan checkbox, Edit Terpilih atau impor/ekspor Excel.
+Pemetaan sumber beserta hash dicatat pada
+[catatan teknis](../frontend/18-modul-student-files.md).
+
+File yang dipilih disimpan sebagai objek File di root; lihat membuka tab Blob,
+unduhan menggabungkan PDF/gambar ijazah dan mempertahankan KK, ZIP berisi folder
+per siswa. Cetak memakai halaman tabel yang terlihat. Admin/Superuser dapat
+arsip kelas 9, naik seluruh tingkat 8/7 dengan pemeriksaan urutan dan master
+tujuan, serta hapus lunak per record/kelas. Hapus kelas mengikuti sumber dan
+tidak dibatasi filter tahun. Identitas Data Siswa tidak ikut dihapus.
+Identitas form unggah ditampilkan sebagai StaticField karena kanonis pada Data
+Siswa. Warna/radius, toolbar header, pagination footer dan feedback tetap
+mengikuti komponen bersama remake. pdf-lib 1.17.1 dan jszip 3.10.1 ditambahkan;
+Next.js 14.2.35 dan React 18.3.1 tetap.
+
+Pemeriksaan browser membuktikan pencarian kontekstual, 4 mode/11 opsi, validasi
+pasangan, unggah/status, lihat Blob, overwrite Batal/Timpa, byte PDF/KK dan ZIP,
+isi cetak, blokir kenaikan sebelum arsip, arsip kedua bagian kelas 9 dan kenaikan
+seluruh tingkat 8/7. Lima peran dicoba: Hapus hanya Admin/Superuser. File bertahan
+pada navigasi/logout/login internal dan hilang setelah reload. Hapus Batal dan
+Konfirmasi tidak menghapus identitas pada Data Siswa. Tutorial file kebesaran
+diuji sampai slide, zoom dan urutan Escape pada dialog berlapis. Model menguji
+tahun terdaftar dan rencana kenaikan; helper unduh bersama mempertahankan nama
+Excel. Ikon Download yang fallback-nya tidak tersedia memakai font lokal.
+
+Lebar 320/390/768/1024/1440px diperiksa tanpa pelebaran halaman/filter; modal
+unggah pada 320/390/768px juga diperiksa. Guru, Wali Kelas, Master Jabatan dan
+Riwayat Penugasan diperiksa ulang pada ponsel/tablet/desktop setelah perubahan
+DataToolbar. Tidak ada page error pada skenario unggah dan responsif yang diuji.
+Lint frontend, build frontend dan build Docusaurus berhasil.
+Bukti: [desktop](/evidence/student-files-desktop.png),
+[ponsel](/evidence/student-files-mobile.png),
+[modal unggah](/evidence/student-files-upload-390.png).
+
+Seluruh perubahan data/file masih memori frontend, bukan arsip sebenarnya.
+Belum ada Go/MySQL/cloud, antrean/poll/retry, pemulihan atau halaman arsip,
+sampah, riwayat dan monitor. Izin fitur masih simulasi; belum ada pembatasan
+record berdasarkan siswa masuk. UI sumber dibandingkan melalui kode/CSS,
+bukan uji piksel browser sumber; cetak fisik dan seluruh variasi dokumen belum
+diuji. [Panduan menu](../panduan-menu/18-arsip-berkas-siswa.md).
+
 ## 22 Desember 2026 - Master Data Siswa mengatur kewajiban isian
 
 Pengaturan memuat Master Data Siswa untuk 68 isian biodata dan Foto Siswa.

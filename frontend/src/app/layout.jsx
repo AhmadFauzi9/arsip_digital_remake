@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/TooltipProvider";
 import { FeedbackProvider } from "@/components/ui/FeedbackProvider";
 import { PreviewSessionProvider } from "@/modules/auth";
 import { StudentRecordsProvider } from "@/modules/students";
+import { StudentFilesStoreProvider } from "@/modules/student-files";
 
 export const metadata = {
   title: "Arsip Digital | SI-MATSAMA",
@@ -16,7 +17,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body><TooltipProvider><ToastProvider><FeedbackProvider><StudentRecordsProvider><PreviewSessionProvider>{children}</PreviewSessionProvider></StudentRecordsProvider></FeedbackProvider></ToastProvider></TooltipProvider></body>
+      <body><TooltipProvider><ToastProvider><FeedbackProvider><StudentRecordsProvider><StudentFilesStoreProvider><PreviewSessionProvider>{children}</PreviewSessionProvider></StudentFilesStoreProvider></StudentRecordsProvider></FeedbackProvider></ToastProvider></TooltipProvider></body>
     </html>
   );
 }

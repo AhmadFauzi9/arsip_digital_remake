@@ -36,7 +36,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
       ? [
           {
             href: "/berkas_siswa/trash_berkas_siswa",
-            label: "Sampah",
+            label: "Sampah Berkas",
             icon: "/icons/trash-white.svg",
             active:
               pathname === "/berkas_siswa/trash_berkas_siswa" ||

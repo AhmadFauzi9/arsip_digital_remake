@@ -33,7 +33,8 @@ Pada sidebar mengecil, teks kelompok disembunyikan dan garis tetap terlihat.
 Kolom di sebelah tombol sidebar dapat mencari halaman. Ketik `profil`,
 `aktivitas`, `keamanan` atau `dashboard`, lalu pilih hasil atau tekan Enter.
 Escape dan klik di luar menutup hasil pencarian. Pencarian ini hanya untuk
-halaman yang tersedia, belum untuk data siswa atau arsip.
+halaman yang tersedia. Khusus [Berkas Siswa](18-arsip-berkas-siswa.md), kolom navbar
+berubah menjadi pencarian data berkas selama berada pada halaman tersebut.
 
 1. Tekan **Refresh** untuk mencoba keadaan memuat lalu kembali ke data contoh.
    Tombol belum membaca data server.
@@ -44,6 +45,7 @@ halaman yang tersedia, belum untuk data siswa atau arsip.
 4. Saat sidebar mengecil, klik induk menu untuk membuka submenu di sampingnya.
    Klik di luar atau tekan Escape untuk menutupnya.
    Submenu [Data Guru](07-data-guru.md) sudah membuka halaman `/guru/data`.
+   **Berkas Siswa** membuka `/berkas_siswa` dengan tabel dan unggah file lokal.
 5. Menu halaman yang belum dibuat membuka toast keterangan pratinjau; tetap berada
    pada dashboard. Surat Menyurat dan tiga menu Buku Induk tetap nonaktif
    mengikuti sumber.

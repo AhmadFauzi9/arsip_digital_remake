@@ -3,6 +3,11 @@ title: 15. Responsivitas aplikasi
 sidebar_position: 15
 ---
 
+DataToolbar juga mendukung halaman tanpa pencarian tabel, misalnya Berkas Siswa
+yang memakai pencarian navbar. Atribut `data-has-search` mengatur susunan dua area
+filter/aksi dan pengukuran tidak mencadangkan 180px untuk input yang tidak ada.
+Panel filter dan kebab tetap memakai komponen bersama.
+
 ## Perilaku tampilan
 
 - Filter tidak memakai geser horizontal. Lebar jumlah baris, urutan, tingkat,

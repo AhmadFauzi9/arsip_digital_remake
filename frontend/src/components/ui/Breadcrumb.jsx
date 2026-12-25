@@ -88,11 +88,11 @@ const Breadcrumb = ({
                 </span>
               )}
 
-              {isLast ? (
+              {isLast || !item.href ? (
                 // Item Terakhir: Teks mati (bukan link)
                 <span
                   className="breadcrumb-link current text-brand-700 font-semibold cursor-default"
-                  aria-current="page"
+                  aria-current={isLast ? "page" : undefined}
                 >
                   {item.label}
                 </span>

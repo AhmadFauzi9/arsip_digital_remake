@@ -26,6 +26,7 @@ Pengelolaan paket memakai pnpm 12.23.0.
 | Profil Saya | Biodata diri, foto, username/email dan validasi ganti password dalam satu halaman; hanya state sementara |
 | Data Guru | Tabel, pencarian, tambah/edit/hapus, detail dan simulasi akun; data contoh sementara |
 | Wali Kelas | Penugasan per kelas/tahun, detail, penggantian dan penghapusan; sementara |
+| Berkas Siswa | Tabel sumber SI-MATSAMA, unggah lokal, lihat, PDF/ZIP, cetak serta arsip/kenaikan dalam memori; [panduan](panduan-menu/18-arsip-berkas-siswa.md) |
 | Aktivitas Akun | Data contoh dan riwayat tindakan simulasi pada tab yang sedang dibuka |
 | Keamanan Akun | Alur coba Authenticator, kode cadangan, email dan sesi; tidak mengaktifkan keamanan nyata |
 | Backend Go dan MySQL | Rencana tahap berikutnya; belum dibuat |

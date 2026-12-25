@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import useRowSelection from "@/hooks/useRowSelection";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { useMasterData } from "@/modules/master";
 import { usePreviewSession } from "@/modules/auth/context";
@@ -12,7 +13,8 @@ import { readStudentWorkbook, writeStudentWorkbook } from "../models/studentWork
 export default function useStudentsController() {
   const store = useStudents(), master = useMasterData(), notify = useFeedback(), { user } = usePreviewSession();
   const [query, setQuery] = useState(""), [classFilter, setClassFilter] = useState(""), [status, setStatus] = useState(""), [sort, setSort] = useState("");
-  const [pageSize, setSize] = useState(10), [page, setPage] = useState(1), [selected, setSelected] = useState([]);
+  const [pageSize, setSize] = useState(10), [page, setPage] = useState(1);
+  const { selected, setSelected, select, selectPage } = useRowSelection(store.students);
   const [dialog, setDialog] = useState(null), [draft, setDraft] = useState(null), [section, setSection] = useState("identitas");
   const [busy, setBusy] = useState(false), locked = useRef(false), [importRows, setImportRows] = useState([]), [fileName, setFileName] = useState("");
   const [visiblePasswords, setVisiblePasswords] = useState([]);
@@ -88,8 +90,7 @@ export default function useStudentsController() {
       if (issue) { notify(issue, "validation"); return; }
       setDraft(row => ({ ...row, [key]: value }));
     },
-    select: (id, checked) => setSelected(ids => checked ? [...new Set([...ids, id])] : ids.filter(value => value !== id)),
-    selectPage: checked => setSelected(ids => checked ? [...new Set([...ids, ...shown.map(row => row.id)])] : ids.filter(id => !shown.some(row => row.id === id))),
+    select, selectPage: checked => selectPage(shown, checked),
     setQuery: value => { setQuery(value); setPage(1); }, setClassFilter: value => { setClassFilter(value); setPage(1); }, setStatus: value => { setStatus(value); setPage(1); }, setSort: value => { setSort(value); setPage(1); }, setPageSize: value => { setSize(value); setPage(1); },
     reset: () => { setQuery(""); setClassFilter(""); setStatus(""); setSort(""); setPage(1); },
   };
