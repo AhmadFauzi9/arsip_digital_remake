@@ -83,8 +83,8 @@ Rincian rancangan teknis ada pada
    nama, NISN, induk atau kelas dalam berkas siswa. Pada ponsel, tekan ikon
    kaca pembesar untuk membuka pencarian. Keluar dari halaman ini mengembalikan
    pencarian halaman biasa.
-2. Gunakan jumlah tampilan, urutan, Tingkat, Bagian, Tahun Ajaran dan
-   **Filter keterangan**. Bagian baru bisa dipilih setelah Tingkat.
+2. Gunakan jumlah tampilan, urutan, Kelas, Bagian, Tahun Ajaran dan
+   **Filter keterangan**. Bagian baru bisa dipilih setelah Kelas.
    Pada layar sempit, tombol filter membuka panel; tidak ada geser horizontal
    pada area filter. Tabel tetap dapat digeser untuk membaca semua kolom.
 3. Tabel menampilkan No, Induk, NISN, Nama, Kelas, Tahun Ajaran,
@@ -136,13 +136,20 @@ situs eksternal. Aplikasi ini tidak mengirim file ke situs tersebut secara otoma
 - **Download** menghasilkan ijazah PDF gabungan dan KK dalam format aslinya.
   File ijazah utuh tidak digandakan menjadi dua halaman. Bila hanya sebagian
   tersedia, bagian yang tersedia tetap diunduh disertai informasi singkat.
-- Pilih satu kelas sebelum **Download Semua Berkas (ZIP)**. ZIP berisi folder
+- Pilih satu kelas sebelum **Download ZIP**. ZIP berisi folder
   per siswa, ijazah gabungan dan KK. File kosong tidak dibuat.
-- **Cetak Tabel yang Ditampilkan** mencetak halaman tabel yang sedang terlihat,
+- **Cetak Tabel** mencetak halaman tabel yang sedang terlihat,
   bukan seluruh halaman pagination. Pilih satu kelas dengan satu tahun yang
   jelas. Wali diambil dari penugasan kelas/tahun yang sama; hubungan wali yang
   tidak dapat diverifikasi harus diperbaiki dahulu. Cetak mengikuti kepala
   sekolah dan nama sekolah bawaan sumber, belum pengaturan identitas sekolah.
+  Layout mengikuti SI-MATSAMA: judul/kop bergaris, kelas dan wali di kiri,
+  tanggal di kanan, header tabel abu-abu dengan Ijazah Depan/Belakang,
+  badge keterangan berwarna serta tanda tangan kepala madrasah dan wali.
+  Berlaku juga untuk Cetak Tabel di Arsip Tersimpan. Checkbox dan tombol aksi
+  tidak dicetak. Margin halaman 5 mm dengan ruang dalam 20 px mengikuti sumber;
+  ukuran kertas checklist mengikuti pilihan dialog browser. Aktifkan cetak
+  latar belakang bila printer/browser tidak menampilkan warna badge.
 
 ## Tambah dari Master Data Siswa
 
@@ -177,7 +184,7 @@ Admin/Superuser mendapat tindakan berikut setelah memilih satu kelas:
    8 dan 9 tahun asal kosong. Tahun tujuan berikutnya serta kelas tujuan dengan
    bagian yang sama harus tersedia di master. Contoh 2026/2027 → 2027/2028.
 4. **Hapus** per siswa memindahkan record berkas ke status Sampah.
-   **Hapus Semua Data Kelas** mencakup seluruh record aktif kelas terpilih,
+   **Hapus Semua Data** mencakup seluruh record aktif kelas terpilih,
    termasuk saat filter tahun dipilih, mengikuti cakupan tindakan sumber.
    Selalu baca konfirmasi. Identitas dan akun pada Data Siswa tidak ikut dihapus.
 
@@ -205,18 +212,18 @@ ditampilkan dalam Asia/Jakarta, filter Tanggal/Bulan/Tahun memakai tanggal kalen
 Cari nama/NISN/keterangan, pilih status dan urutan nama atau tanggal dua arah.
 Ekspor Excel mengunduh seluruh hasil filter, bukan hanya halaman atau checkbox.
 Periksa membersihkan pilihan dan memberi informasi bahwa ini masih pratinjau.
-Detail menampilkan informasi yang tersedia. Hapus memberi modal bahwa penghapusan
-log belum didukung, mengikuti batas kontrak sumber. Tidak ada log yang dihapus.
+Detail menampilkan informasi yang tersedia. **Hapus Log** memberi modal bahwa
+penghapusan log belum didukung, mengikuti batas kontrak sumber. Tidak ada log yang dihapus.
 Tindakan Tunggu/Unggah ulang/Hubungi admin pada dummy hanya informasi skenario,
 belum tautan retry server. File/proses server tidak dikarang. Reload mengembalikan
 dummy dan menghapus log simulasi. Ini belum audit trail server.
 
-Admin/Superuser membuka Berkas Siswa → Sampah. Tabel, filter tingkat/bagian,
+Admin/Superuser membuka Berkas Siswa → Sampah. Tabel, filter kelas/bagian,
 tahun, urutan, keterangan, pagination dan toolbar selalu tampil saat kosong.
 Enam data dummy berawalan TRASH disediakan untuk pratinjau, dengan PDF DUMMY
 sesuai keterangan. Data yang dihapus dari daftar aktif masuk store sampah yang sama.
 
-Centang baris lalu pilih Pulihkan Terpilih atau Hapus Permanen Terpilih.
+Centang baris lalu pilih Pulihkan Terpilih atau Hapus Permanen.
 Aksi per baris juga tersedia melalui titik tiga. Keduanya meminta konfirmasi.
 Pulihkan mengembalikan record/file ke Berkas Siswa aktif; hapus permanen hanya
 menghapus record/file berkas, bukan biodata/akun siswa. Tanpa pilihan muncul
@@ -226,9 +233,9 @@ reload mengembalikan fixture. Belum ada pemulihan atau penghapusan pada server.
 
 ## Arsip Tersimpan
 
-Buka Berkas Siswa ? Arsip Tersimpan. Tabel, filter dan toolbar selalu tampil,
+Buka Berkas Siswa → Arsip Tersimpan. Tabel, filter dan toolbar selalu tampil,
 termasuk saat arsip kosong. Pilih tahun pada filter untuk membatasi daftar.
-Contoh: pilih Tingkat 9, Bagian A pada daftar aktif, lalu Arsipkan Kelas dan
+Contoh: pilih Kelas 9, Bagian A pada daftar aktif, lalu Arsipkan Kelas dan
 konfirmasi. Buka Arsip Tersimpan, pilih tahun yang sama: siswa kelas IX A
 berpindah dari daftar aktif ke arsip.
 
@@ -242,7 +249,7 @@ ketika objek PDF contoh tersedia; lihat/download memakai file contoh tersebut.
 Variasi keterangan hanya contoh tampilan, bukan hasil verifikasi berkas.
 Data contoh kembali saat reload; file PDF pribadi tidak disertakan.
 
-Filter tingkat/bagian, urutan, keterangan, pencarian navbar dan pagination
+Filter kelas/bagian, urutan, keterangan, pencarian navbar dan pagination
 memakai komponen yang sama. Halaman utama dapat menyaring semua tahun; rute
 arsip per tahun tetap mengunci tahun sesuai alamat yang dibuka. Aksi baris
 hanya Lihat Ijazah Depan, Lihat Transkrip, Lihat KK dan Download; toolbar
@@ -253,3 +260,7 @@ mengikuti mode baca sumber. Arsip kosong menampilkan pesan kosong.
 Snapshot identitas/kelas disimpan ketika diarsipkan, termasuk nama kelas dan
 file yang tersedia. Data tetap memori frontend, bertahan navigasi internal dan
 hilang setelah reload. Ini belum penyimpanan arsip permanen.
+
+Filter Kelas/Bagian memakai komponen bersama: Bagian aktif setelah Kelas
+dipilih, opsinya mengikuti kelas tersebut dan direset saat Kelas berubah.
+Perubahan berlaku pula di ponsel melalui panel filter yang sama.

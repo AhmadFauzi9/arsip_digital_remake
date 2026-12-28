@@ -1,56 +1,111 @@
-﻿---
-title: 09. Master Tahun Ajaran
+---
+title: 09. Periode Akademik
 sidebar_position: 9
 ---
 
-## Membuka tahun ajaran
+## Tujuan dan kondisi saat ini
 
-Buka ikon pengaturan navbar → **Master Tahun Ajaran**, atau cari `master tahun`.
-Halaman berada di `/settings/master/tahun`.
+**Periode Akademik** menggantikan menu tahun ajaran sebelumnya. Buka ikon
+Pengaturan pada navbar → **Periode Akademik**, atau cari tahun/semester/periode.
+Alamat tetap "/settings/master/tahun" agar tautan lama tetap berlaku.
 
-Susunan mengikuti SI-MATSAMA: kartu Tahun Pelajaran Aktif di kiri, lalu tabel
-di kanan. Tambah Tahun Ajaran berada di kanan header dan membuka modal.
-Pada ponsel, kartu aktif berada di atas tabel dan tombol tambah berupa ikon plus.
-Data awal 2024/2025 sampai 2027/2028; tahun aktif awal 2026/2027.
+Satu periode aktif adalah pasangan **tahun ajaran dan semester** yang menjadi
+pilihan awal modul akademik dalam portal ini. Data awal: 2026/2027 Ganjil,
+pengisian nilai Dibuka. Tahun contoh tersedia dari 2024/2025 sampai 2027/2028.
+Pasangan lain diawali Ditutup. Seluruh perubahan masih pratinjau frontend.
 
-## Menambah dan mengedit
+Kartu Periode Aktif berada di kiri dan daftar tahun di kanan. Pada ponsel,
+kartu aktif berada di atas tabel. Tombol Tambah Tahun Ajaran tetap di header;
+tabel menampilkan semua tahun tanpa filter atau pagination.
 
-1. Klik **Tambah Tahun Ajaran** di header, lalu isi **Tahun Mulai**, misalnya `2028`.
-2. Format Tahun Ajaran dihitung otomatis menjadi `2028/2029`.
-3. Klik **Simpan**. Tahun mulai harus empat angka antara 2000–2199, tanpa
-   duplikat. Tahun baru berstatus **Tidak aktif**.
-4. Klik ikon **Edit** pada kolom Aksi. Isian tahun mulai muncul langsung di tabel;
-   ubah misalnya menjadi `2029`, lalu klik **Simpan** untuk menjadi `2029/2030`.
-5. **Batal** pada baris menutup editor tanpa menerapkan draft. Tombol silang
-   mengosongkan input. Draft tambah dan edit terpisah.
+## Mengganti periode aktif
 
-Tabel tanpa pencarian, filter status atau pagination. Aksi per baris memakai
-tombol ikon langsung Aktifkan, Edit dan Hapus. Daftar panjang digulir di dalam panel.
+1. Klik **Ubah Periode** pada kartu aktif, atau ikon **Atur periode** pada baris tahun.
+2. Pilih **Tahun Ajaran** dan **Semester**: Ganjil atau Genap.
+3. Baca keterangan lalu klik **Aktifkan**. Batal menutup tanpa perubahan.
+4. Kartu aktif dan dashboard langsung menampilkan pasangan yang dipilih.
+   Buka Guru Mapel, Raport Semester atau Raport STS: pilihan awal mengikuti
+   tahun dan semester tersebut. Tahun pada Wali Kelas/Master Jabatan mengikuti tahun aktif.
 
-## Mengaktifkan dan menghapus
+Contoh: aktifkan 2027/2028 Genap. Penugasan 2026/2027 tetap pada tahun asal,
+bukan otomatis disalin. Tugas semester Ganjil juga tidak menjadi Genap.
+Gunakan alur Salin Penugasan untuk melanjutkan wali/jabatan setelah meninjau konflik.
 
-- Klik ikon **Aktifkan**, periksa konfirmasi lalu klik Aktifkan.
-  Kartu kiri dan dashboard langsung mengikuti tahun tersebut. Tahun sebelumnya
-  menjadi tidak aktif; selalu hanya satu tahun aktif. Item Aktifkan untuk tahun aktif
-  dinonaktifkan.
-- Klik ikon **Hapus**, lalu konfirmasi. Tahun aktif tidak dapat dihapus;
-  aktifkan tahun lain terlebih dahulu.
-- Tahun yang dipakai penugasan wali kelas tidak dapat dihapus atau diganti
-  identitasnya, meskipun berstatus tidak aktif. Penolakan memakai modal
-  **Periksa data** dan mempertahankan draft.
+Filter historis tetap boleh dipilih manual. Membuka ulang halaman memulai dari
+periode aktif; mengganti filter halaman tidak mengganti periode global.
+Draft tahun/semester yang sudah dipilih pengguna tidak dipindahkan diam-diam.
 
-Pergantian tahun aktif tidak memindahkan siswa atau penugasan. Semua tahun tetap
-tersedia di modal penugasan guru; modal baru memilih tahun aktif secara otomatis.
-Statistik siswa/guru serta grafik dashboard masih contoh awal.
+## Membuka dan menutup pengisian nilai
 
-## Batas penyimpanan
+1. Periksa tahun dan semester pada kartu aktif.
+2. Klik **Tutup Pengisian Nilai** atau **Buka Pengisian Nilai**.
+3. Periksa periode pada modal dan klik **Konfirmasi**.
 
-Tahun yang masih dipakai penugasan Master Jabatan/organisasi juga tidak dapat
-diubah identitasnya atau dihapus. Pindahkan atau hapus penugasan terkait di
-[Master Jabatan](12-koordinator.md) terlebih dahulu. Aturan tahun aktif tetap berlaku.
+Status disimpan terpisah untuk setiap pasangan tahun/semester. Mengaktifkan
+periode lain tidak otomatis membukanya. Ketika kembali ke suatu periode,
+statusnya mengikuti pengaturan terakhir selama sesi tersebut.
 
-State hanya memori frontend. Navigasi internal mempertahankannya, sedangkan
-reload, logout dan menutup tab mereset data. Belum ada backend Go/MySQL,
-pembatasan akses nyata, semester atau perubahan arsip siswa.
+**Frontend saat ini:** [Setor Nilai](32-setor-nilai.md) memakai status ini untuk
+menutup input, impor, isi cepat, penyimpanan draft dan pengiriman setoran pada
+periode tertutup. [Leger Nilai](33-leger-nilai.md) juga mengikuti periode aktif
+untuk perubahan/kunci; pembacaan boleh memilih periode lain. Pemeriksaan server
+belum tersedia.
+Menutup nilai tidak menonaktifkan akun, melepas tugas, menghalangi upload PDF,
+atau mengunci biodata, arsip, cetak dan unduhan. Pengaturan periode dan tahun
+hanya dapat diubah Admin/Superuser pada simulasi frontend, termasuk pemeriksaan mutasi.
 
-Lihat [Master Kelas](08-master-kelas.md) dan [Data Guru](07-data-guru.md).
+## Menambah, mengedit dan menghapus tahun
+
+1. Klik **Tambah Tahun Ajaran**, isi Tahun Mulai, misalnya 2028.
+2. Format 2028/2029 dihitung otomatis. Klik **Simpan**.
+   Tahun mulai harus empat angka antara 2000–2199 dan tidak duplikat.
+3. Tahun baru belum aktif; kedua semesternya Ditutup. Pilih melalui Ubah Periode
+   apabila sudah siap digunakan.
+4. Ikon **Edit** membuka isian tahun mulai di tabel. Simpan atau Batal tersedia langsung.
+5. Ikon **Hapus** membuka konfirmasi. Tahun aktif atau tahun yang masih dirujuk
+   biodata, penugasan, riwayat, antrean raport, berkas siswa, ijazah atau SKL tidak dapat dihapus.
+   Penggantian nama tahun yang masih dirujuk juga ditolak.
+
+Aksi tabel tetap berupa ikon langsung sesuai pengecualian Master Kelas/Tahun.
+Kelas tetap merupakan daftar bersama lintas tahun, bukan dibuat ulang tiap semester.
+
+## Hubungan dengan seluruh modul
+
+| Modul | Pemakaian periode |
+| --- | --- |
+| Dashboard | Tahun, semester dan status pengisian nilai aktif dari sumber bersama; angka/grafik contoh tetap dummy |
+| Wali Kelas dan Master Jabatan | Pilihan awal tahun aktif; relasi tetap tahunan, tidak dibagi dua semester |
+| Guru Mapel | Pilihan awal tahun dan semester aktif; tugas lama tetap pada pasangan asal |
+| Setor Nilai | Tugas guru sesuai periode aktif; penulisan nilai hanya saat Dibuka, draft/setoran lama tetap pada key periode asal |
+| Riwayat Penugasan dan Guru Nonaktif | Riwayat lintas tahun tetap dapat dibaca; target salin wali/jabatan mengikuti tahun aktif, tidak menyalin tugas mapel |
+| Tambah/Impor Guru dan Detail Guru | Penugasan awal dan detail mengikuti tahun aktif; tahun dalam impor eksplisit tetap divalidasi terhadap master |
+| Data Siswa dan Alumni | Tahun masuk awal dan tahun kelulusan awal mengikuti tahun aktif; biodata/kelas/kelulusan yang sudah tersimpan tidak berubah |
+| Berkas Siswa | Upload baru memakai tahun aktif bila tidak ada tahun yang dipilih; arsip/trash memakai tahun record asal |
+| Raport Semester dan STS | Tahun dan semester awal pada filter/upload mengikuti periode aktif; antrean PDF mempertahankan pasangan saat unggah |
+| Ijazah dan SKL | Upload baru menawarkan tahun aktif sebagai tahun lulus; edit dan arsip lama mempertahankan nilainya |
+| Kleper, ekspor dan cetak | Pilihan tahun dari master yang sama; hasil mengikuti record/filter, bukan mengganti tahun masuk/keluar |
+| Profil, akun, hak akses, log dan monitoring | Tidak dipisah semester; periode tidak mengubah identitas, kredensial, izin atau tanggal log |
+| Mata Pelajaran, Master Kelas dan aturan biodata siswa | Katalog bersama lintas periode; tidak disalin saat ganti semester |
+
+Raport saat ini menampilkan calon arsip dari data siswa pada tahun aktif dan
+antrean PDF yang belum diverifikasi OCR. Tabel tahun lama dapat kosong bila belum
+ada arsip terverifikasi; pergantian periode tidak menghasilkan arsip historis baru.
+Berkas aktif tanpa upload hanya memakai tahun aktif sebagai konteks calon upload;
+file yang sudah diunggah memiliki tahun tersimpan sendiri.
+
+## Penyimpanan dan integrasi berikutnya
+
+Navigasi internal mempertahankan master/periode dan data dalam memori portal.
+Reload, logout/login internal, pergantian akun atau menutup tab mereset master,
+periode dan penugasan ke contoh awal. Data siswa dan berkas pada provider root
+memiliki batas reset sendiri: bertahan logout internal dan direset saat reload.
+Ini belum pengaturan sekolah yang tersimpan lintas pengguna/perangkat.
+
+Pekerjaan ini menghubungkan modul yang relevan dalam **aplikasi remake ini**.
+Source dan backend RADISTER/SI-MATSAMA lain tidak diubah. Penyatuan antar aplikasi
+memerlukan sumber periode pada backend bersama; rencananya dijelaskan pada
+[catatan teknis master](../frontend/09-modul-master.md#rencana-backend-dan-penyatuan-aplikasi).
+Tidak ada backend Go/MySQL, autentikasi nyata atau migrasi data pada pekerjaan ini.
+
+Lihat [Master Kelas](08-master-kelas.md), [Guru Mapel](30-guru-mapel.md),
+[Riwayat Penugasan](13-riwayat-penugasan.md) dan [Raport Semester](19-arsip-raport-semester.md).

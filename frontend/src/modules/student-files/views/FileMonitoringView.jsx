@@ -1,4 +1,5 @@
 "use client";
+import { MENU_ICONS } from "@/utils/menuIcons";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { usePreviewSession } from "@/modules/auth/context";
 import { isAdminRole } from "@/utils/previewRoles";
@@ -11,7 +12,7 @@ export default function FileMonitoringView() {
   const { user } = usePreviewSession();
   if (!isAdminRole(user?.role)) return <section className="data-card"><h1>Halaman khusus Admin/Superuser</h1><p>Pemantauan seluruh proses ditujukan untuk pengelola.</p></section>;
   return <section className="master-data-page monitoring-plan">
-    <header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon name="arrows-rotate" source="fontawesome" /></span><div><h1>Pemantauan Berkas</h1><Breadcrumb items={[{ label: "Beranda", href: "/home" }, { label: "Pemantauan Berkas" }]} /></div></header>
+    <header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon src={MENU_ICONS.information} /></span><div><h1>Pemantauan Berkas</h1><Breadcrumb items={[{ label: "Beranda", href: "/home" }, { label: "Pemantauan Berkas" }]} /></div></header>
     <section className="data-card monitoring-overview"><div className="monitoring-title"><span className="monitoring-badge">Rancangan backend</span><span className="monitoring-date">Catatan · 25 Desember 2026</span></div><h2>Pemulihan ditangani oleh sistem</h2><p>Upload, pembersihan, pemindahan dan restore direncanakan berjalan otomatis. Halaman ini menjadi tempat melihat perkembangan dan memeriksa kasus yang membutuhkan keputusan admin.</p><div className="monitoring-principle ui-inset"><Icon name="shield-halved" source="fontawesome" /><div><strong>Satu tindakan, satu proses yang dapat dilanjutkan</strong><p>Dengan idempotensi, klik ganda atau pengiriman ulang perintah yang sama tidak membuat pekerjaan ganda. Sistem melanjutkan tahap yang tertunda menggunakan identitas operasi yang sama.</p></div></div></section>
     <section className="data-card"><div className="monitoring-section-heading"><h2>Alur penanganan otomatis</h2><span>Rencana</span></div><div className="monitoring-steps">{RECOVERY_PLAN.map((item,index)=><article className="ui-inset" key={item.title}><span className="monitoring-step-number">{index+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></section>
     <section className="data-card"><h2>Ketika terjadi kendala</h2><div className="data-table-scroll"><table className="data-table monitoring-state-table"><thead><tr><th>Kondisi</th><th>Penanganan yang direncanakan</th></tr></thead><tbody>{RECOVERY_STATES.map(([condition,action])=><tr key={condition}><td>{condition}</td><td>{action}</td></tr>)}</tbody></table></div><p className="monitoring-callout">Dijadwalkan berarti masuk antrean, belum berarti selesai. Status gagal atau terputus juga belum membuktikan bahwa tidak ada perubahan.</p></section>

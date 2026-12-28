@@ -1,0 +1,16 @@
+.diploma-table { min-width:1200px; }
+.diploma-table td { vertical-align:middle; }
+.diploma-edit-table { min-width:2100px; }
+.diploma-edit-table td { min-width:190px; vertical-align:top; }
+.dashboard-compact .dashboard-content-wrapper .diploma-history-table tbody td { font-size:10.5px; font-weight:400; }
+.diploma-history-table tbody td span { font-weight:400; }
+.diploma-history-table { width:100%; }
+.diploma-history-table :is(th,td) { min-width:110px; }
+.diploma-history-table thead th { text-align:center; }
+.diploma-history-table tbody td:first-child,.diploma-history-table thead tr:first-child th:first-child { min-width:28px; }
+.diploma-history-table tbody td:nth-child(2),.diploma-history-table thead tr:first-child th:nth-child(2) { min-width:42px; }
+.diploma-history-table tbody td:last-child,.diploma-history-table thead tr:first-child th:last-child { min-width:48px; }
+.diploma-history-table :is(th,td)[data-history-field]:is([data-history-field="nisn"],[data-history-field="year"],[data-history-field="date"],[data-history-field="actions"]) { width:1%; min-width:0; white-space:nowrap; }
+.diploma-history-table .diploma-diff-before { color:#b82e48; }
+.diploma-history-table .diploma-diff-after { color:#087a50; }
+.diploma-history-table .diploma-diff-same { color:#718393; }

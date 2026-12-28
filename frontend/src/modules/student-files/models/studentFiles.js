@@ -1,3 +1,4 @@
+import { matchesClassFilter } from "@/utils/classFilters";
 import { assignmentClassParts } from "@/utils/assignments";
 
 export const FILE_PAGE_SIZES = [10, 25, 50, 100];
@@ -37,7 +38,7 @@ export function buildFileRows(students, entries, master, includeInactive = false
 }
 export function filterFileRows(rows, { query, grade, section, year, description, sort }) {
   const text = query.trim().toLocaleLowerCase("id-ID"), ket = description.trim().toLocaleLowerCase("id-ID");
-  return rows.filter(row => (!grade || row.grade === grade) && (!section || row.section === section) && (!year || row.year === year) &&
+  return rows.filter(row => matchesClassFilter(row.className, { grade, section }) && (!year || row.year === year) &&
     (!ket || row.keterangan.toLocaleLowerCase("id-ID").includes(ket)) && (!text || [row.nama, row.nis, row.nisn, row.className, row.year, row.keterangan].some(value => String(value || "").toLocaleLowerCase("id-ID").includes(text))))
     .sort((a, b) => sort === "nama_asc" ? a.nama.localeCompare(b.nama, "id-ID") : sort === "tahun_desc" ? b.year.localeCompare(a.year, "id-ID", { numeric: true }) : sort === "kelas_asc" ? Number(a.grade) - Number(b.grade) || a.section.localeCompare(b.section, "id-ID", { numeric: true }) || a.nama.localeCompare(b.nama, "id-ID") : 0);
 }
@@ -57,7 +58,7 @@ export function validateUpload(row, draft, master) {
   if (!row.nama?.trim() || row.nama.length > 50) return "Nama Siswa wajib diisi, maksimal 50 karakter. Perbaiki melalui Data Siswa.";
   if (!row.classId || !row.className) return "Kelas wajib dipilih melalui Data Siswa.";
   if (!/^\d{4}\/\d{4}$/.test(row.year) || Number(row.year.slice(5)) !== Number(row.year.slice(0, 4)) + 1) return "Tahun ajaran tidak valid.";
-  if (!master.years.some(item => item.name === row.year)) return "Tahun ajaran belum terdaftar pada Master Tahun Ajaran.";
+  if (!master.years.some(item => item.name === row.year)) return "Tahun ajaran belum terdaftar pada Periode Akademik.";
   if (!FILE_DESCRIPTIONS.some(([value]) => value === draft.keterangan)) return "Pilih keterangan yang tersedia.";
   if (!UPLOAD_SCOPES.some(item => item.value === draft.scope)) return "Pilih mode ijazah yang tersedia.";
   if (draft.scope === "lengkap" && Boolean(draft.files.depan) !== Boolean(draft.files.belakang)) return "Untuk mode Depan + Belakang, unggah kedua file. Gunakan Hanya Depan atau Hanya Transkrip untuk satu bagian.";
@@ -67,7 +68,7 @@ export function validateUpload(row, draft, master) {
 export function yearAfter(year) { const start = Number(year.slice(0, 4)); return `${start + 1}/${start + 2}`; }
 export function planPromotion(rows, grade, year, master) {
   const nextYear = yearAfter(year);
-  if (!year || !master.years.some(row => row.name === year) || !master.years.some(row => row.name === nextYear)) return { issue: "Tahun asal dan tujuan harus terdaftar pada Master Tahun Ajaran. Siapkan tahun tujuan terlebih dahulu." };
+  if (!year || !master.years.some(row => row.name === year) || !master.years.some(row => row.name === nextYear)) return { issue: "Tahun asal dan tujuan harus terdaftar pada Periode Akademik. Siapkan tahun tujuan terlebih dahulu." };
   if (rows.some(row => row.year === year && row.grade === "9")) return { issue: `Arsipkan seluruh kelas 9 tahun ${year} terlebih dahulu.` };
   if (grade === "7" && rows.some(row => row.year === year && row.grade === "8")) return { issue: "Kelas 8 harus dinaikkan terlebih dahulu sebelum kelas 7 → 8." };
   const targets = rows.filter(row => row.year === year && row.grade === grade);

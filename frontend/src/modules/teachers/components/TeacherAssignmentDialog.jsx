@@ -1,5 +1,6 @@
 import { useId } from "react";
 import FormDialog from "@/components/ui/FormDialog";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 import Icon from "@/components/ui/Icon";
 import useTeacherAssignmentController from "../controllers/useTeacherAssignmentController";
 
@@ -12,7 +13,7 @@ export default function TeacherAssignmentDialog({ state, teacher }) {
   </>}>
     <form id={formId} className="data-editor" onSubmit={assignment.save}>
       <div className="data-form-grid">
-        <label className="data-field-full">Guru<select aria-label="Guru" required value={draft.teacherId} onChange={event => assignment.changeTeacher(event.target.value)}><option value="">Pilih guru</option>{state.teachers.map(item => <option key={item.id} value={item.id} disabled={!item.active && !state.assignments.some(row => row.teacherId === item.id && row.year === draft.year)}>{item.nama}{!item.active ? " (Nonaktif)" : ""}</option>)}</select></label>
+        <label className="data-field-full">Guru<select aria-label="Guru" required value={draft.teacherId} onChange={event => assignment.changeTeacher(event.target.value)}><option value="">Pilih guru</option>{state.teachers.map(item => <option key={item.id} value={item.id} disabled={Boolean(teacherAssignmentUnavailableReason(item) && !state.assignments.some(row => row.teacherId === item.id && row.year === draft.year && row.className === draft.className))}>{item.nama}{teacherAssignmentUnavailableReason(item) ? " (Tidak tersedia)" : ""}</option>)}</select></label>
         <label>Tahun Ajaran<select aria-label="Tahun Ajaran" required value={draft.year} onChange={event => assignment.changeYear(event.target.value)}>{assignment.yearOptions.map(year => <option key={year}>{year}</option>)}</select></label>
         <label>Kelas<select aria-label="Kelas" required value={draft.className} onChange={event => assignment.changeClass(event.target.value)}><option value="">Pilih kelas</option>{assignment.classOptions.map(className => {
           const occupied = assignment.currentAssignments.find(row => row.className === className && row.teacherId !== Number(draft.teacherId));

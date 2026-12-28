@@ -9,6 +9,15 @@ Panduan pengguna: [Arsip Raport Semester](../panduan-menu/19-arsip-raport-semest
 
 ## Kondisi frontend
 
+Raport STS memakai SemesterReportsView dengan reportType sts. Judul, label,
+ekspor, record key dan antrean membaca reportType bersama; default semester
+mempertahankan alur lama. Tidak menyalin view/controller/style. Kedua jalur
+pengajuan (batch dan edit) menyimpan reportType; antrean menyaring jenis sebelum
+filter tahun/semester. Record lama tanpa jenis dianggap semester. queueAction
+memeriksa jenis sebelum membuka/menghapus. Route sts melalui API publik modul,
+mid hanya redirect. Kunci record mencakup jenis untuk mencegah tabrakan identitas.
+Panduan: [Raport STS](../panduan-menu/20-arsip-raport-sts.md).
+
 MAX_REPORT_BATCH_FILES pada model membatasi satu upload batch hingga 50 PDF.
 MAX_REPORT_PDF_BYTES membatasi setiap PDF hingga 1 MB (1.048.576 byte), termasuk
 PDF pengganti di Edit Terpilih. Pesan validasi dan dialog membaca konstanta yang

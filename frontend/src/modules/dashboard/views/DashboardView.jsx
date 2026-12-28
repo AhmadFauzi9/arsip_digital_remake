@@ -1,4 +1,5 @@
 "use client";
+import { MENU_ICONS } from "@/utils/menuIcons";
 
 import Image from "next/image";
 import useDashboardController from "../controllers/useDashboardController";
@@ -18,7 +19,7 @@ export default function DashboardView() {
   return <div className="dashboard-overview" aria-busy={loading}>
     <header className="overview-heading" data-page-heading="ijazah">
       <div className="overview-heading-copy">
-        <span className="overview-home-icon"><Icon name="house" source="fontawesome" aria-hidden="true" /></span>
+        <span className="overview-home-icon"><Icon src={MENU_ICONS.home} aria-hidden="true" /></span>
         <div><h1>Dashboard Utama</h1><Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Dashboard Utama" }]} /></div>
       </div>
       <span className="overview-demo-badge">Data contoh</span>

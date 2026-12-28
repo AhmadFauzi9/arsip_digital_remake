@@ -1,14 +1,13 @@
 "use client";
+import { MENU_ICONS, menuIconProps } from "@/utils/menuIcons";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
-import Avatar from "@/components/ui/Avatar";
-import { previewRoleLabel } from "@/utils/previewRoles";
 import useSidebarController from "../controllers/useSidebarController";
 
 export default function Sidebar() {
-  const { isCollapsed, toggleSidebar, hydrated, user, role, groups, sections, isActive, isMobile, transitionsReady, tooltip, sidebarRef, flyoutRef, flyout, openMenu, dismissTooltip, showTooltip, toggleMenu, navigate, handleNavigation } = useSidebarController();
+  const { isCollapsed, toggleSidebar, hydrated, groups, sections, isActive, isMobile, transitionsReady, tooltip, sidebarRef, flyoutRef, flyout, openMenu, dismissTooltip, showTooltip, toggleMenu, navigate, handleNavigation } = useSidebarController();
   const visualCollapsed = isCollapsed && !isMobile;
   const renderLink = (item, groupLabel = "", inFlyout = false) => {
     const label = item.disabled ? `${item.label} (Segera Hadir)` : item.label;
@@ -22,7 +21,7 @@ export default function Sidebar() {
       onFocus: event => showTooltip(event, accessibleLabel),
       onBlur: dismissTooltip,
     };
-    const content = <><span className="sidebar-nav-icon"><Icon src={item.icon} aria-hidden="true" /></span><span className="sidebar-nav-label" aria-hidden={visualCollapsed && !inFlyout ? true : undefined}>{item.label}</span></>;
+    const content = <><span className="sidebar-nav-icon"><Icon {...menuIconProps(item.icon)} aria-hidden="true" /></span><span className="sidebar-nav-label" aria-hidden={visualCollapsed && !inFlyout ? true : undefined}>{item.label}</span></>;
     return <li key={item.href || item.label}>
       {item.disabled ? <span {...common} aria-disabled="true" tabIndex={0}>{content}</span> : <Link {...common} href={item.href} aria-current={item.active ? "page" : undefined} prefetch={false} onClick={event => handleNavigation(event, item)}>{content}</Link>}
     </li>;
@@ -34,7 +33,7 @@ export default function Sidebar() {
       <button type="button" className={`sidebar-nav-link sidebar-parent-toggle${group.items.some(item => item.active) ? " active" : ""}`} aria-label={group.title}
         aria-expanded={!!opened} aria-controls={`sidebar-submenu-${group.key}`} onClick={event => toggleMenu(group, event)}
         onMouseEnter={event => showTooltip(event, group.title)} onMouseLeave={dismissTooltip} onFocus={event => showTooltip(event, group.title)} onBlur={dismissTooltip}>
-        <span className="sidebar-nav-icon"><Icon src={group.icon} aria-hidden="true" /></span>
+        <span className="sidebar-nav-icon"><Icon {...menuIconProps(group.icon)} aria-hidden="true" /></span>
         <span className="sidebar-nav-label" aria-hidden={visualCollapsed ? "" : undefined}>{group.title}</span><span className={`sidebar-parent-chevron${opened ? " is-open" : ""}`} aria-hidden="true"><Icon name="chevron-right" /></span>
       </button>
       <ul id={visualCollapsed ? undefined : `sidebar-submenu-${group.key}`} className={`sidebar-menu-list sidebar-submenu-list${!visualCollapsed && opened ? " is-open" : ""}`} style={{"--submenu-height": `${Math.max(0, group.items.length * 38 - 4)}px`}} aria-hidden={visualCollapsed || !opened} inert={visualCollapsed || !opened ? "" : undefined}>
@@ -55,7 +54,7 @@ export default function Sidebar() {
       </div>
       <div className="sidebar-brand-divider" aria-hidden="true" />
       <nav className="sidebar-navigation" aria-label="Menu utama" onScroll={dismissTooltip}>
-        <ul className="sidebar-menu-list sidebar-home">{renderLink({href: "/home",label: "Dashboard",icon: "/icons/home-alt.svg",active: isActive("/home")})}</ul>
+        <ul className="sidebar-menu-list sidebar-home">{renderLink({href: "/home",label: "Dashboard",icon: MENU_ICONS.home,active: isActive("/home")})}</ul>
         {sections.filter(section => section.items.length).map(section => <section
           key={section.key} className="sidebar-section" aria-labelledby={`sidebar-section-${section.key}`}>
           <h2 id={`sidebar-section-${section.key}`} className="sidebar-group-heading"><span>{section.title}</span></h2>
@@ -64,12 +63,6 @@ export default function Sidebar() {
           </ul>
         </section>)}
       </nav>
-      <div className="sidebar-user-footer sidebar-account-footer">
-        <div className="profile-section sidebar-account-profile">
-          <Avatar name={user.name} src={user.photo_url} size={36} className="profile-avatar sidebar-account-avatar" />
-          <div className="sidebar-account-label" aria-hidden={visualCollapsed ? "" : undefined}><strong>{user?.username || user?.name || "Guest"}</strong><span>{previewRoleLabel(role)}</span></div>
-        </div>
-      </div>
     </aside>
     {isCollapsed && flyout && popupGroup && typeof document !== "undefined" && createPortal(<div ref={flyoutRef} className="sidebar-nested-flyout" role="group" aria-label={popupGroup.title} style={{top: flyout.top, left: flyout.left, "--flyout-arrow-top": `${flyout.arrowTop}px`}}>
       <ul id={`sidebar-submenu-${popupGroup.key}`} className="sidebar-menu-list">{popupGroup.items.map(item => renderLink(item, popupGroup.title, true))}</ul>

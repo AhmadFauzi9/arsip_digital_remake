@@ -1,0 +1,10 @@
+/* Shell only. Paper layout lives in isolated /reports/radister.css. */
+.ledger-report-dialog { width:min(940px,100%); }
+.ledger-report-dialog .ui-form-dialog-body { background:#edf1ef; }
+.ledger-report-dialog .data-editor { min-width:0; }
+.ledger-report-sheet { overflow-x:auto; }
+.ledger-report-frame { display:block; width:100%; min-width:720px; border:0; background:#f1f5f9; }
+.ledger-report-navigation { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+.ledger-report-navigation button { padding:6px 10px; border:1px solid #d8e4dd; border-radius:var(--radius-input); background:white; font:inherit; }
+.ledger-report-navigation button:disabled { opacity:.4; cursor:not-allowed; }
+.ledger-report-navigation span { white-space:nowrap; font-size:11px; }

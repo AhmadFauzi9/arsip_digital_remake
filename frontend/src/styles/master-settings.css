@@ -109,3 +109,8 @@
 }
 .master-settings-layout .master-year-current-card .master-year-current-body .master-year-current-code { font-size:22px; }
 .master-create-fields { padding:14px; border:1px solid #e2e8f0; border-radius:var(--radius-inset); background:#f8fafc; }
+
+/* Shared period controls keep the existing active-year card. */
+.master-period-semester { margin-top:8px; padding:4px 12px; border-radius:var(--radius-pill,999px); background:#e5f2ec; color:#075443; font-size:12px; }
+.master-period-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; width:100%; }
+.master-period-actions button { flex:1 1 180px; min-height:36px; }

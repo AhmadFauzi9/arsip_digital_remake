@@ -28,7 +28,7 @@ export default function TeacherDialogs({ state }) {
     <form id={formId} className="data-editor" onSubmit={state.save}>
       <div className="data-form-grid">
         {TEACHER_EDIT_FIELDS.map(field => <label key={field.key}>{field.label}
-          <TeacherFieldInput field={field} value={draft[field.key]} today={today} onChange={value => change(field.key, value)} />
+          <TeacherFieldInput field={field.key === "kode_guru" ? { ...field, required: kind === "create" } : field} value={draft[field.key]} today={today} onChange={value => change(field.key, value)} />
         </label>)}
       </div>
       {kind === "create" && <TeacherInitialAssignments state={state} />}

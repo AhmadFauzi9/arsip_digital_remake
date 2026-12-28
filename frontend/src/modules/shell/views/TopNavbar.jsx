@@ -9,7 +9,7 @@ import useNavbarController from "../controllers/useNavbarController";
 import NavbarSearch from "./NavbarSearch";
 
 export default function TopNavbar() {
-  const { pathname, isCollapsed, toggleSidebar, role, username, avatarSrc, openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef, canShowSettings, canOpenSettingsPage, canRegister, isRegisterOpen, openRegister, requestLogout, openNotifications } = useNavbarController();
+  const { pathname, isCollapsed, toggleSidebar, role, username, avatarSrc, periodYear, periodSemester, openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef, canShowSettings, canOpenSettingsPage, canRegister, isRegisterOpen, openRegister, requestLogout, openNotifications } = useNavbarController();
   return (
     <header className="dashboard-top-navbar" ref={headerRef}>
       <div className="top-navbar-start">
@@ -34,6 +34,25 @@ export default function TopNavbar() {
       <NavbarSearch />
 
       <div className="top-navbar-end">
+        {(() => {
+          const periodContent = <>
+            <OutlineIcon name="calendar-days" aria-hidden="true" />
+            <span className="top-navbar-period-text">
+              <strong>{periodYear}</strong>
+              {periodSemester && <span className="top-navbar-period-semester">Semester {periodSemester}</span>}
+            </span>
+          </>;
+          return canOpenSettingsPage ? (
+            <Link href="/settings/master/tahun" className="top-navbar-period is-link" prefetch={false} title="Kelola Periode Akademik" aria-label={`Periode Aktif: ${periodYear}${periodSemester ? ` Semester ${periodSemester}` : ""}`}>
+              {periodContent}
+            </Link>
+          ) : (
+            <div className="top-navbar-period" title="Periode Akademik Aktif" aria-label={`Periode Aktif: ${periodYear}${periodSemester ? ` Semester ${periodSemester}` : ""}`}>
+              {periodContent}
+            </div>
+          );
+        })()}
+        <span className="top-navbar-divider" aria-hidden="true" />
         <div className="top-navbar-menu-wrap">
           <button
             type="button"
@@ -79,7 +98,7 @@ export default function TopNavbar() {
                       className="top-navbar-dropdown-link"
                       prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
-                      <Icon name="gear" style={{width:18,height:14}} aria-hidden="true" />
+                      <OutlineIcon name="gear" aria-hidden="true" />
                       Hak Akses
                     </Link>
                     <Link
@@ -94,7 +113,7 @@ export default function TopNavbar() {
                       className="top-navbar-dropdown-link"
                       prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
-                      <Icon name="school" style={{width:18,height:14}} aria-hidden="true" />
+                      <OutlineIcon name="school" aria-hidden="true" />
                       Master Kelas
                     </Link>
                     <Link
@@ -108,15 +127,20 @@ export default function TopNavbar() {
                       className="top-navbar-dropdown-link"
                       prefetch={false} onClick={() => setOpenDropdown(null)}
                     >
-                      <Icon name="calendar-days" style={{width:18,height:14}} aria-hidden="true" />
-                      Master Tahun Ajaran
+                      <OutlineIcon name="calendar-days" aria-hidden="true" />
+                      Periode Akademik
+                    </Link>
+                    <Link href="/settings/master/mapel" role="menuitem" aria-current={pathname === "/settings/master/mapel" ? "page" : undefined} className="top-navbar-dropdown-link" prefetch={false} onClick={() => setOpenDropdown(null)}>
+                      <OutlineIcon name="book-open" aria-hidden="true" />
+                      Mata Pelajaran
                     </Link>
                     <Link href="/settings/master/siswa" role="menuitem" aria-current={pathname === "/settings/master/siswa" ? "page" : undefined} className="top-navbar-dropdown-link" prefetch={false} onClick={() => setOpenDropdown(null)}>
-                      <Icon name="address-card" style={{width:18,height:14}} aria-hidden="true" />
+                      <OutlineIcon name="address-card" aria-hidden="true" />
                       Master Data Siswa
                     </Link>
                   </>
                 )}
+                <Link href="/settings/raport" role="menuitem" aria-current={pathname === "/settings/raport" ? "page" : undefined} className="top-navbar-dropdown-link" prefetch={false} onClick={() => setOpenDropdown(null)}><OutlineIcon name="gear" aria-hidden="true" />Pengaturan Raport</Link>
                 {canRegister && (
                   <button
                     type="button"
@@ -125,7 +149,7 @@ export default function TopNavbar() {
                     onClick={openRegister}
                     data-active={isRegisterOpen || undefined}
                   >
-                    <Icon name="user-plus" style={{width:18,height:14}} aria-hidden="true" />
+                    <OutlineIcon name="user-plus" aria-hidden="true" />
                     Register
                   </button>
                 )}

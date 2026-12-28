@@ -10,7 +10,7 @@ frontend/src/
   app/                         Routing dan layout Next.js
   modules/
     auth/
-      index.js                 Pintu masuk publik: LoginView
+      index.js                 View login, portal dan provider sesi
       models/login.js          Nilai awal dan pesan pratinjau
       controllers/             Hook state dan interaksi login
       views/                   JSX login
@@ -18,9 +18,18 @@ frontend/src/
     shell/                     Model menu, controller UI, sidebar/navbar dan layout
     account/                   State akun, profil, aktivitas dan keamanan simulasi
     access/                    Katalog izin fitur, pengguna dan editor akses pratinjau
-    master/                    Kelas, tahun aktif, penugasan bersama dan halaman pengaturan
+    master/                    Kelas, periode akademik, penugasan bersama dan halaman pengaturan
     teachers/                  Model guru contoh, penugasan wali kelas, provider/controller dan tabel/form
     coordinators/              Katalog jabatan dan penugasan beberapa guru per tahun
+    subject-teachers/           Tugas kelas/mapel per guru/tahun/semester
+    students/                  Biodata, akun, aturan isian dan alumni
+    student-files/             Berkas aktif, arsip, sampah, log dan rancangan monitoring
+    grade-submissions/         Isian UH/STS, draft, setoran dan pemantauan Admin
+    student-reports/           Semester/STS dan antrean PDF
+    diplomas/                  Arsip/trash/riwayat/log ijazah
+    skl/                       Arsip dan log SKL
+    kleper/                    Indeks A-Z, ekspor dan cetak
+    admin-accounts/            Registry akun admin khusus Superuser
   components/ui/               Icon, Avatar, Breadcrumb dan Modal bersama
                                TooltipProvider terdelegasi untuk seluruh halaman
                                FeedbackProvider membagi pesan toast dan modal
@@ -138,3 +147,43 @@ Gunakan ActionToolbar untuk toolbar aksi menu, mengikuti desain Data Guru.
 Komponen menerima daftar aksi dari controller/view, tanpa aturan bisnis fitur.
 Lihat [acuan toolbar bersama](../frontend/11-toolbar-bersama.md) untuk props,
 ikon, warna dan perilaku. Data Guru dan Wali Kelas sudah memakai komponen ini.
+
+## Susunan provider dan batas penyimpanan saat ini
+
+Root layout: TooltipProvider → ToastProvider → FeedbackProvider →
+StudentRecordsProvider → StudentFilesStoreProvider → PreviewSessionProvider.
+Registry sesi/login, akun siswa, biodata/aturan siswa/alumni dan berkas/log
+bertahan selama navigasi dan logout/login internal; reload mereset state memori.
+Hanya ID sesi demo disimpan di sessionStorage.
+
+Layout dashboard: PreviewPortal → AccountProvider → MasterDataProvider →
+StudentsProvider → SemesterReportsStoreProvider → TeachersProvider →
+CoordinatorsProvider → SubjectsProvider → SubjectTeachersProvider → GradeSubmissionsProvider → AccessProvider →
+DiplomasProvider → SklProvider → DashboardShell. StudentsProvider memberi
+validasi/mutasi atas StudentRecordsProvider root, bukan salinan biodata.
+State lain pada subtree ini direset saat logout atau ID akun portal berubah.
+
+Indeks modul dan kontrak lintas fitur menjelaskan kondisi yang diterapkan,
+bukan jaminan tidak ada siklus/dependensi internal di seluruh kode. Audit
+dokumentasi ini tidak mengubah struktur implementasi. Baca catatan teknis
+masing-masing modul untuk batas integrasinya.
+
+## Mata Pelajaran
+
+modules/subjects menambahkan master kode/nama/kelompok/status. SubjectsProvider ditempatkan setelah CoordinatorsProvider dan sebelum SubjectTeachersProvider pada dashboard, sehingga master/tugas mempunyai siklus reset yang sama. context.js dipakai fitur lain; route/layout melalui index.js. Lihat [modul subjects](../frontend/25-modul-subjects.md).
+
+## Periode Akademik bersama
+
+Tahun dan semester aktif dikelola satu state MasterDataProvider. Pilihan awal
+modul akademik membaca sumber ini; riwayat dan record lama tetap memiliki periode
+asalnya. Modul tanpa dimensi periode seperti akun dan log tidak diberi salinan
+per semester. Kontrak, daftar konsumen, registry tahun arsip dan rencana backend
+bersama tersedia pada [modul master](../frontend/09-modul-master.md).
+Status pengisian nilai kini digunakan Setor Nilai pada mutasi frontend; Leger
+dan pemeriksaan backend belum dibuat.
+Provider tetap di dashboard dan direset saat logout/reload, bukan konfigurasi
+sekolah yang tersimpan lintas akun/perangkat. Source aplikasi lain tidak diubah.
+
+Setor Nilai memakai GradeSubmissionsProvider setelah provider Guru Mapel.
+Data nilai memori dashboard memiliki batas reset yang sama dengan penugasan.
+Rincian kontrak/model/workbook ada pada [modul grade-submissions](../frontend/26-modul-grade-submissions.md).

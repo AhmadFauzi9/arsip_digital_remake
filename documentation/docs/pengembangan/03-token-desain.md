@@ -18,6 +18,20 @@ File diimpor pada root layout agar berlaku pada semua menu dan portal dialog.
 | Baris navigasi | `--radius-menu` | 10px |
 | Toast | `--radius-toast` | 18px |
 
+Untuk membedakan sudut menu akun (**Profil Saya**, **Riwayat Akun**, **Keamanan
+Akun**, dan **Biodata**) dari modul aplikasi lainnya, tersedia token khusus:
+
+| Elemen menu akun | Token | Nilai awal |
+| --- | --- | --- |
+| Kartu utama akun | `--account-radius-card` | 24px |
+| Panel di dalam kartu akun | `--account-radius-inset` | 16px |
+| Tombol/kontrol akun | `--account-radius-control` | 12px |
+| Input/select akun | `--account-radius-input` | 12px |
+
+`.account-page` memetakan token `--radius-*` di dalam ruang lingkupnya ke
+`--account-radius-*`, sehingga seluruh modul aplikasi lain tetap mengikuti nilai
+`:root` tanpa terpengaruh perubahan pada menu akun.
+
 Kartu dashboard, banner, kartu profil, aktivitas dan keamanan memakai radius
 utama yang sama pada desktop maupun ponsel. Cover profil, area foto dan metode
 pemulihan memakai token inset. Panel modal dan dropdown juga mengambil token.
@@ -138,3 +152,11 @@ Jika komponen mempunyai CSS khusus, gunakan `border-radius: var(--radius-card)`
 atau `var(--radius-inset)` sesuai tingkatnya. Jangan menyalin angka radius baru
 ke tiap menu atau menimpa token melalui breakpoint ponsel. Aturan ini juga
 tercatat di `AGENTS.md`.
+
+## Perbedaan acuan yang belum diubah
+
+Pada audit dokumentasi 27 Desember 2026, CSS aktual masih menetapkan kartu
+24px dan inset 16px seperti tabel di atas, sedangkan AGENTS.md menyebut kartu
+20px dan inset 12px. Audit ini mencatat perbedaan tersebut tanpa mengganti CSS
+atau instruksi proyek. Jangan menganggap keduanya sudah selaras; keputusan
+ukuran berikutnya harus menyelaraskan acuan dan implementasi dalam satu pekerjaan.

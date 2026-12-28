@@ -31,7 +31,7 @@ export default function StatsCards({ stats = {}, loading = false }) {
       title: "TAHUN AJARAN",
       compactValue: true,
       value: stats?.tahun_ajaran_aktif || "-",
-      subtext: stats?.total_tahun_ajaran != null ? `Total ${stats.total_tahun_ajaran} tahun tercatat` : "Tahun pelajaran aktif",
+      subtext: stats.activeSemester ? `Semester ${stats.activeSemester} · Nilai ${stats.gradeEntryOpen ? "dibuka" : "ditutup"} (pratinjau)` : "Periode aktif",
       icon: "calendar-days",
     },
   ];

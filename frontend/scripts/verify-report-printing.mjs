@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const source = await readFile(new URL("../src/modules/report-printing/models/reports.js", import.meta.url), "utf8");
+const { reportEntries, reportSnapshotIssue } = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+const context = (id, name, rows, extra = {}) => ({ klass: { id, name }, allowed: true, issue: "", period: { year: "2026/2027", semester: "Ganjil", classId: id }, token: { key: id, fingerprint: id, version: 0 }, rows, ...extra });
+const a = context("a", "VII A", [{ id: "s1", nama: "Alya", nis: "001", ranking: 2 }, { id: "s2", nama: "Bima", nis: "002", ranking: 1 }]);
+const b = context("b", "VII B", [{ id: "s3", nama: "Citra", nis: "003", ranking: 1 }]);
+const forbidden = context("c", "IX A", [{ id: "s4", nama: "Dian", nis: "004" }], { allowed: false });
+const blocked = context("d", "IX B", [{ id: "s5", nama: "Eka", nis: "005" }], { issue: "Akun nonaktif" });
+assert.equal(reportEntries([a, b, forbidden, blocked]).length, 3);
+const filtered = reportEntries([a, b], "ALYA");
+assert.equal(filtered.length, 1); assert.equal(filtered[0].context, a); assert.equal(filtered[0].student.ranking, 2); assert.equal(filtered[0].context.rows.length, 2);
+assert.equal(reportEntries([a, b], "003")[0].student.nama, "Citra");
+assert.equal(reportEntries([a, b], "VII B").length, 1);
+assert.equal(reportEntries([a, b], "tidak ada").length, 0);
+const entries = reportEntries([a, b]), lookup = period => period.classId === "a" ? a : b;
+assert.equal(reportSnapshotIssue(entries, lookup), "");
+assert.match(reportSnapshotIssue([], lookup), /Tidak ada siswa/);
+assert.match(reportSnapshotIssue(filtered, () => ({ ...a, allowed: false })), /akses/);
+assert.match(reportSnapshotIssue(filtered, () => ({ ...a, issue: "Akun nonaktif" })), /Akun nonaktif/);
+assert.match(reportSnapshotIssue(filtered, () => ({ ...a, token: { ...a.token, version: 1 } })), /berubah/);
+assert.match(reportSnapshotIssue(filtered, () => ({ ...a, rows: [] })), /berubah/);
+console.log("Cetak Raport: scope, multi-class search, full-roster ranking and stale/revoked snapshot checks passed.");

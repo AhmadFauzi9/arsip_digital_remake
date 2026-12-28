@@ -1,0 +1,17 @@
+.grade-period,.grade-context { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; color:#49695d; font-size:12px; }
+.grade-period > :last-child { margin-left:auto; color:#70877c; }
+.grade-context { margin-top:12px; }
+.grade-blocked { width:100%; color:#9b4129; }
+.grade-status { display:inline-flex; align-items:center; justify-content:center; padding:5px 10px; border-radius:var(--radius-pill,999px); background:#eef2f3; color:#526875; font-size:11px; white-space:nowrap; }
+.grade-status.is-sent { background:#e0f1e8; color:#087349; }
+.grade-status.is-review { background:#fff0df; color:#925318; }
+.grade-entry-table { min-width:1100px; }
+.grade-entry-table :is(th,td):nth-child(3) { min-width:170px; }
+.grade-entry-table :is(th,td):nth-child(n+4) { text-align:center; }
+.grade-entry-table .ui-clearable { min-width:74px; width:74px; }
+.grade-entry-table .grade-score-input { text-align:center; padding-left:6px; }
+.grade-monitor-table { min-width:660px; }
+.grade-monitor-table :is(th,td):is(:first-child,:nth-child(2),:nth-child(4),:last-child) { width:1%; white-space:nowrap; }
+.ui-form-dialog.grade-detail-dialog { width:min(1160px,calc(100vw - 24px)); }
+.grade-detail-dialog .data-table-scroll { max-height:48vh; }
+@media(max-width:480px) { .grade-period { gap:7px; } .grade-period > :last-child { margin-left:0; } }

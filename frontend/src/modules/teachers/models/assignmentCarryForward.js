@@ -1,4 +1,5 @@
 import { validateAssignment } from "./teacherAssignment";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export function createCarryForwardItems(sourceYear, teacherIds, wali, coordinator) {
   const ids = new Set(teacherIds);
@@ -19,7 +20,7 @@ export function planAssignmentCarryForward({ items, checkedIds, sourceYear, targ
     const sourceExists = item.kind === "wali"
       ? master.assignments.some(row => row.year === sourceYear && row.teacherId === item.teacherId && row.className === item.className)
       : coordinators.assignments.some(row => row.year === sourceYear && row.teacherId === item.teacherId && row.roleId === item.roleId);
-    let reason = issue || (!teacher ? "Guru tidak tersedia." : !teacher.active ? "Akun guru nonaktif." : !sourceExists ? "Penugasan sumber sudah berubah. Buka ulang pratinjau." : "");
+    let reason = issue || (!teacher ? "Guru tidak tersedia." : teacherAssignmentUnavailableReason(teacher) || (!sourceExists ? "Penugasan sumber sudah berubah. Buka ulang pratinjau." : ""));
     const draft = { teacherId: item.teacherId, year: targetYear, ...(item.kind === "wali" ? { className: item.className } : { roleId: item.roleId }) };
     if (!reason && item.kind === "wali") {
       const duplicate = master.assignments.some(row => row.year === targetYear && row.teacherId === item.teacherId && row.className === item.className);

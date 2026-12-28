@@ -1,0 +1,5 @@
+.kleper-table { width:100%; min-width:1050px; }
+.kleper-table :is(th,td):is(:first-child,:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7),:last-child) { width:1%; white-space:nowrap; }
+.kleper-table td:nth-child(3) { min-width:180px; }
+.kleper-table td:nth-child(8) { min-width:170px; overflow-wrap:anywhere; }
+.kleper-table .kleper-letter-row th { text-align:left; padding:8px 12px; background:var(--table-header-bg); color:var(--table-header-text); border-bottom:1px solid var(--table-header-border); }

@@ -1,0 +1,4 @@
+.skl-table { width:100%; min-width:850px; }
+.skl-table :is(th,td):is(:first-child,:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7),:last-child) { width:1%; white-space:nowrap; }
+.skl-edit-table { min-width:1650px; }
+.skl-edit-table td { min-width:180px; vertical-align:middle; }

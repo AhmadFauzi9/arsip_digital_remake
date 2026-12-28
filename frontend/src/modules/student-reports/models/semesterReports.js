@@ -1,3 +1,4 @@
+import { ACADEMIC_SEMESTERS } from "@/utils/academicPeriod";
 import { assignmentClassKey } from "@/utils/assignments";
 
 export const REPORT_SORTS = [
@@ -6,17 +7,17 @@ export const REPORT_SORTS = [
   { value: "class", label: "Kelas ↑" }, { value: "class_desc", label: "Kelas ↓" },
   { value: "period_asc", label: "Tahun ↑" }, { value: "period", label: "Tahun ↓" },
 ];
-export const REPORT_TERMS = ["Ganjil", "Genap"];
+export const REPORT_TERMS = ACADEMIC_SEMESTERS;
 export const REPORT_PAGE_SIZES = [10, 25, 50, 100];
 export const MAX_REPORT_PDF_BYTES = 1024 * 1024;
 export const MAX_REPORT_BATCH_FILES = 50;
 
-export function reportRecordKey(studentId, period, term) {
-  return `report:${studentId}:${period}:${term}`;
+export function reportRecordKey(studentId, period, term, reportType = "semester") {
+  return `report:${reportType}:${studentId}:${period}:${term}`;
 }
 
-export function makeReportRecord(student, period, term) {
-  return { id: reportRecordKey(student.id, period, term), student, period, term, file: null, state: "kosong", identity: "belum-diproses" };
+export function makeReportRecord(student, period, term, reportType = "semester") {
+  return { id: reportRecordKey(student.id, period, term, reportType), reportType, student, period, term, file: null, state: "kosong", identity: "belum-diproses" };
 }
 
 export function validateBatchFiles(files) {

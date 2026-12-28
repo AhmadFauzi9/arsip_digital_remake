@@ -82,10 +82,11 @@ validator/mutasi yang sama. Tidak ada pembatas satu guru per jabatan.
 
 ## Master, UI dan Excel
 
-`registerYearReferences` menerima tahun dari penugasan aktual. Katalog yang
-masih kosong tidak mengunci tahun. Hapus terakhir melepas referensi; penugasan
-tahun lain tetap melindungi tahun terkait. Perlindungan Wali Kelas tetap memakai
-aturan sebelumnya.
+`registerYearReferences` menerima tahun dari seluruh history, termasuk tugas
+yang sudah diakhiri. Katalog tanpa riwayat tidak mengunci tahun, tetapi melepas
+tugas terakhir tidak melepas perlindungan tahun yang masih punya riwayat.
+TeacherId dari history juga diregistrasikan agar identitas guru tetap tersedia.
+Wali Kelas dan Guru Mapel memakai perlindungan riwayat yang sejalan.
 
 Toolbar Edit menerima minimal satu jabatan pada tahun yang tersedia. Satu
 pilihan tetap memakai form tunggal; beberapa pilihan menyalin teacherIds ke

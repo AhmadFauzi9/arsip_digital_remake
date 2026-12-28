@@ -96,3 +96,15 @@ pada tahap berikutnya.
 Reload, logout atau menutup tab mereset izin dan seluruh data contoh. Tidak ada
 penyimpanan izin di localStorage/cookie. Lihat [Data Guru](07-data-guru.md) dan
 [catatan teknis akses](../frontend/10-modul-access.md).
+
+## Cakupan katalog saat ini
+
+Guru Mapel tercatat dengan Lihat/Kelola/Impor/Ekspor, tetapi halaman tetap
+dibatasi peran Admin/Superuser. Izin granular pada editor belum menjadi
+penjagaan menyeluruh semua route/tombol. Katalog masih memberi label Rencana
+pada Raport/Ijazah/SKL melalui ready=false, walaupun halaman pratinjaunya sudah
+tersedia. Label tersebut belum diselaraskan pada kode; gunakan panduan menu
+untuk mengetahui kemampuan yang benar-benar dapat dicoba. Alumni/Kleper belum
+memiliki entri izin tersendiri. Ini catatan kondisi kode, bukan fitur akses baru.
+
+Mata Pelajaran mempunyai entri Lihat/Tambah/Edit/Hapus sebagai katalog izin pratinjau. Halaman dan mutasi masih memakai guard peran Admin/Superuser, belum izin granular server.

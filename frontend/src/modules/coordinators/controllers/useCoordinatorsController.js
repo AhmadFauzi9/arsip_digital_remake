@@ -4,6 +4,7 @@ import { useFeedback } from "@/components/ui/FeedbackProvider";
 import { filterTeachers } from "@/modules/teachers";
 import { useCoordinators } from "./CoordinatorsProvider";
 import { buildCoordinatorRows, filterCoordinators } from "../models/coordinators";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export default function useCoordinatorsController() {
   const store = useCoordinators(), notify = useFeedback();
@@ -22,7 +23,8 @@ export default function useCoordinatorsController() {
   const checkedPage = shown.length > 0 && shown.every(row => selected.includes(row.id));
   const years = [...store.years].sort((a, b) => b.start - a.start), draftRole = rows.find(row => row.id === draft.roleId);
   const teacherOptions = filterTeachers(store.teachers, teacherQuery, "name").map(teacher => ({ ...teacher,
-    disabled: !teacher.active && !draftRole?.teacherIds.includes(teacher.id) }));
+    unavailable: teacherAssignmentUnavailableReason(teacher),
+    disabled: Boolean(teacherAssignmentUnavailableReason(teacher) && !draftRole?.teacherIds.includes(teacher.id)) }));
   function requireYear() {
     if (years.some(item => item.name === year)) return true;
     notify("Pilih tahun ajaran yang tersedia terlebih dahulu.", "validation"); return false;
@@ -79,7 +81,7 @@ export default function useCoordinatorsController() {
   function remove() {
     const issue = store.removeAssignments(year, dialog.targets.map(row => row.id));
     if (issue) { notify(issue, "validation"); return; }
-    setSelected([]); setDialog(null); notify("Penugasan dilepas. Jabatan tetap tersedia.", "success");
+    setSelected([]); setDialog(null); notify("Penugasan diakhiri dan tetap tercatat di riwayat. Jabatan tetap tersedia.", "success");
   }
   function update(setter, value) { setter(value); setSelected([]); setPage(1); }
   return { ...store, rows, years, year, query, status, sort, pageSize, pages, currentPage, start, shown, filtered, selected, selectedRows, checkedPage, dialog, draft, draftRole, teacherQuery, teacherOptions, toolbar, openForm, openRemove, save, remove, resetFilters,

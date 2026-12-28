@@ -7,8 +7,8 @@ import { DASHBOARD_DEMO_STATS } from "../models/dashboard";
 
 export default function useDashboardController() {
   const { user } = useShell();
-  const { classes, years, activeYear } = useMasterData();
-  const stats = { ...DASHBOARD_DEMO_STATS, total_kelas: classes.length, tahun_ajaran_aktif: activeYear?.name || "", total_tahun_ajaran: years.length, year_context: activeYear ? "READY" : "EMPTY" };
+  const { classes, years, activeYear, activeSemester, gradeEntryOpen } = useMasterData();
+  const stats = { ...DASHBOARD_DEMO_STATS, activeSemester, gradeEntryOpen, total_kelas: classes.length, tahun_ajaran_aktif: activeYear?.name || "", total_tahun_ajaran: years.length, year_context: activeYear ? "READY" : "EMPTY" };
   const [loading, setLoading] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);

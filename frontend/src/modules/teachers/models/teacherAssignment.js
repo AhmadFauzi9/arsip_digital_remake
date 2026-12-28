@@ -1,4 +1,5 @@
 import { applyAssignmentChanges } from "@/utils/assignments";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export function planAssignmentChanges(year, changes, teachers, assignments, { years, classes }) {
   if (!years.some(row => row.name === year)) return { issue: "Pilih tahun ajaran yang tersedia." };
@@ -10,7 +11,8 @@ export function planAssignmentChanges(year, changes, teachers, assignments, { ye
     if (!row.teacherId) continue;
     const teacher = teachers.find(item => item.id === Number(row.teacherId));
     if (!teacher) return { issue: `Guru untuk kelas ${row.className} tidak tersedia.` };
-    if (!teacher.active && !assignments.some(item => item.year === year && item.className === row.className && item.teacherId === teacher.id)) return { issue: `Akun ${teacher.nama} nonaktif. Pilih guru aktif.` };
+    const unavailable = teacherAssignmentUnavailableReason(teacher);
+    if (unavailable && !assignments.some(item => item.year === year && item.className === row.className && item.teacherId === teacher.id)) return { issue: `${teacher.nama}: ${unavailable}` };
   }
   const next = applyAssignmentChanges(assignments, year, changes), used = new Map();
   for (const row of next.filter(item => item.year === year)) {
@@ -25,7 +27,8 @@ export function validateAssignment(draft, teachers, assignments, { years, classe
   if (!teacher) return "Pilih guru terlebih dahulu.";
   if (!years.some(row => row.name === draft.year) || !classes.some(row => row.name === draft.className)) return "Pilih tahun ajaran dan kelas yang tersedia.";
   const current = assignments.find(row => row.year === draft.year && row.teacherId === teacher.id);
-  if (!teacher.active && current?.className !== draft.className) return "Akun guru nonaktif. Pilih guru aktif atau aktifkan akun melalui Data Guru.";
+  const unavailable = teacherAssignmentUnavailableReason(teacher);
+  if (unavailable && current?.className !== draft.className) return unavailable;
   if (!allowMove && current && current.className !== draft.className) return `${teacher.nama} sudah menjadi wali ${current.className} pada tahun ${draft.year}.`;
   const existing = assignments.find(row => row.year === draft.year && row.className === draft.className && row.teacherId !== Number(draft.teacherId));
   if (existing && replaceClass !== draft.className) return `Kelas ${draft.className} sudah memiliki wali pada tahun ${draft.year}.`;

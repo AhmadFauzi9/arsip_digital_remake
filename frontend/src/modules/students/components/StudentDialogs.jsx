@@ -14,10 +14,11 @@ export default function StudentDialogs({ state }) {
   return <FormDialog key={dialog.kind} title={title} subtitle={editing || viewing ? row.nama || "Biodata untuk Buku Induk Siswa" : undefined} className={editing || viewing ? "student-dialog" : ""} onClose={state.close} closeDisabled={state.busy} footer={<>
     <button type="button" onClick={state.close} disabled={state.busy}>{viewing ? "Tutup" : "Batal"}</button>
     {editing ? <button type="submit" form={formId} className="data-primary">Simpan</button>
-      : viewing ? <button type="button" className="data-primary" onClick={() => state.openForm([row])}>Edit Siswa</button>
+      : viewing ? !state.readOnly && <button type="button" className="data-primary" onClick={() => state.openForm([row])}>Edit Siswa</button>
       : <button type="button" disabled={state.busy} className={dialog.kind === "delete" ? "data-danger" : "data-primary"} onClick={workbook ? state.commitImport : dialog.kind === "export" ? () => state.exportExcel() : state.remove}>{state.busy ? "Memproses..." : workbook ? "Impor" : dialog.kind === "export" ? "Unduh Excel" : "Hapus"}</button>}
   </>}>
     {editing || viewing ? <>
+      {row.graduation && <div className="student-graduation-banner ui-inset"><span className="teacher-status is-active">Alumni {row.graduation.year}</span><span>Kelas terakhir {row.graduation.className}</span></div>}
       <nav className="student-sections" aria-label="Bagian biodata siswa">{STUDENT_SECTIONS.map(item => <button type="button" key={item.id} aria-pressed={state.section === item.id} onClick={() => state.setSection(item.id)}>{item.label}</button>)}</nav>
       {editing ? <form id={formId} className="data-editor" noValidate onSubmit={state.save}><StudentFields row={row} section={state.section} master={state.master} fieldRules={state.fieldRules} onChange={state.change} /></form> : <StudentFields row={row} section={state.section} master={state.master} fieldRules={state.fieldRules} readOnly />}
       {editing && <p className="data-note">* Wajib diisi. Bagian lain dapat dilengkapi bertahap. Gunakan identitas/foto contoh.</p>}

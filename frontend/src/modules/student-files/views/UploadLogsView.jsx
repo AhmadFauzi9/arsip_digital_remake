@@ -1,4 +1,5 @@
 "use client";
+import { MENU_ICONS } from "@/utils/menuIcons";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import DataToolbar from "@/components/ui/DataToolbar";
 import FilterSelect from "@/components/ui/FilterSelect";
@@ -16,8 +17,8 @@ import "@/styles/student-files.css";
 export default function UploadLogsView(){
   const s=useUploadLogs(), checked=s.shown.length>0&&s.shown.every(r=>s.selected.includes(r.id));
   const select=(key,label,values)=><FilterSelect aria-label={label} value={s.filters[key]} onChange={e=>s.change(key,e.target.value)}><option value="">{label}</option>{values.map(v=><option key={v} value={v}>{v}</option>)}</FilterSelect>;
-  return <section className="master-data-page"><header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon name="clock-rotate-left" /></span><div><h1>Log Upload Berkas</h1><Breadcrumb items={[{label:"Beranda",href:"/home"},{label:"Log Upload Berkas"}]} /></div></header><section className="data-card">
-    <DataToolbar label="Aksi Log Upload" search={<label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput aria-label="Cari log upload" placeholder="Cari nama, NISN, keterangan..." value={s.filters.query} onValueChange={value=>s.change("query",value)} /></label>} actions={[{id:"export",label:"Ekspor Excel",icon:"file-excel",onClick:s.exportLogs},{id:"refresh",label:"Periksa",icon:"arrows-rotate",onClick:s.refresh},{id:"delete",label:"Hapus Log Terpilih",icon:"trash-can",onClick:s.unavailable}]}>
+  return <section className="master-data-page"><header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon src={MENU_ICONS.history} /></span><div><h1>Log Upload Berkas</h1><Breadcrumb items={[{label:"Beranda",href:"/home"},{label:"Log Upload Berkas"}]} /></div></header><section className="data-card">
+    <DataToolbar label="Aksi Log Upload" search={<label className="data-search ui-focus-shell"><Icon name="magnifying-glass" /><ClearableInput aria-label="Cari log upload" placeholder="Cari nama, NISN, keterangan..." value={s.filters.query} onValueChange={value=>s.change("query",value)} /></label>} actions={[{id:"export",label:"Ekspor Excel",icon:"file-excel",onClick:s.exportLogs},{id:"refresh",label:"Periksa",icon:"arrows-rotate",onClick:s.refresh},{id:"delete",label:"Hapus Log",icon:"trash-can",onClick:s.unavailable}]}>
     <PageSizeSelect value={s.size} sizes={FILE_PAGE_SIZES} onChange={s.setSize} includeAll />
     <FilterSelect aria-label="Urutkan log" value={s.filters.sort} onChange={e=>s.change("sort",e.target.value)}><option value="newest">Tanggal ↓</option><option value="oldest">Tanggal ↑</option><option value="name">Nama A–Z</option><option value="name_desc">Nama Z–A</option></FilterSelect>
     {select("day","Tanggal",Array.from({length:31},(_,i)=>String(i+1).padStart(2,"0")))}{select("month","Bulan",Array.from({length:12},(_,i)=>String(i+1).padStart(2,"0")))}{select("year","Tahun",[...new Set(s.logs.map(r=>r.date.slice(0,4)))].sort().reverse())}

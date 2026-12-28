@@ -5,7 +5,8 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm run build:report && next build",
+    "build:report": "tailwindcss -c tailwind.report.config.cjs -i src/modules/ledger/styles/radister-paper.css -o public/reports/radister.css --minify",
     "start": "next start",
     "lint": "eslint . --ext .js,.jsx,.mjs"
   },

@@ -1,5 +1,6 @@
 import source from "./organization-source.json";
 import { STAFF_ASSIGNMENT_EXAMPLES } from "@/data/assignment-examples";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export const ORGANIZATION_SOURCE = source;
 export const COORDINATOR_PAGE_SIZES = [10, 25, 50, 100];
@@ -47,7 +48,8 @@ export function planCoordinatorChanges(year, changes, roles, assignments, teache
       const teacher = teachers.find(item => item.id === id);
       if (!teacher) return { issue: "Guru tidak lagi tersedia di Data Guru. Buka kembali form penugasan." };
       const existing = assignments.some(row => row.year === year && row.roleId === change.roleId && row.teacherId === id);
-      if (!teacher.active && !existing) return { issue: "Akun " + teacher.nama + " nonaktif. Pilih guru aktif atau aktifkan melalui Data Guru." };
+      const unavailable = teacherAssignmentUnavailableReason(teacher);
+      if (unavailable && !existing) return { issue: `${teacher.nama}: ${unavailable}` };
     }
   }
   const touched = new Set(changes.map(change => change.roleId));

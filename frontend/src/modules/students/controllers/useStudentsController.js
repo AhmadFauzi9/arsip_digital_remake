@@ -1,4 +1,6 @@
 "use client";
+import { matchesClassId, matchingClassIds } from "@/utils/classFilters";
+import { sortStudentRows } from "../models/studentAttendance";
 import { useRef, useState } from "react";
 import useRowSelection from "@/hooks/useRowSelection";
 import { useFeedback } from "@/components/ui/FeedbackProvider";
@@ -12,13 +14,14 @@ import { readStudentWorkbook, writeStudentWorkbook } from "../models/studentWork
 
 export default function useStudentsController() {
   const store = useStudents(), master = useMasterData(), notify = useFeedback(), { user } = usePreviewSession();
-  const [query, setQuery] = useState(""), [classFilter, setClassFilter] = useState(""), [status, setStatus] = useState(""), [sort, setSort] = useState("");
+  const [query, setQuery] = useState(""), [classFilters, setClassFilters] = useState({ grade: "", section: "" }), [status, setStatus] = useState(""), [sort, setSort] = useState("absen");
   const [pageSize, setSize] = useState(10), [page, setPage] = useState(1);
   const { selected, setSelected, select, selectPage } = useRowSelection(store.students);
   const [dialog, setDialog] = useState(null), [draft, setDraft] = useState(null), [section, setSection] = useState("identitas");
   const [busy, setBusy] = useState(false), locked = useRef(false), [importRows, setImportRows] = useState([]), [fileName, setFileName] = useState("");
   const [visiblePasswords, setVisiblePasswords] = useState([]);
-  const filtered = store.students.filter(row => (!classFilter || row.classId === classFilter) && (!status || row.status === status) && `${row.nama} ${row.nis} ${row.nisn} ${row.username}`.toLocaleLowerCase("id-ID").includes(query.trim().toLocaleLowerCase("id-ID"))).sort((a, b) => sort === "nis" ? a.nis.localeCompare(b.nis, "id-ID", { numeric: true }) : a.nama.localeCompare(b.nama, "id-ID") * (sort === "desc" ? -1 : 1));
+  const classIds = matchingClassIds(master.classes, classFilters), classFilter = classFilters.grade && classIds.length === 1 ? classIds[0] : "";
+  const filtered = sortStudentRows(store.students.filter(row => matchesClassId(row.classId, master.classes, classFilters) && (!status || row.status === status) && `${row.nama} ${row.nis} ${row.nisn} ${row.username}`.toLocaleLowerCase("id-ID").includes(query.trim().toLocaleLowerCase("id-ID"))), sort);
   const size = pageSize === "all" ? Math.max(1, filtered.length) : Number(pageSize), pages = Math.max(1, Math.ceil(filtered.length / size)), currentPage = Math.min(page, pages), start = (currentPage - 1) * size, shown = filtered.slice(start, start + size);
   const targets = store.students.filter(row => selected.includes(row.id));
   function openForm(rows) {
@@ -80,7 +83,7 @@ export default function useStudentsController() {
     if (issue) { notify(`Impor dibatalkan. ${issue.index !== undefined ? `Baris ${issue.index + 2}: ` : ""}${issue.message} Tidak ada data yang disimpan.`, "validation"); return; }
     setDialog(null); notify(`${importRows.length} siswa ditambahkan dari Excel.`, "success");
   }
-  return { ...store, master, allowed: isAdminRole(user?.role), query, classFilter, status, sort, pageSize, currentPage, pages, start, shown, filtered, selected, targets, dialog, draft, section, busy, importRows, fileName, exportRows,
+  return { ...store, master, allowed: isAdminRole(user?.role), query, classFilter, classFilters, status, sort, pageSize, currentPage, pages, start, shown, filtered, selected, targets, dialog, draft, section, busy, importRows, fileName, exportRows,
     setSection, setPage, open, openForm, save, remove, selectedAction, exportExcel, readExcel, commitImport, confirmAccount,
     isPasswordVisible: id => visiblePasswords.includes(id),
     togglePassword: id => setVisiblePasswords(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id]),
@@ -91,7 +94,7 @@ export default function useStudentsController() {
       setDraft(row => ({ ...row, [key]: value }));
     },
     select, selectPage: checked => selectPage(shown, checked),
-    setQuery: value => { setQuery(value); setPage(1); }, setClassFilter: value => { setClassFilter(value); setPage(1); }, setStatus: value => { setStatus(value); setPage(1); }, setSort: value => { setSort(value); setPage(1); }, setPageSize: value => { setSize(value); setPage(1); },
-    reset: () => { setQuery(""); setClassFilter(""); setStatus(""); setSort(""); setPage(1); },
+    setQuery: value => { setQuery(value); setPage(1); }, setClassFilter: next => { setClassFilters(next); setPage(1); }, setStatus: value => { setStatus(value); setPage(1); }, setSort: value => { setSort(value); setPage(1); }, setPageSize: value => { setSize(value); setPage(1); },
+    reset: () => { setQuery(""); setClassFilters({ grade: "", section: "" }); setStatus(""); setSort("absen"); setPage(1); },
   };
 }

@@ -56,10 +56,10 @@ Backend kelak harus melakukan validasi dan transaksi sendiri.
 
 ## Excel
 
-Data Guru memiliki Kode Guru opsional di samping biodata. Penugasan Awal memakai
-Kode Guru, Tahun Ajaran, Jenis Penugasan dan Tujuan. Kode Guru unik dalam berkas,
-dibandingkan tanpa beda huruf besar/kecil, wajib bila dirujuk oleh penugasan.
-Kode adalah referensi file, bukan username/NIP dan tidak menjadi atribut guru.
+Data Guru memiliki Kode Guru wajib untuk record baru (1–16 digit unik).
+Penugasan Awal memakai Kode Guru, Tahun Ajaran, Jenis Penugasan dan Tujuan.
+Kode menjadi atribut guru yang tersimpan serta penghubung kedua lembar, bukan
+username/NIP atau kode file sementara. Nol awal dipertahankan sebagai teks.
 Tidak ada pencocokan berdasarkan nama atau auto-penugasan dari kolom Jabatan lama.
 
 Jenis utama Wali Kelas/Jabatan; Koordinator dan Jabatan / Koordinator juga diterima
@@ -68,8 +68,8 @@ awalan Koord./Koordinator yang setara. Tahun menerima pemisah / atau -.
 
 Batas 2 MB, 100 guru, 500 penugasan dan 16 kolom per lembar data. Header wajib,
 header ganda, formula pada kolom yang dibaca, kode ambigu/tidak ditemukan dan
-penugasan bermasalah ditolak. File lama tanpa kode/lembar penugasan tetap valid
-untuk biodata. Referensi template memuat katalog saat unduh; validasi selalu
+penugasan bermasalah ditolak. File lama tanpa Kode Guru atau berkode huruf harus diperbarui ke template
+baru. Lembar penugasan tetap opsional. Referensi template memuat katalog saat unduh; validasi selalu
 memakai master terkini, bukan mempercayai lembar Referensi.
 
 ## Pemeriksaan

@@ -4,9 +4,11 @@ import { useCoordinators } from "@/modules/coordinators/context";
 import { useTeachers } from "./TeachersProvider";
 import { planTeacherImport } from "../models/teacherWorkbook";
 import { planInitialTeacherAssignments, teacherAssignmentsForYear } from "../models/teacherIntake";
+import { useSubjectTeachers, subjectAssignmentLabel } from "@/modules/subject-teachers";
 
 export default function useTeacherIntake() {
   const master = useMasterData(), teachers = useTeachers(), coordinators = useCoordinators();
+  const subjectStore = useSubjectTeachers();
   function preview(records) {
     const rows = planTeacherImport(records, teachers.teachers);
     if (!rows.length || rows.some(row => row.errors.length)) return { rows };
@@ -32,6 +34,7 @@ export default function useTeacherIntake() {
     intakeYears: [...master.years].sort((a, b) => b.start - a.start), intakeClasses: master.classes,
     activeIntakeYear: master.activeYear?.name || "", intakeRoles: coordinators.roles,
     intakeWali: master.assignments,
-    getTeacherAssignments: (id, year) => teacherAssignmentsForYear(id, year, master.assignments, coordinators.assignments, coordinators.roles),
+    getTeacherAssignments: (id, year) => ({ ...teacherAssignmentsForYear(id, year, master.assignments, coordinators.assignments, coordinators.roles),
+      subjects: subjectStore.assignments.filter(row => row.teacherId === id && row.year === year).map(row => subjectAssignmentLabel(row, master.classes, subjectStore.subjects)) }),
   };
 }

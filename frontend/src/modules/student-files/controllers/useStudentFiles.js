@@ -103,7 +103,7 @@ export default function useStudentFiles(initialGrade = "", archiveYear = "", arc
     if (kind === "zip") { task(async () => { downloadBlob(await classZip(targets), `BERKAS_${safeFileName(selectedClass.name)}_${safeFileName(effectiveYear)}.zip`); notify("ZIP berkas kelas berhasil diunduh.", "success"); }); return; }
     if (kind === "print") {
       if (!context.valid) { notify("Pilih satu kelas/tahun dengan konteks wali yang dapat diverifikasi sebelum mencetak.", "validation"); return; }
-      printStudentFiles(shown, context, start); return;
+      task(() => printStudentFiles(shown, context, start)); return;
     }
     if (!canManage) { notify("Aksi ini khusus Admin/Superuser.", "validation"); return; }
     if (kind === "archive") {
@@ -163,7 +163,7 @@ export default function useStudentFiles(initialGrade = "", archiveYear = "", arc
   }
   return { trashMode, trashAction, readOnly, master, allRows, filtered, shown, query, grade, section, year, description, sort, pageSize, pages, currentPage, start, selectedClass, context, canManage, dialog, draft, confirmation, tutorial, busy, creating, candidates, uploadRow, openAdd, changeIntake,
     selected: selection.selected, select: selection.select, selectPage: checked => selection.selectPage(shown, checked),
-    setGrade: value => { setGrade(value); setSection(""); }, setSection, setYear, setDescription, setSort, setPage,
+    setClassFilter: next => { setGrade(next.grade); setSection(next.section); setPage(1); }, setYear, setDescription, setSort, setPage,
     setPageSize: value => { setSize(value); setPage(1); }, openUpload, chooseFile, saveUpload, requestClassAction, confirm, download, view,
     closeDialog: () => { if (!lock.current) setDialog(null); }, closeConfirmation: () => setConfirmation(null),
     changeDraft: (key, value) => setDraft(old => ({ ...old, [key]: value })),

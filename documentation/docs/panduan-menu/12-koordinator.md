@@ -3,13 +3,24 @@ title: 12. Master Jabatan
 sidebar_position: 12
 ---
 
+## Riwayat tugas yang diakhiri
+
+Aksi pelepasan kini bernama **Akhiri** / **Akhiri Terpilih**. Mengganti atau
+melepas guru menutup periode tugas lama; nama jabatan lama dipertahankan pada
+riwayat ketika katalog diganti nama. Riwayat Penugasan menampilkan seluruh
+periode termasuk yang berakhir. Penugasan kembali membuka periode baru;
+simpan tanpa perubahan tidak menggandakan catatan. Data tetap memori frontend.
+Penugasan baru memerlukan akun aktif dan kepegawaian Aktif. Guru Berhenti/
+Pensiun tidak dapat ditambahkan pada tugas baru, tetapi hubungan yang sudah
+ada tetap dapat dipertahankan atau diakhiri.
+
 ## Alur halaman
 
 Menu **Master Jabatan** menggantikan nama Koordinator dan mencakup jabatan umum
 serta koordinator. Nama jabatan sumber seperti Koord. PIP tetap dipertahankan.
 Alamat lama `/guru/koordinator` otomatis mengarah ke `/guru/master-jabatan`.
 
-Buka **Master Data → Data Guru → Master Jabatan** atau cari Master Jabatan di navbar.
+Buka **Master Data → Penugasan Guru → Master Jabatan** atau cari Master Jabatan di navbar.
 Halaman `/guru/master-jabatan` menampilkan daftar jabatan lebih dahulu, seperti
 daftar kelas pada Wali Kelas. Setiap jabatan tetap tampil meskipun belum diisi.
 
@@ -99,19 +110,19 @@ jabatan tetap ada. Penugasan ini tidak mengubah hak akses akun.
 Pada layar kecil, geser tabel di dalam modal; footer tetap terlihat. Validasi
 tetap modal dan pesan sukses toast. Perubahan hanya memori frontend.
 
-## Mengubah dan menghapus penugasan
+## Mengubah dan mengakhiri penugasan
 
 **Edit** membuka kembali centang guru. Hilangkan centang untuk melepas satu
 guru, tambahkan centang untuk guru lain, lalu Simpan. Mengosongkan centang pada
 jabatan terisi melepas seluruh guru dari jabatan itu pada tahun terpilih.
 
-**Hapus** meminta konfirmasi dan melepas seluruh guru pada baris jabatan,
-tanpa menghapus jabatan maupun Data Guru. Checkbox beberapa jabatan lalu Hapus
+**Akhiri** meminta konfirmasi dan melepas seluruh guru pada baris jabatan,
+tanpa menghapus jabatan maupun Data Guru. Checkbox beberapa jabatan lalu Akhiri
 di toolbar melepas penugasan pada jabatan-jabatan tersebut. Jabatan kosong
 tidak dihapus. Jika belum ada penugasan, tampil modal validasi.
 
 Penugasan tahun lain tidak berubah. Tahun yang masih dipakai penugasan tidak
-dapat diganti identitasnya atau dihapus dari Master Tahun Ajaran.
+dapat diganti identitasnya atau dihapus dari Periode Akademik.
 
 ## Filter dan jumlah tampilan
 
@@ -127,19 +138,19 @@ Toolbar tetap aktif; syarat yang belum terpenuhi membuka modal validasi.
 ## Impor dan ekspor
 
 Unduh **Template Excel** dari modal Impor. Kolomnya **Jabatan, Tahun Ajaran,
-Username**. Isi username yang sudah ada di Data Guru dan hapus baris yang tidak
+Kode Guru**. Isi kode yang sudah ada di Daftar Guru dan hapus baris yang tidak
 akan diimpor. Untuk beberapa guru pada jabatan sama, ulangi jabatan dengan
-username berbeda. Satu guru boleh muncul pada beberapa jabatan berbeda.
+kode guru berbeda. Satu guru boleh muncul pada beberapa jabatan berbeda.
 
 Impor menambahkan guru tanpa melepas guru lama. Pasangan jabatan/guru yang
-sama ditolak, demikian pula username/jabatan tidak dikenal, guru nonaktif,
+sama ditolak, demikian pula kode guru/jabatan tidak dikenal, guru nonaktif,
 tahun berbeda dan rumus. Seluruh baris harus valid sebelum konfirmasi.
 Batas file .xlsx 2 MB dan 100 baris data. File organisasi lama yang hanya
 berisi nama bukan format impor penugasan berbasis akun; gunakan template ini.
 
 Ekspor mengutamakan jabatan terpilih, atau hasil filter bila tanpa checkbox.
 Satu guru per baris Excel; jabatan kosong tetap mendapat satu baris kosong.
-Kolomnya No, Jabatan, Nama Guru, NIP/NIY, Nomor HP, Username dan Tahun Ajaran.
+Kolomnya No, Jabatan, Kode Guru, Nama Guru, NIP/NIY, Nomor HP, Username dan Tahun Ajaran.
 Tidak ada kolom password, JP WKM atau Sumber.
 
 ## Batas penyimpanan
@@ -157,4 +168,8 @@ backend, MySQL atau autentikasi nyata. Jabatan yang ditambahkan dan
 penugasannya juga hanya tersimpan sementara selama navigasi pada tab ini.
 
 Lihat [Data Guru](07-data-guru.md), [Wali Kelas](11-wali-kelas.md) dan
-[Master Tahun Ajaran](09-master-tahun-ajaran.md).
+[Periode Akademik](09-master-tahun-ajaran.md).
+
+Kode guru pada impor/ekspor membaca data guru yang sama. File lama berbasis
+Username masih diterima. Bila kode dan username tersedia bersamaan, keduanya
+wajib menunjuk guru yang sama; kode salah tidak dialihkan diam-diam.

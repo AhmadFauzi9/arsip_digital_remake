@@ -210,11 +210,8 @@
 #sidebar.sidebar-grouped.collapsed .sidebar-brand { padding: 8px 0; }
 #sidebar.sidebar-grouped .sidebar-brand-divider { flex-shrink: 0; width: 150px; margin: 10px auto; border-top: 1px solid #f4f7fa; }
 #sidebar.sidebar-grouped.collapsed .sidebar-brand-divider { width: 40px; }
-#sidebar.sidebar-grouped .sidebar-user-footer { min-height: 46px; margin: 0 16px max(16px, env(safe-area-inset-bottom)); padding: 8px 12px; border: 0; border-radius: 10px; background: rgba(11,139,87,.5); }
-#sidebar.sidebar-grouped .sidebar-account-profile { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; width: 100%; text-align: left; }
-#sidebar.sidebar-grouped .sidebar-account-avatar { width: 36px !important; height: 36px !important; border: 0; box-shadow: none; }
-#sidebar.sidebar-grouped.collapsed .sidebar-user-footer { margin: 8px 8px max(8px, env(safe-area-inset-bottom)); padding: 4px; }
-#sidebar.sidebar-grouped.collapsed .sidebar-account-profile { justify-content: center; }
+#sidebar.sidebar-grouped.collapsed .sidebar-navigation { padding: 10px 8px 16px; scrollbar-width: none; }
+#sidebar.sidebar-grouped.collapsed .sidebar-navigation::-webkit-scrollbar { display: none; }
 
 /* Keep navigation mounted so both directions animate rather than reflow at once. */
 #sidebar.sidebar-grouped .sidebar-nav-link {
@@ -223,7 +220,7 @@
     gap var(--sidebar-motion) ease, color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 #sidebar.sidebar-grouped.collapsed .sidebar-nav-link {
-  height: 44px; aspect-ratio: auto; justify-content: flex-start; padding: 0 13px;
+  height: 36px; width: 36px; margin-inline: auto; aspect-ratio: auto; justify-content: center; padding: 0;
 }
 #sidebar.sidebar-grouped :is(.sidebar-nav-label,.sidebar-account-label) {
   overflow: hidden; max-width: 180px; opacity: 1;
@@ -240,9 +237,6 @@
 #sidebar.sidebar-grouped .sidebar-brand-header { height: 76px; box-sizing: border-box; transition: padding var(--sidebar-motion) ease; }
 #sidebar.sidebar-grouped .sidebar-brand { height: 60px; box-sizing: border-box; }
 #sidebar.sidebar-grouped .sidebar-brand-divider { transition: width var(--sidebar-motion) ease; }
-#sidebar.sidebar-grouped .sidebar-user-footer { overflow: hidden; transition: margin var(--sidebar-motion) ease, padding var(--sidebar-motion) ease; }
-#sidebar.sidebar-grouped .sidebar-account-profile { transition: gap var(--sidebar-motion) ease; }
-#sidebar.sidebar-grouped.collapsed .sidebar-account-profile { justify-content: flex-start; gap: 0; }
 @media (prefers-reduced-motion: reduce) {
   #sidebar.sidebar-grouped * { transition: none !important; animation: none !important; }
 }

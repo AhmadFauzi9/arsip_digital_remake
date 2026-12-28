@@ -28,6 +28,79 @@
   position: relative;
 }
 
+.top-navbar-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #24352c;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.top-navbar-period.is-link:hover {
+  background: #f2f6f3;
+}
+
+.top-navbar-period svg {
+  width: 21px;
+  height: 21px;
+  color: #075443;
+  flex-shrink: 0;
+}
+
+.top-navbar-period-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.top-navbar-period-text strong {
+  color: #24352c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.top-navbar-period-semester {
+  color: #587084;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.top-navbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #dde6e0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .top-navbar-period {
+    min-height: 36px;
+    padding: 2px 6px;
+    gap: 6px;
+  }
+
+  .top-navbar-period svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .top-navbar-period-text strong {
+    font-size: 12.5px;
+  }
+
+  .top-navbar-period-semester {
+    font-size: 10px;
+  }
+}
+
 .top-navbar-search {
   position: relative;
   flex: 1;
@@ -215,17 +288,17 @@
 .top-navbar-dropdown-link {
   display: flex;
   width: 100%;
-  min-height: 30px;
+  min-height: 32px;
   align-items: center;
-  gap: 10px;
-  padding: 8px 11px;
+  gap: 8px;
+  padding: 7px 10px;
   border: 0;
   border-radius: 9px;
   background: transparent;
   color: #293b31;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   text-align: left;
   text-decoration: none;
 }
@@ -330,13 +403,7 @@
 
 /* Compact account menu: retain all destinations with consistent action sizing. */
 .top-navbar-account-dropdown { width: min(190px, calc(100vw - 24px)); }
-.top-navbar-account-dropdown .top-navbar-dropdown-link {
-  min-height: 32px;
-  gap: 8px;
-  padding: 7px 10px;
-  font-size: 12px;
-}
-.top-navbar-account-dropdown .top-navbar-dropdown-link .icon-mask {
+.top-navbar-dropdown-link .icon-mask {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
@@ -354,6 +421,8 @@
  .top-navbar-start { min-width:0; gap:4px; }
  .top-navbar-mobile-brand { display:block; width:clamp(104px,33vw,140px); }
  .top-navbar-mobile-brand img { width:100%; height:auto; }
+ .top-navbar-period { padding:2px 4px; }
+ .top-navbar-period svg { display:none; }
  .top-navbar-search { display:none; }
  .top-navbar-search-toggle { display:grid; place-items:center; flex:0 0 34px; width:34px; height:36px; margin-left:auto; border:0; border-radius:var(--radius-menu); background:none; color:#075443; cursor:pointer; }
  .top-navbar-toggle { width:34px; }

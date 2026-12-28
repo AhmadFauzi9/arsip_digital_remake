@@ -33,9 +33,9 @@ export default function CoordinatorDialog({ state }) {
     </FormDialog>;
   }
   const removing = dialog.kind === "remove";
-  return <FormDialog title={removing ? "Hapus Penugasan Jabatan" : "Penugasan Jabatan"} onClose={state.closeDialog} footer={<>
+  return <FormDialog title={removing ? "Akhiri Penugasan Jabatan" : "Penugasan Jabatan"} onClose={state.closeDialog} footer={<>
     <button type="button" onClick={state.closeDialog}>Batal</button>
-    {removing ? <button type="button" className="data-danger" onClick={state.remove}>Hapus Penugasan</button> : <button type="submit" form={formId} className="data-primary">Simpan Penugasan</button>}
+    {removing ? <button type="button" className="data-danger" onClick={state.remove}>Akhiri Penugasan</button> : <button type="submit" form={formId} className="data-primary">Simpan Penugasan</button>}
   </>}>
     {removing ? <><p className="coordinator-confirm">Lepas seluruh guru dari jabatan berikut pada tahun {state.year}? Jabatan dan penugasan tahun lain tetap tersedia.</p><ul className="coordinator-targets">{dialog.targets.map(row => <li key={row.id}><strong>{row.jabatan}</strong><span>{row.teachers.map(teacher => teacher.nama).join(", ")}</span></li>)}</ul></>
       : <form id={formId} className="data-editor" onSubmit={state.save}>

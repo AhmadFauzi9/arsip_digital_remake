@@ -1,0 +1,12 @@
+.inactive-teachers-table { min-width:1000px; table-layout:fixed; }
+.inactive-teachers-table :is(th,td):nth-child(1) { width:5%; }
+.inactive-teachers-table :is(th,td):nth-child(2) { width:18%; }
+.inactive-teachers-table :is(th,td):nth-child(3) { width:14%; }
+.inactive-teachers-table :is(th,td):nth-child(4) { width:13%; }
+.inactive-teachers-table :is(th,td):nth-child(5) { width:12%; }
+.inactive-teachers-table :is(th,td):nth-child(6) { width:15%; }
+.inactive-teachers-table :is(th,td):nth-child(7) { width:17%; }
+.inactive-teachers-table :is(th,td):nth-child(8) { width:6%; }
+.inactive-teachers-table td { vertical-align:middle; overflow-wrap:anywhere; }
+.inactive-teachers-table .teacher-name { text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.inactive-teacher-reason { white-space:pre-wrap; }

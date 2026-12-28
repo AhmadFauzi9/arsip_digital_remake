@@ -8,7 +8,27 @@ yang memakai pencarian navbar. Atribut `data-has-search` mengatur susunan dua ar
 filter/aksi dan pengukuran tidak mencadangkan 180px untuk input yang tidak ada.
 Panel filter dan kebab tetap memakai komponen bersama.
 
+## Input file pada Edit Terpilih
+
+Untuk modal sekarang maupun menu berikutnya, input file native pada editor
+pilihan memakai `className="ui-archive-edit-file"`. Style bersama berada di
+`styles/master-data.css`: padding luar **2px pada setiap sisi**, tinggi mengikuti
+isi, dan tombol Choose File tidak terpotong. Jangan menulis ulang padding di
+CSS fitur. Radius tetap mengikuti token input. Contoh pemakai: Edit Terpilih
+SKL dan Ijazah. Pemilih kustom dengan input transparan/overlay tetap mengikuti
+pembungkusnya agar area klik tidak berubah; aturan ini tidak menargetkannya.
+
 ## Perilaku tampilan
+
+Panel sempit DataToolbar menyusun seluruh kontrol dua kolom secara otomatis,
+termasuk tahun dan isian keterangan. Tidak diperlukan modifier pasangan pada
+halaman baru. DataToolbar menghitung kontrol selain tombol reset; bila jumlah
+ganjil, kontrol terakhir memenuhi satu baris. Reset tidak ikut hitungan dan
+tetap kontrol terpisah. Enam kontrol Arsip Ijazah tersusun jumlah/urutan,
+tingkat/bagian, tahun/keterangan; Raport STS/Semester menjadi jumlah/urutan,
+tingkat/bagian, semester/tahun. Label kosong Semester tetap singkat. Ukuran
+font, panah dan focus memakai token bersama. data-filter-wide/year lama tetap
+diterima sebagai class tetapi tidak memaksa span penuh pada panel ponsel.
 
 - Filter tidak memakai geser horizontal. Lebar jumlah baris, urutan, tingkat,
   bagian dan tahun dipadatkan dari aturan bersama. Pada kartu sampai 600px,
@@ -33,7 +53,7 @@ Panel filter dan kebab tetap memakai komponen bersama.
   internal dan footer akun. Konten belakang tidak bisa diklik/di-Tab saat terbuka.
   Lebarnya 256px pada layar sampai 640px; tablet tetap 280px. Logo navbar ponsel
   memakai lebar responsif 104–140px agar sedikit lebih jelas.
-- Kartu grafik dashboard, kolom Profil, Master Tahun Ajaran, kelompok Master
+- Kartu grafik dashboard, kolom Profil, Periode Akademik, kelompok Master
   Kelas dan Hak Akses mengikuti lebar konten yang tersedia, termasuk saat
   sidebar desktop terbuka. Form biodata/password turun kolom sesuai ruang panel.
 - Judul/badge dapat membungkus dengan wajar. Modal dibatasi tinggi viewport,
@@ -86,3 +106,83 @@ ponsel, tablet serta mendatar. Cakupan dan hasil aktual dicatat pada changelog.
 Pemeriksaan browser memakai Chrome headless dengan ukuran viewport simulasi;
 perilaku keyboard layar dan safe area perangkat fisik tetap perlu pemeriksaan
 langsung pada perangkat. Menu yang belum diimplementasikan tetap placeholder.
+
+## Ukuran ikon header pada ponsel
+
+Pada viewport sampai 640px, page-heading.css bersama hanya mengecilkan simbol
+ikon header dari 20px menjadi 18px. Kotak/background hijau tetap 34px, dengan
+radius dan bayangan semula. Ikon
+gambar pada pembungkus header menjadi 20px. Aturan mencakup simatsama-page-icon,
+ijazah-page-icon, overview-home-icon dashboard serta pembungkus w-10 lama di
+dalam data-page-heading=ijazah. Ukuran SVG outline pada header akun juga mengikuti
+18px, termasuk jika komponennya memiliki ukuran inline.
+Desktop/tablet di atas 640px tetap 34px/20px. Ukuran teks judul, badge kategori,
+ikon navbar/sidebar, tombol tambah, toolbar dan ikon di modal tidak diubah.
+Menu baru memakai marker dan style bersama agar otomatis mengikuti aturan.
+
+## Filter tanpa aksi massal
+
+DataToolbar menerima actions kosong tanpa menampilkan grup/kebab kosong. Pengukuran memperhitungkan lebar nol dan hanya mengamati elemen aksi bila ada; pencarian mengisi kolom kedua pada ponsel. Mata Pelajaran memakai pola ini karena aksinya per baris dan Tambah berada di header.
+
+## Filter Kelas dan Bagian bersama
+
+Semua filter kelas/rombel pada menu sekarang dan berikutnya memakai
+components/ui/ClassSectionFilters.jsx. Komponen menampilkan dua FilterSelect
+sejajar: Kelas (7/8/9 yang tersedia pada sumber kelas) dan Bagian. Label seragam
+Kelas/Bagian, bukan Tingkat atau satu daftar VII A/VII B. Bagian disabled sebelum
+Kelas dipilih, opsinya hanya bagian milik kelas terpilih, dan selalu dikosongkan
+saat memilih/mengosongkan Kelas. Tanpa Bagian berarti semua bagian tingkat itu.
+
+Props: classes berisi record master `{id,name}` atau nama historis; grade dan
+section adalah value terkontrol; onChange menerima `{grade,section}` sekaligus.
+context opsional memberi label Kelas masuk/Bagian masuk atau Kelas keluar/Bagian
+keluar pada Kleper. disabled mengunci kedua kontrol bila konteks memerlukannya.
+Komponen tidak membaca provider, API atau routing. State tetap pada controller.
+
+Contoh pemakaian di dalam DataToolbar:
+
+```jsx
+<ClassSectionFilters
+  classes={master.classes}
+  grade={filters.grade}
+  section={filters.section}
+  onChange={next => changeClassFilter(next)}
+/>
+```
+
+DataToolbar membaca filterControlCount=2 pada komponen ini. Markup pasangan
+berupa fragment tanpa wrapper; pengukuran lebar tetap melihat dua kontrol DOM
+langsung. Hitungan genap/ganjil dan grid dua kolom ponsel tetap benar. Jangan
+mengganti pasangan dengan wrapper atau menyalin CSS filter ke fitur. Letakkan
+pasangan setelah jumlah kontrol genap agar Kelas dan Bagian tetap satu baris
+pada grid ponsel: misalnya jumlah baris/urutan lalu Kelas/Bagian. Guru Mapel
+memakai jumlah baris/mapel lalu pasangan; Setor Nilai memakai jumlah baris/status
+atau penugasan lalu pasangan. Kleper menempatkan dua pasangan berurutan, baru
+kedua tahun, agar kelas keluar dan bagiannya tidak terpisah baris.
+
+utils/classFilters.js memakai assignmentClassParts yang sama untuk nama angka
+atau Romawi. classFilterOptions membentuk opsi dari sumber; changeClassFilter
+menghapus Bagian saat Kelas berganti; matchesClassFilter/matchesClassId dan
+matchingClassIds dipakai model/controller untuk pencocokan. Kelas di dalam
+record tetap ID/nama aslinya, tidak diubah menjadi angka filter.
+
+Cakupan: Data Siswa, Guru Mapel, Wali Kelas, Setor Nilai, Berkas Siswa beserta
+Arsip Tersimpan/Sampah/route tingkat, Raport Semester/STS, Ijazah/Trash, SKL, Leger Nilai dan
+Kleper (pasangan masuk serta keluar terpisah). Sumber kelas historis pada
+Kleper/Berkas ikut dibaca agar snapshot tidak hilang dari pilihan. Setor Nilai
+membatasi sumber pilihan sesuai penugasan/peran yang diizinkan.
+
+Pilihan kelas dalam form Tambah/Edit, penugasan dan template impor merupakan
+input hubungan ID, bukan filter tabel; tidak dipecah oleh aturan ini. Menu yang
+tidak mempunyai filter kelas (misalnya Alumni, Log Upload, Master Kelas) tidak
+ditambahi filter baru.
+
+Setiap perubahan pasangan mengembalikan pagination ke awal. Ekspor/cetak tetap
+mengikuti hasil filter fitur. Guru Mapel memfilter pasangan tugas yang sama
+(termasuk mapel terpilih), bukan mencocokkan kelas pada tugas berbeda. Pilihan
+No. Absen di Data Siswa dan workflow penetapan Alumni tetap dipertahankan.
+
+Pemeriksaan model/inventaris: node frontend/scripts/verify-class-filters.mjs.
+Periksa browser pada seluruh route berbagi view, termasuk data kosong, bagian
+yang berbeda per tingkat, reset, ekspor serta panel dua kolom pada layar sempit.
+Hasil aktual dicatat di riwayat perubahan.

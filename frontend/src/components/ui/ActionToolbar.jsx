@@ -9,10 +9,10 @@ const ACTION_LABELS = { edit: "Edit Terpilih", import: "Impor Excel", export: "E
 export default function ActionToolbar({ label, actions }) {
   const orderedActions = actions.map(action => ({ ...action, label: action.label || ACTION_LABELS[action.id] })).sort((a, b) => (ACTION_ORDER[a.id] ?? 4) - (ACTION_ORDER[b.id] ?? 4));
   return <div className="ui-action-toolbar" role="group" aria-label={label}>
-    {orderedActions.map(({ id, label: actionLabel, tooltip = actionLabel, icon, tone = id, onClick, disabled }) =>
+    {orderedActions.map(({ id, label: actionLabel, tooltip = actionLabel, icon, iconSource = "fontawesome", tone = id, onClick, disabled }) =>
       <button key={id} type="button" className="ui-toolbar-action" data-action={tone} aria-label={actionLabel} data-ui-tooltip={tooltip} disabled={disabled} onClick={onClick}>
-        <Icon name={icon} source="fontawesome" />
+        <Icon name={icon} source={iconSource} />
       </button>)}
-    <div className="ui-action-toolbar-compact"><RowActionMenu label={label} menuWidth={164} iconSource="fontawesome" items={orderedActions.map(action => ({ label: action.label, icon: action.icon, disabled: action.disabled, danger: action.id === "delete", onSelect: action.onClick }))} /></div>
+    <div className="ui-action-toolbar-compact"><RowActionMenu label={label} menuWidth={164} iconSource="fontawesome" items={orderedActions.map(action => ({ label: action.label, icon: action.icon, iconSource: action.iconSource, disabled: action.disabled, danger: action.id === "delete", onSelect: action.onClick }))} /></div>
   </div>;
 }

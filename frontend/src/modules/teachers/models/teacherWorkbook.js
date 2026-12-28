@@ -2,6 +2,8 @@ import { newWorkbook, styleWorkbookSheet } from "@/utils/workbook";
 import { emptyTeacher, TEACHER_FIELDS, validateTeacher } from "./teachers";
 import { attachInitialAssignmentSheet } from "./teacherInitialWorkbook";
 import { INITIAL_ASSIGNMENT_HEADERS } from "./teacherIntake";
+import { teacherEmploymentStatus } from "@/utils/teacherEmployment";
+import { teacherCodeCellIssue } from "@/utils/teacherCode";
 
 export const MAX_IMPORT_ROWS = 100;
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
@@ -32,13 +34,12 @@ export async function readTeacherWorkbook(file) {
     const draft = emptyTeacher(), issues = [];
     for (const column of IMPORT_COLUMNS) {
       const cell = row.getCell(headers.get(headerKey(column.label)));
+      if (column.key === "kode_guru" && teacherCodeCellIssue(cell.value)) issues.push(teacherCodeCellIssue(cell.value));
       if (cell.value && typeof cell.value === "object" && ("formula" in cell.value || "sharedFormula" in cell.value)) issues.push(`${column.label}: gunakan nilai biasa, bukan rumus.`);
       const value = cell.value instanceof Date ? cell.value.toISOString().slice(0, 10) : cell.text.trim();
       draft[column.key] = value;
     }
-    const referenceCell = headers.has("kodeguru") ? row.getCell(headers.get("kodeguru")) : null;
-    if (referenceCell?.value && typeof referenceCell.value === "object" && ("formula" in referenceCell.value || "sharedFormula" in referenceCell.value)) issues.push("Kode Guru: gunakan teks, bukan rumus.");
-    const reference = referenceCell?.text.trim() || "";
+    const reference = draft.kode_guru;
     if (reference || Object.values(draft).some(value => Array.isArray(value) ? value.length : value)) records.push({ rowNumber, draft, issues, reference, initialAssignments: [] });
   });
   if (!records.length) throw new Error("Belum ada baris guru yang terisi pada lembar pertama.");
@@ -60,9 +61,9 @@ export function planTeacherImport(records, teachers) {
 export async function writeTeacherWorkbook(teachers, { template = false, includePasswords = false, reference } = {}) {
   const workbook = await newWorkbook();
   const sheet = workbook.addWorksheet("Data Guru");
-  const columns = template ? [{ key: "reference", label: "Kode Guru" }, ...IMPORT_COLUMNS] : [...IMPORT_COLUMNS, { key: "username", label: "Username Contoh" }, { key: "status", label: "Status Akun Contoh" }, ...(includePasswords ? [{ key: "passwordPreview", label: "Sandi Contoh" }] : [])];
+  const columns = template ? IMPORT_COLUMNS : [...IMPORT_COLUMNS, { key: "username", label: "Username Contoh" }, { key: "status", label: "Status Akun Contoh" }, { key: "employmentStatus", label: "Status Kepegawaian" }, { key: "employmentDate", label: "Tanggal Status Kepegawaian" }, { key: "employmentReason", label: "Catatan Kepegawaian" }, ...(includePasswords ? [{ key: "passwordPreview", label: "Sandi Contoh" }] : [])];
   sheet.columns = columns.map(column => ({ key: column.key, header: column.label, width: column.key === "nama" ? 28 : 23, style: { numFmt: "@" } }));
-  teachers.forEach(teacher => sheet.addRow({ ...teacher, status: teacher.active ? "Aktif" : "Nonaktif" }));
+  teachers.forEach(teacher => sheet.addRow({ ...teacher, status: teacher.active ? "Aktif" : "Nonaktif", employmentStatus: teacherEmploymentStatus(teacher), employmentDate: teacher.employmentChange?.date || "", employmentReason: teacher.employmentChange?.reason || "" }));
   styleWorkbookSheet(sheet);
   if (template) {
     const initial = workbook.addWorksheet("Penugasan Awal");
@@ -76,7 +77,7 @@ export async function writeTeacherWorkbook(teachers, { template = false, include
       styleWorkbookSheet(catalog);
     }
     const help = workbook.addWorksheet("Petunjuk");
-    ["Isi biodata pada Data Guru. Nama wajib; NIP / NIY yang terisi harus unik.", "Tanggal lahir: YYYY-MM-DD. Jenis kelamin: L atau P.", "Penugasan Awal opsional. Jika diisi, beri Kode Guru unik di Data Guru, misalnya G001, lalu gunakan kode yang sama pada Penugasan Awal.", "Kode Guru hanya penghubung antarlembar dalam file ini, bukan username akun. Guru tanpa NIP tetap bisa dirujuk dengan Kode Guru.", "Jenis Penugasan: Wali Kelas atau Jabatan. Tujuan berisi kelas atau nama jabatan sesuai Referensi.", "Contoh: G001 | 2026/2027 | Wali Kelas | VII A. Baris lain: G001 | 2026/2027 | Jabatan | Koord. PIP.", "Ulangi Kode Guru untuk beberapa jabatan/tahun. Satu guru hanya satu kelas per tahun; kelas yang sudah terisi tidak ditimpa.", "Kosongkan Penugasan Awal jika hanya mengimpor biodata. File lama tanpa Kode Guru tetap diterima untuk biodata saja.", "Seluruh biodata dan penugasan harus valid sebelum disimpan bersama. Perubahan selanjutnya melalui Wali Kelas/Master Jabatan.", "Maksimal 100 guru, 500 penugasan, 2 MB. Hasil hanya sementara di frontend."].forEach(text => help.addRow([text]));
+    ["Isi biodata pada Data Guru. Nama dan Kode Guru wajib; NIP / NIY yang terisi harus unik.", "Tanggal lahir: YYYY-MM-DD. Jenis kelamin: L atau P.", "Penugasan Awal opsional. Jika diisi, beri Kode Guru unik di Data Guru, misalnya 35, lalu gunakan kode yang sama pada Penugasan Awal.", "Kode Guru tersimpan pada Data Guru: 1–16 digit unik, bukan username akun. Gunakan sel teks untuk mempertahankan nol awal.", "Jenis Penugasan: Wali Kelas atau Jabatan. Tujuan berisi kelas atau nama jabatan sesuai Referensi.", "Contoh: 35 | 2026/2027 | Wali Kelas | VII A. Baris lain: 35 | 2026/2027 | Jabatan | Koord. PIP.", "Ulangi Kode Guru untuk beberapa jabatan/tahun. Satu guru hanya satu kelas per tahun; kelas yang sudah terisi tidak ditimpa.", "Kosongkan Penugasan Awal jika hanya mengimpor biodata. Kode Guru wajib tersedia pada Data Guru, termasuk jika hanya mengimpor biodata.", "Seluruh biodata dan penugasan harus valid sebelum disimpan bersama. Perubahan selanjutnya melalui Wali Kelas/Master Jabatan.", "Maksimal 100 guru, 500 penugasan, 2 MB. Hasil hanya sementara di frontend."].forEach(text => help.addRow([text]));
     help.getColumn(1).width = 115;
   }
   return workbook.xlsx.writeBuffer();

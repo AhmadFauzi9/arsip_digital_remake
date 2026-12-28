@@ -1,3 +1,4 @@
+import { matchesClassFilter } from "@/utils/classFilters";
 export function buildWaliRows(classes, teachers, assignments, year) {
   const teacherMap = new Map(teachers.map(teacher => [teacher.id, teacher]));
   const byClass = new Map(assignments.filter(row => row.year === year).map(row => [row.className, row]));
@@ -8,13 +9,12 @@ export function buildWaliRows(classes, teachers, assignments, year) {
   });
 }
 
-export const WALI_LEVELS = [{ value: "VII", label: "7" }, { value: "VIII", label: "8" }, { value: "IX", label: "9" }];
 export const WALI_PAGE_SIZES = [10, 25, 50, 100];
 
 export function filterWaliRows(rows, { query, level, section, sort }) {
   const text = query.trim().toLocaleLowerCase("id-ID");
-  const filtered = rows.filter(row => (!level || row.level === level) && (!section || row.section === section) &&
-    `${row.className} ${row.teacher?.nama || ""} ${row.teacher?.username || ""} ${row.teacher?.nip_niy || ""} ${row.teacher?.no_hp || ""}`.toLocaleLowerCase("id-ID").includes(text));
+  const filtered = rows.filter(row => matchesClassFilter(row.className, { grade: level, section }) &&
+    `${row.className} ${row.teacher?.kode_guru || ""} ${row.teacher?.nama || ""} ${row.teacher?.username || ""} ${row.teacher?.nip_niy || ""} ${row.teacher?.no_hp || ""}`.toLocaleLowerCase("id-ID").includes(text));
   if (sort) filtered.sort((a, b) => (sort === "teacher" ? a.teacher?.nama || "" : a.className).localeCompare(sort === "teacher" ? b.teacher?.nama || "" : b.className, "id-ID", { numeric: true }));
   return filtered;
 }

@@ -18,8 +18,9 @@ array pemanggil tidak diubah. Aksi yang tidak tersedia dilewati. Aksi khusus
 diletakkan sebelum Hapus dengan urutan relatif sesuai konfigurasi menu. Jangan
 menambahkan tombol yang tidak diperlukan hanya untuk memenuhi urutan.
 
-Data Guru: Edit, Impor, Ekspor, Hapus. Penugasan dikelola di menu Wali Kelas.
-Wali Kelas: Edit, Impor, Ekspor, Hapus. Penugasan satu kelas memakai Edit di dropdown kolom Aksi.
+Data Guru: Edit, Impor, Ekspor, Hapus. Penugasan berikutnya dikelola melalui
+Wali Kelas/Master Jabatan/Guru Mapel.
+Wali Kelas: Edit, Impor, Ekspor, Akhiri Terpilih. Penugasan satu kelas memakai Edit di dropdown kolom Aksi.
 Tambah Guru/Master Jabatan/Kelas/Tahun Ajaran berada di header, dan menjadi ikon
 plus pada ponsel. Form Master Kelas/Tahun dibuka lewat MasterDialog; controller
 dan validasi tambah yang sama tetap digunakan.
@@ -32,6 +33,11 @@ Style tunggal berada di `styles/components/action-toolbar.css`: grup hijau
 gelap, tombol 30 × 30px, ikon Font Awesome solid 16px, jarak 3px, padding 4px.
 Radius mengikuti token `--radius-control` dan `--radius-menu`. Tombol berupa
 ikon dengan nama aksesibel dan tooltip bersama; tidak menampilkan jumlah pilihan.
+
+Seluruh toolbar aksi termasuk **Leger Nilai** memakai default Font Awesome
+solid. `ActionToolbar` tetap mendukung `iconSource` opsional per aksi (seperti
+`"outline"` lewat `OutlineIcon` lokal) dan meneruskannya ke `Icon` serta item
+`RowActionMenu`, tetapi tidak diaktifkan secara default.
 
 | Tone | Warna saat hover |
 | --- | --- |
@@ -148,3 +154,7 @@ edit/hapus Batal/Simpan, duplikat guru, tahun lain, template, impor invalid/vali
 isi file ekspor, serta lebar ponsel. Jalankan lint/build frontend dan dokumentasi.
 
 Lihat [panduan Wali Kelas](../panduan-menu/11-wali-kelas.md).
+
+## Pengecualian Mata Pelajaran
+
+Atas permintaan pengguna untuk mengikuti RADISTER, kolom Aksi Mata Pelajaran memakai empat tombol langsung Pindah ke atas/Pindah ke bawah/Edit/Hapus. Status memakai checkbox di kolom sendiri. Tidak ada dropdown aksi atau toolbar massal pada halaman ini. Halaman lain tetap mengikuti ketentuan semula.

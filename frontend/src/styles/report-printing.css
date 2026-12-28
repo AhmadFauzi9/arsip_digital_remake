@@ -1,0 +1,8 @@
+.report-printing-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.report-printing-caption h2 { margin: 0; font-size: 13px; }
+.report-printing-caption > span { font-size: 11px; color: var(--text-muted, #58716c); }
+.report-printing-page .data-table-wrap { overflow-x: auto; }
+.report-printing-page .report-printing-table { width: 100%; min-width: 760px; table-layout: fixed; }
+.report-printing-table :is(th, td) { vertical-align: middle; white-space: nowrap; }
+.report-printing-table :is(th, td):not(:nth-child(3)) { text-align: center; }
+.report-student-name { display: block; overflow: hidden; text-overflow: ellipsis; }

@@ -6,6 +6,7 @@ import { useMasterData } from "@/modules/master";
 import { useTeachers } from "./TeachersProvider";
 import { buildWaliRows, filterWaliRows } from "../models/waliKelas";
 import useTeacherAccountActions from "./useTeacherAccountActions";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export default function useWaliKelasController() {
   const master = useMasterData(), store = useTeachers(), notify = useFeedback();
@@ -24,13 +25,13 @@ export default function useWaliKelasController() {
   const selectedRows = rows.filter(row => selected.includes(row.id));
   const allSelected = shown.length > 0 && shown.every(row => selected.includes(row.id));
   const partlySelected = !allSelected && shown.some(row => selected.includes(row.id));
-  const sections = [...new Set(rows.filter(row => !level || row.level === level).map(row => row.section))].sort();
   const draftTeacher = store.teachers.find(teacher => teacher.id === Number(draft.teacherId));
   const currentTeacherId = dialog?.row?.assignment?.teacherId;
   const teacherOptions = store.teachers.map(teacher => {
     const current = store.assignments.find(row => row.year === year && row.teacherId === teacher.id);
     return { ...teacher, occupied: current && current.className !== draft.className ? current.className : "",
-      disabled: Boolean((current && current.className !== draft.className) || (!teacher.active && teacher.id !== currentTeacherId)) };
+      unavailable: teacherAssignmentUnavailableReason(teacher),
+      disabled: Boolean((current && current.className !== draft.className) || (teacherAssignmentUnavailableReason(teacher) && teacher.id !== currentTeacherId)) };
   });
   useEffect(() => { notify("Mode pratinjau: penugasan wali kelas hanya sementara.", "info", "wali-preview"); }, [notify]);
   function openForm(row) {
@@ -49,11 +50,11 @@ export default function useWaliKelasController() {
   function remove() {
     const issue = store.deleteAssignment(year, dialog.row.className);
     if (issue) { notify(issue, "validation"); return; }
-    setDialog(null); notify("Penugasan wali kelas dihapus.", "success");
+    setDialog(null); notify("Penugasan wali kelas diakhiri; catatan tetap tersimpan di riwayat.", "success");
   }
   function openBulk(kind) {
     if (!selectedRows.length) {
-      notify(kind === "bulk-remove" ? "Pilih minimal satu kelas untuk dihapus penugasannya." : "Pilih minimal satu kelas yang ingin diedit.", "validation");
+      notify(kind === "bulk-remove" ? "Pilih minimal satu kelas untuk diakhiri penugasannya." : "Pilih minimal satu kelas yang ingin diedit.", "validation");
       return;
     }
     const targets = kind === "bulk-remove" ? selectedRows.filter(row => row.assignment) : selectedRows;
@@ -87,21 +88,21 @@ export default function useWaliKelasController() {
     const issue = store.changeAssignments(year, changes);
     if (issue) { notify(issue, "validation"); return; }
     setSelected([]); setDialog(null);
-    notify(dialog.kind === "bulk-remove" ? "Penugasan terpilih dihapus." : "Penugasan terpilih disimpan.", "success");
+    notify(dialog.kind === "bulk-remove" ? "Penugasan terpilih diakhiri; catatan tetap tersimpan di riwayat." : "Penugasan terpilih disimpan.", "success");
   }
   function toggleRow(id) { setSelected(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]); }
   function togglePage() { setSelected(old => allSelected ? old.filter(id => !shown.some(row => row.id === id)) : [...new Set([...old, ...shown.map(row => row.id)])]); }
   function update(setter, value) { setter(value); setPage(1); }
-  return { ...store, ...accountActions, years, year, activeYear: master.activeYear, rows, filtered, shown, start, pages, currentPage, pageSize, query, level, section, sort, sections, selectedRows, allSelected, partlySelected, toggleRow, togglePage, bulkDraft, openBulk, saveBulk,
+  return { ...store, ...accountActions, years, year, activeYear: master.activeYear, rows, filtered, shown, start, pages, currentPage, pageSize, query, level, section, sort, selectedRows, allSelected, partlySelected, toggleRow, togglePage, bulkDraft, openBulk, saveBulk,
     openToolbarAction, openRowAction, changeBulk: (className, teacherId) => setBulkDraft(old => old.map(row => row.className === className ? { ...row, teacherId } : row)),
-    levels: [...new Set(master.classes.map(item => item.level))], dialog, draft, draftTeacher, teacherOptions, openForm, save, remove,
+    dialog, draft, draftTeacher, teacherOptions, openForm, save, remove,
     setPage, setPageSize: value => update(setPageSize, Number(value)), setYear: value => { update(setYear, value); setSelected([]); setDialog(null); },
-    setQuery: value => update(setQuery, value), setLevel: value => { update(setLevel, value); setSection(""); }, setSection: value => update(setSection, value), setSort: value => update(setSort, value),
+    setQuery: value => update(setQuery, value), setClassFilter: next => { setLevel(next.grade); setSection(next.section); setPage(1); }, filterClasses: master.classes, setSort: value => update(setSort, value),
     resetFilters: () => { setQuery(""); setLevel(""); setSection(""); setSort(""); setPage(1); },
     change: (key, value) => setDraft(old => ({ ...old, [key]: value })),
     closeDialog: () => setDialog(null), openDialog: (kind, row) => setDialog({ kind, row }),
     isSelected: id => selected.includes(id), clearSelection: () => setSelected([]),
     openAccountDialog: (kind, row) => setDialog({ kind, row, teacher: row.teacher }),
-    confirmAccount: () => { if (accountActions.confirmAccountAction(dialog.kind, dialog.teacher)) setDialog(null); },
+    confirmAccount: draft => { if (accountActions.confirmAccountAction(dialog.kind, dialog.teacher, draft)) setDialog(null); },
   };
 }

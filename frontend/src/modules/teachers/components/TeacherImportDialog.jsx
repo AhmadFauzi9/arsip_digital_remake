@@ -14,9 +14,9 @@ export default function TeacherImportDialog({ state }) {
     {importer.filename && <p className="data-note teacher-filename">{importer.filename}</p>}
     {importer.plan.length > 0 && <>
       <div className="teacher-import-summary" role="status"><strong>{importer.plan.length - importer.invalid} valid</strong><span>{importer.invalid} bermasalah</span></div>
-      <div className="data-table-scroll"><table className="data-table teacher-preview-table"><thead><tr><th>Baris</th><th>Nama</th><th>Penugasan Awal</th><th>Hasil pemeriksaan</th></tr></thead><tbody>{importer.plan.map(row => <tr key={row.rowNumber}><td>{row.rowNumber}</td><td>{row.draft.nama || "—"}</td><td>{row.initialAssignments?.length || "—"}</td><td className={row.errors.length ? "teacher-import-error" : "teacher-import-valid"}>{row.errors.join(" ") || "Siap diimpor"}</td></tr>)}</tbody></table></div>
+      <div className="data-table-scroll"><table className="data-table teacher-preview-table"><thead><tr><th>Baris</th><th>Kode Guru</th><th>Nama</th><th>Penugasan Awal</th><th>Hasil pemeriksaan</th></tr></thead><tbody>{importer.plan.map(row => <tr key={row.rowNumber}><td>{row.rowNumber}</td><td>{row.draft.kode_guru || "—"}</td><td>{row.draft.nama || "—"}</td><td>{row.initialAssignments?.length || "—"}</td><td className={row.errors.length ? "teacher-import-error" : "teacher-import-valid"}>{row.errors.join(" ") || "Siap diimpor"}</td></tr>)}</tbody></table></div>
     </>}
     {importer.issue && <p className="teacher-import-error">{importer.issue}</p>}
-    <p className="data-note">Kode Guru menghubungkan dua lembar, bukan username. Semua data diperiksa sebelum disimpan bersama. Hasil hanya sementara.</p>
+    <p className="data-note">Kode Guru tersimpan pada identitas guru: 1–16 digit unik, bukan username. Kode yang sama dipakai pada Penugasan Awal. Semua data diperiksa sebelum disimpan bersama. Hasil hanya sementara.</p>
   </FormDialog>;
 }

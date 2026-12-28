@@ -1,6 +1,14 @@
 // Font Awesome Free 6.4.0 (Fonticons, Inc.): icons CC BY 4.0, fonts SIL OFL 1.1.
 // Local assets from the existing RADISTER installation; no CDN or credentials.
 export const fontAwesomeIcons = {
+  "table-cells": { "glyph": "\uf00a", "family": "solid" },
+  "lock-open": { "glyph": "\uf3c1", "family": "solid" },
+  "pen": { "glyph": "\uf304", "family": "solid" },
+  "trash": { "glyph": "\uf1f8", "family": "solid" },
+  "arrow-down": { "glyph": "\uf063", "family": "solid" },
+  "users": { "glyph": "\uf0c0", "family": "solid" },
+  "clipboard-check": { "glyph": "\uf46c", "family": "solid" },
+  "user-lock": { "glyph": "\uf502", "family": "solid" },
   "camera": {
     "glyph": "\uf030",
     "family": "solid"

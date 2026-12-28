@@ -1,0 +1,166 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+const root = fileURLToPath(new URL("../src/", import.meta.url)), cache = new Map();
+async function load(file) {
+  file = path.resolve(file); if (cache.has(file)) return cache.get(file);
+  let source = await readFile(file, "utf8");
+  if (source.includes('import("exceljs")')) source = source.replace('import("exceljs")', `import(${JSON.stringify(pathToFileURL(createRequire(new URL("../package.json", import.meta.url)).resolve("exceljs")).href)})`);
+  for (const match of [...source.matchAll(/from\s+"([@.][^"]+)"/g)]) {
+    let target = match[1].startsWith("@/") ? path.join(root, match[1].slice(2)) : path.resolve(path.dirname(file), match[1]);
+    if (!path.extname(target)) target += ".js";
+    source = source.replace(match[0], `from ${JSON.stringify(await load(target))}`);
+  }
+  const url = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`; cache.set(file, url); return url;
+}
+const model = await import(await load(path.join(root, "modules/ledger/models/ledger.js")));
+const grades = await import(await load(path.join(root, "modules/grade-submissions/models/grades.js")));
+const period = { year: "2026/2027", semester: "Ganjil", classId: "c1" }, klass = { id: "c1", name: "VII A" };
+const students = [{ id: "s1", nis: "001", nama: "Ali", classId: "c1", status: "Aktif" }, { id: "s2", nis: "002", nama: "Budi", classId: "c1", status: "Aktif" }];
+const subjects = [{ id: "m1", name: "IPA", active: true }, { id: "m2", name: "Agama", active: false }, { id: "m3", name: "Hapus", active: true, removed: true }];
+const assignment = { ...period, teacherId: 1, subjectId: "m1" }, assignments = [assignment];
+const values = { s1: { sts: 80, uh1: 70 }, s2: { sts: 0 } };
+const input = { students, subjects, assignments, entries: {}, period };
+assert.equal(model.buildLedger(input).missing, 2);
+assert.match(model.ledgerLockIssue(model.buildLedger(input)), /Ali/);
+const draft = { assignment, values, saved: values };
+assert.equal(model.buildLedger({ ...input, entries: { e: draft } }).rows[0].cells.m1.value, null, "Draft is not a submission");
+const sent = { ...draft, sent: structuredClone(values), submittedRoster: grades.rosterStamp(students) };
+const data = model.buildLedger({ ...input, entries: { e: { ...sent, values: { s1: { sts: 10 } } } } });
+assert.equal(data.rows[0].cells.m1.value, 75, "Draft edits cannot replace submitted value");
+assert.equal(data.rows[1].cells.m1.value, 0); assert.equal(data.rows[1].below, true);
+assert.equal(data.complete, 2); assert.equal(model.ledgerLockIssue(data), "");
+assert.match(model.ledgerLockIssue({ ...data, rows: [] }), /siswa/);
+assert.match(model.ledgerLockIssue({ ...data, subjects: [] }), /pelajaran/);
+assert.equal(model.buildLedger({ ...input, entries: { e: { ...sent, submittedRoster: "old" } } }).complete, 0);
+assert.equal(model.buildLedger({ ...input, period: { ...period, semester: "Genap" }, entries: { e: sent } }).complete, 0);
+assert.equal(model.buildLedger({ ...input, assignments: [], entries: { e: sent } }).complete, 0);
+assert.equal(model.buildLedger({ ...input, assignments: [assignment, { ...assignment, teacherId: 2 }], entries: { e: sent } }).complete, 0);
+assert.equal(model.buildLedger({ ...input, entries: { e: sent }, corrections: { s1: { m1: 90 } } }).rows[0].cells.m1.value, 90);
+assert.equal(model.ledgerCorrectionIssue({ s1: { m1: "" } }, data), "");
+for (const changes of [{ s1: { m1: "101" } }, { s1: { m1: "bad" } }, { wrong: { m1: "80" } }, { s1: { unknown: 80 } }]) assert.ok(model.ledgerCorrectionIssue(changes, data));
+const homerooms = [{ teacherId: 2, year: period.year, className: "7-A" }];
+const partial = model.buildLedger({ ...input, subjects: [...subjects, { id: "m4", active: true }], entries: { e: sent } });
+assert.equal(partial.rows[0].average, 38, "RADISTER divides total by all active subjects even before complete");
+assert.equal(partial.rows[0].total, 75); assert.equal(partial.rows[0].ranking, 1); assert.equal(partial.rows[1].ranking, 2);
+assert.equal(model.ledgerSupportIssue({ s1: { sakit: "0", predicate: "A+", kelakuan: "Baik" } }, data), "");
+for (const fields of [{ sakit: "-1" }, { izin: "1.5" }, { alpa: "1000" }, { kelakuan: "X" }, { predicate: "ABC" }, { note: "x".repeat(501) }]) assert.ok(model.ledgerSupportIssue({ s1: fields }, data));
+assert.equal(model.ledgerClassAllowed({ role: "wali_kelas", teacherId: 2 }, klass, period.year, homerooms), true);
+for (const user of [{ role: "wali_kelas", teacherId: 3 }, { role: "siswa", teacherId: 2 }]) assert.equal(model.ledgerClassAllowed(user, klass, period.year, homerooms), false);
+assert.equal(model.ledgerClassAllowed({ role: "admin" }, klass, period.year, []), true);
+assert.equal(model.ledgerReport(data).rows[0][1], "001"); assert.equal(model.ledgerReport(data, [data.rows[1]]).rows.length, 1);
+const { buildSidebarNavigation } = await import(await load(path.join(root, "modules/shell/models/navigation.js")));
+for (const role of ["superuser", "admin", "wali_kelas", "guru", "siswa"]) {
+  const { groups } = buildSidebarNavigation({ pathname: "/leger", user: { role }, role, loading: false, hasPermission: () => true });
+  assert.equal(groups.flatMap(group => group.items).filter(item => item.href === "/leger" && item.active).length, ["superuser", "admin", "wali_kelas"].includes(role) ? 1 : 0);
+}
+console.log("Ledger: submitted-only data, zero/KKM, completeness, period/roster isolation, corrections, role/class scope, report rows and navigation passed.");
+
+// Exercise the actual provider mutation functions with deterministic hook storage.
+// No API, UI selector or auth bypass is added to the application.
+const env = { slots: [], cursor: 0, user: { role: "wali_kelas", teacherId: 1, username: "wali" }, teachers: [{ id: 1, active: true }], students, assignments, subjects,
+  master: { classes: [klass], assignments: [{ teacherId: 1, year: period.year, className: klass.name }], years: [{ id: "y1", name: period.year }], activeYear: { id: "y1", name: period.year }, activeSemester: period.semester, academicPeriod: { revision: 1 }, canEnterGrades: () => true, registerTeacherAssignmentReferences: () => {}, registerClassReferences: () => {} } };
+globalThis.__ledgerProviderTest = env;
+const encode = source => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
+const hooks = encode(`const e=globalThis.__ledgerProviderTest; export const createContext=()=>({}),useContext=()=>null,useEffect=()=>{};
+export function useState(initial){const i=e.cursor++;if(!(i in e.slots))e.slots[i]=typeof initial==='function'?initial():initial;return [e.slots[i],next=>{e.slots[i]=typeof next==='function'?next(e.slots[i]):next;}];}
+export function useRef(initial){const i=e.cursor++;if(!(i in e.slots))e.slots[i]={current:initial};return e.slots[i];}`);
+const contexts = encode(`const e=globalThis.__ledgerProviderTest; export const useReportSettings=()=>({form:{deadlineSetor:""},submissionIssue:()=>e.deadlineIssue||""}),useMasterData=()=>e.master,useYearReferences=()=>{},useTeachers=()=>({teachers:e.teachers}),useStudentRecords=()=>({students:e.students}),usePreviewSession=()=>({user:e.user}),useSubjectTeachers=()=>({assignments:e.assignments,subjects:e.subjects}),subjectAssignmentKey=row=>JSON.stringify([row.teacherId,JSON.stringify([row.year,row.semester,row.classId,row.subjectId])]);`);
+let providerSource = await readFile(path.join(root, "modules/grade-submissions/controllers/GradeSubmissionsProvider.jsx"), "utf8");
+providerSource = providerSource.replace('from "react"', `from ${JSON.stringify(hooks)}`);
+for (const match of [...providerSource.matchAll(/from\s+"([@.][^"]+)"/g)]) {
+  const mock = ["@/modules/report-settings/context", "@/modules/master", "@/modules/subject-teachers", "@/modules/teachers/context", "@/modules/students/context", "@/modules/auth/context"].includes(match[1]);
+  let file = match[1].startsWith("@/") ? path.join(root, match[1].slice(2)) : path.resolve(root, "modules/grade-submissions/controllers", match[1]);
+  if (!path.extname(file)) file += ".js";
+  providerSource = providerSource.replace(match[0], `from ${JSON.stringify(mock ? contexts : await load(file))}`);
+}
+providerSource = providerSource.replace(/return <Context.Provider value=\{\{([^]+?)\}\}>\{children\}<\/Context.Provider>;/, "return {$1};");
+const { GradeSubmissionsProvider } = await import(encode(providerSource));
+const render = () => { env.cursor = 0; return GradeSubmissionsProvider({ children: null }); };
+const key = JSON.stringify([1, JSON.stringify([period.year, period.semester, period.classId, "m1"])]);
+let store = render(), token = store.contextFor(key).token;
+assert.equal(store.commit(token, "edit", values), ""); store = render();
+assert.equal(store.ledgerContext(period).rows[0].cells.m1.value, null);
+assert.equal(store.commit(store.contextFor(key).token, "send"), ""); store = render();
+assert.equal(store.ledgerContext(period).rows[0].cells.m1.value, 75);
+env.deadlineIssue = "Batas pengiriman nilai telah lewat."; store = render();
+assert.match(store.commit(store.contextFor(key).token, "edit", values), /Batas pengiriman/);
+env.deadlineIssue = ""; store = render();
+const before = store.ledgerContext(period).token;
+assert.ok(store.commitLedger(before, "correct", { s1: { m1: 88 }, s2: { m1: 101 } }));
+assert.equal(store.ledgerContext(period).rows[0].cells.m1.value, 75, "Invalid batch is atomic");
+assert.equal(store.commitLedger(before, "correct", { s1: { m1: 88 } }), ""); store = render();
+assert.equal(store.commitLedger(store.ledgerContext(period).token, "support", { s1: { activity: "Pramuka", sakit: "0", kelakuan: "Baik" } }), ""); store = render();
+assert.equal(store.ledgerContext(period).rows[0].support.activity, "Pramuka");
+assert.equal(store.commitLedger(store.ledgerContext(period).token, "save"), ""); store = render();
+assert.equal(store.ledgerContext(period).dirty, false);
+assert.ok(store.commitLedger(before, "lock"), "Old dialog token must be rejected");
+assert.equal(store.commitLedger(store.ledgerContext(period).token, "lock"), ""); store = render();
+for (const operation of ["edit", "save", "send"]) assert.match(store.commit(store.contextFor(key).token, operation), /terkunci/);
+assert.match(store.commitLedger(store.ledgerContext(period).token, "support", { s1: { activity: "Banjari" } }), /terkunci/);
+assert.match(store.commitLedger(store.ledgerContext(period).token, "correct", { s1: { m1: 90 } }), /terkunci/);
+env.subjects = [...subjects, { id: "m4", name: "Mapel baru", active: true }]; store = render();
+assert.equal(store.ledgerContext(period).stale, true);
+assert.equal(store.commitLedger(store.ledgerContext(period).token, "unlock"), ""); store = render();
+assert.match(store.commitLedger(store.ledgerContext(period).token, "lock"), /belum lengkap/);
+env.subjects = subjects; store = render();
+const priorPeriod = store.ledgerContext(period).token; env.master.academicPeriod.revision++; store = render();
+assert.ok(store.commitLedger(priorPeriod, "lock"));
+env.user = { role: "siswa", teacherId: 1 }; store = render(); assert.match(store.commitLedger(store.ledgerContext(period).token, "lock"), /hanya tersedia/);
+env.user = { role: "wali_kelas", teacherId: 1 }; env.teachers[0].active = false; store = render(); assert.match(store.commitLedger(store.ledgerContext(period).token, "lock"), /nonaktif/);
+env.teachers[0].active = true; store = render();
+assert.equal(store.commitLedger(store.ledgerContext(period).token, "correct", { s1: { m1: "" } }), ""); store = render();
+assert.equal(store.ledgerContext(period).rows[0].cells.m1.value, 75, "Clearing override restores submitted source");
+assert.equal(store.commit(store.contextFor(key).token, "edit", { s1: { sts: 90 } }), ""); store = render();
+assert.equal(store.ledgerContext(period).rows[0].cells.m1.value, 75, "Draft still isolated after unlock");
+delete globalThis.__ledgerProviderTest;
+console.log("Ledger provider: actual send→recap, atomic corrections, stale tokens, completeness, shared lock guards, stale catalog, unlock, role/account guards and override clearing passed.");
+
+const { newWorkbook } = await import(await load(path.join(root, "utils/workbook.js")));
+const { readLedgerDkn } = await import(await load(path.join(root, "modules/ledger/models/ledgerDkn.js")));
+const { writeGradeWorkbook } = await import(await load(path.join(root, "modules/grade-submissions/models/gradeWorkbook.js")));
+const asFile = bytes => ({ name: "DKN.xlsx", arrayBuffer: async () => bytes });
+const reportContext = { ...data, klass, period, state: { locked: false }, waliName: "Guru Satu" };
+const bytes = await writeGradeWorkbook(assignment, students, values);
+assert.deepEqual(await readLedgerDkn(asFile(bytes), reportContext, "m1"), { s1: { m1: 75 }, s2: { m1: 0 } });
+await assert.rejects(readLedgerDkn(asFile(bytes), { ...reportContext, period: { ...period, semester: "Genap" } }, "m1"), /semester/);
+const book = await newWorkbook(), sheet = book.addWorksheet("RADISTER");
+sheet.addRow(["KELAS: 7A"]); sheet.addRow(["NO", "INDUK", "NAMA", "N.R"]); sheet.addRow([1, "001", "Ali", 89.5]); sheet.addRow([2, "002", "Budi", 0]);
+assert.deepEqual(await readLedgerDkn(asFile(await book.xlsx.writeBuffer()), reportContext, "m1"), { s1: { m1: 90 }, s2: { m1: 0 } });
+sheet.getCell("A1").value = "KELAS: VIII A";
+assert.deepEqual(await readLedgerDkn(asFile(await book.xlsx.writeBuffer()), { ...reportContext, klass: { name: "VIII A" } }, "m1"), { s1: { m1: 90 }, s2: { m1: 0 } });
+sheet.getCell("A1").value = "KELAS: 7A";
+sheet.getCell("C4").value = "Salah Nama";
+await assert.rejects(readLedgerDkn(asFile(await book.xlsx.writeBuffer()), reportContext, "m1"), /nama tidak sesuai/);
+sheet.getCell("C4").value = "Budi"; sheet.getCell("D4").value = 101;
+await assert.rejects(readLedgerDkn(asFile(await book.xlsx.writeBuffer()), reportContext, "m1"), /tidak valid/);
+const { radisterReportProps } = await import(await load(path.join(root, "modules/ledger/models/studentReport.js")));
+assert.equal(radisterReportProps(reportContext, data.rows[0]).student.grades.m1, 75);
+assert.equal(radisterReportProps(reportContext, data.rows[1]).student.grades.m1, 0);
+const { terbilangNilai } = await import(await load(path.join(root, "modules/ledger/models/terbilang.js")));
+const format = await import(await load(path.join(root, "modules/ledger/models/reportFormatting.js")));
+assert.equal(terbilangNilai(75), "Tujuh Puluh Lima"); assert.equal(terbilangNilai(0), "Nol"); assert.equal(terbilangNilai(100), "Seratus");
+assert.equal(format.formatAkhlakRaport({ ket: "Sangat Baik" }), "A — Sangat Baik");
+assert.equal(format.formatAkhlakRaport({ ket: "Cukup" }), "C — Cukup");
+assert.equal(format.belowReportKKM(0), true); assert.equal(format.belowReportKKM(""), false);
+console.log("Ledger DKN: remake UH/STS workbook, RADISTER final-score headers, zero/rounding, context mismatch and atomic identity/score rejection passed; report content uses the same grades.");
+
+const { createStudentExamples } = await import(await load(path.join(root, "modules/students/models/students.js")));
+const { createSubjectExamples } = await import(await load(path.join(root, "modules/subjects/models/subjects.js")));
+const { createLedgerExamples } = await import(await load(path.join(root, "modules/ledger/models/ledgerExamples.js")));
+const exampleStudents = createStudentExamples(), exampleSubjects = createSubjectExamples(), examples = createLedgerExamples(exampleStudents, exampleSubjects);
+const examplePeriod = { year: "2026/2027", semester: "Ganjil", classId: "class-1" }, example = examples[model.ledgerKey(examplePeriod)];
+const exampleData = model.buildLedger({ students: exampleStudents, subjects: exampleSubjects, assignments: [], entries: {}, period: examplePeriod, corrections: example.corrections, support: example.support });
+assert.equal(exampleStudents.length, 32); assert.equal(exampleData.rows.length, 22); assert.equal(exampleData.complete, 22);
+for (const key of ["id", "nis", "nisn"]) assert.equal(new Set(exampleStudents.map(row => row[key])).size, exampleStudents.length);
+assert.equal(new Set(exampleData.rows.map(row => row.no_absen)).size, 22);
+assert.ok(exampleData.rows.some(row => row.below)); assert.ok(exampleData.rows.some(row => !row.below));
+assert.ok(new Set(exampleData.rows.map(row => row.total)).size > 10);
+assert.equal(model.ledgerSupportIssue(example.support, exampleData), "");
+assert.equal(model.ledgerCorrectionIssue(example.corrections, exampleData), "");
+assert.deepEqual(createLedgerExamples(exampleStudents, exampleSubjects), examples, "Fixture values must be deterministic");
+assert.equal(exampleStudents[0].nama, "Aditya Pratama"); assert.equal(exampleStudents[6].id, "siswa-contoh-7");
+console.log("Ledger examples: 20 added master students, 22 VII A rows, unique identities/attendance, complete varied grades above/below KKM, support and deterministic seeds passed.");

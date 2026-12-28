@@ -1,0 +1,42 @@
+.ledger-table { table-layout:fixed; width:100%; min-width:var(--ledger-min-width); border-collapse:separate; border-spacing:0; }
+.ledger-table th, .ledger-table td { text-align:center; white-space:nowrap; padding:4px; font-size:11px; }
+:root .ledger-page table.ledger-table :is(th,td,input,select) { font-size:11px; }
+.ledger-table td { overflow:hidden; }
+.ledger-cell-text { display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ledger-page .ledger-table .ledger-header-text { display:block; min-width:0; max-width:100%; white-space:nowrap; overflow-wrap:normal; word-break:normal; }
+.ledger-table :is(th,td):first-child { width:32px; padding-left:4px; }
+.ledger-table td { height:36px; }
+.ledger-table thead th { line-height:1.2; border-right:1px solid var(--table-header-border); overflow:hidden; }
+:root .ledger-page table.ledger-table > thead > tr > th { padding:4px; white-space:nowrap; line-height:1.2; }
+.ledger-table .ledger-identity-0 { width:32px; min-width:32px; left:0; }
+.ledger-table .ledger-identity-1 { width:68px; min-width:68px; left:32px; }
+.ledger-table .ledger-identity-2 { min-width:190px; left:100px; text-align:left; }
+.ledger-table :is(.ledger-identity-0,.ledger-identity-1,.ledger-identity-2) { position:sticky; z-index:2; background:inherit; }
+.ledger-table .ledger-action { position:sticky; right:0; background:inherit; z-index:2; min-width:42px; }
+.ledger-table thead :is(.ledger-identity-0,.ledger-identity-1,.ledger-identity-2,.ledger-action) { z-index:4; background:var(--table-header-bg); }
+.ledger-scroll { max-height:620px; }
+.ledger-table thead { position:sticky; top:0; z-index:5; }
+.ledger-table thead tr:first-child { height:24px; }
+.ledger-table-support thead tr:last-child { height:24px; }
+.ledger-table .ledger-subject { height:44px; min-width:44px; padding:3px; }
+.ledger-subject > span { display:inline-block; max-width:100%; max-height:90px; overflow:hidden; text-overflow:ellipsis; writing-mode:vertical-rl; transform:rotate(180deg); }
+.ledger-table .ledger-value { width:44px; min-width:44px; max-width:44px; padding:2px; }
+.ledger-table :is(.ledger-value,.ledger-support) .ui-clearable { width:100%; }
+.ledger-table :is(.ledger-value,.ledger-support) input { width:100%; height:28px; text-align:center; padding:2px; font-size:11px; border:1px solid transparent; border-radius:var(--radius-input); background:transparent; }
+.ledger-table :is(.ledger-value,.ledger-support) .ui-clearable.ui-clearable[data-has-value] > input { padding-right:14px !important; }
+.ledger-table :is(.ledger-value,.ledger-support) .ui-clearable > button.ui-input-clear { width:14px; min-width:14px; height:20px; min-height:20px; right:0; }
+.ledger-table :is(.ledger-value,.ledger-support) .ui-input-clear svg { width:10px; height:10px; }
+.ledger-below input { color:#bd3446; }
+.ledger-table .ledger-support { padding:2px; }
+.ledger-support select { width:100%; min-width:0; height:28px; border:1px solid transparent; border-radius:var(--radius-input); font:inherit; background-color:transparent; cursor:pointer; }
+.ledger-table :is(.ledger-value,.ledger-support) :is(.ui-clearable,input,select) { max-width:100%; }
+.ledger-table :is(.ledger-support-activity,.ledger-support-note) input { text-align:left; text-overflow:ellipsis; }
+.ledger-rank { display:inline-block; padding:3px 8px; border-radius:var(--radius-inset); color:#765109; background:#fff1c9; }
+.ledger-rank-mark { color:#b58521; }
+.ledger-table-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:10px 12px; background:#edf6f1; color:#075443; font-size:12px; border-radius:var(--radius-inset); }
+.ledger-table-heading > span:last-child { display:flex; align-items:center; gap:6px; font-size:11px; }
+.ledger-tabs { display:flex; gap:4px; padding:12px 0; flex-wrap:wrap; }
+.ledger-tabs button { border:0; border-radius:var(--radius-input); padding:8px 12px; font-size:12px; background:#f1f5f3; color:#647d73; }
+.ledger-tabs button[aria-selected=true] { color:#075443; background:#dcf0e6; }
+@media(max-width:767px) { .ledger-table .ledger-identity-2 { position:static; } }
+.ledger-below { color:#c3384b; }

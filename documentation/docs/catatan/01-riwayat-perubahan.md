@@ -3,6 +3,1439 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## Pemisahan token border-radius untuk menu akun dan modul aplikasi
+
+Menambahkan token khusus menu akun (`--account-radius-card`,
+`--account-radius-inset`, `--account-radius-control`, `--account-radius-input`)
+di [design-tokens.css](file:///e:/xampp/htdocs/arsip_digital/frontend/src/styles/design-tokens.css)
+yang dipetakan pada cakupan `.account-page`, sehingga radius pada **Profil Saya**,
+**Riwayat Akun**, **Keamanan Akun**, dan **Biodata** dapat diatur terpisah dari
+seluruh modul aplikasi lainnya (`--radius-card`, `--radius-inset`,
+`--radius-control`, `--radius-input`). Dokumentasi token desain diperbarui.
+
+## Penghapusan baris periode di Pengaturan Raport
+
+Menghapus baris `.report-settings-period` (`tahun · semester · STS`, InfoHint,
+dan tautan Periode Akademik) dari
+[ReportSettingsView.jsx](file:///e:/xampp/htdocs/arsip_digital/frontend/src/modules/report-settings/views/ReportSettingsView.jsx)
+dan [report-settings.css](file:///e:/xampp/htdocs/arsip_digital/frontend/src/styles/report-settings.css)
+karena periode aktif sudah selalu tampil di Top Navbar.
+
+## Tampilan loading portal pratinjau dan transisi dashboard
+
+Menambahkan komponen bersama
+[PortalLoading.jsx](file:///e:/xampp/htdocs/arsip_digital/frontend/src/components/ui/PortalLoading.jsx)
+dan [portal-loading.css](file:///e:/xampp/htdocs/arsip_digital/frontend/src/styles/components/portal-loading.css)
+untuk menggantikan teks polos `Menyiapkan portal pratinjau…` pada
+[PreviewPortal.jsx](file:///e:/xampp/htdocs/arsip_digital/frontend/src/modules/auth/views/PreviewPortal.jsx)
+serta menyediakan `loading.jsx` pada grup rute `(dashboard)`. Kartu loading
+terpusat menampilkan logo SI-MATSAMA, spinner animasi bertema hijau, judul,
+dan keterangan singkat dengan dukungan `prefers-reduced-motion`.
+
+## Indikator Periode Aktif di Top Navbar & perapian sidebar collapsed
+
+Memindahkan indikator **Periode Aktif** (tahun ajaran di atas, `Semester
+Ganjil/Genap` di bawahnya tanpa gaya badge, selaras dengan tipografi akun
+navbar, membaca `useMasterData`) ke sebelah kiri ikon notifikasi (lonceng) pada
+[TopNavbar.jsx](file:///e:/xampp/htdocs/arsip_digital/frontend/src/modules/shell/views/TopNavbar.jsx)
+([useNavbarController.js](file:///e:/xampp/htdocs/arsip_digital/frontend/src/modules/shell/controllers/useNavbarController.js),
+[top-navbar.css](file:///e:/xampp/htdocs/arsip_digital/frontend/src/styles/layout/top-navbar.css))
+agar selalu terlihat di seluruh menu, dengan tautan ke `/settings/master/tahun`
+untuk Admin/Superuser. Kartu bawah sidebar dihapus dan mode `collapsed` pada
+[sidebar-grouped.css](file:///e:/xampp/htdocs/arsip_digital/frontend/src/styles/layout/sidebar-grouped.css)
+dirapikan (tanpa scrollbar penggeser dan ikon menu `44×44px` terpusat).
+
+## Pengaturan Raport didahulukan dan terhubung ke cetak (28 Desember 2026)
+
+Menu **Pengaturan Raport** tersedia di `/settings/raport`, melalui sidebar
+Penilaian & Raport dan dropdown pengaturan navbar. Admin/Superuser mengatur kop,
+logo, kepala, tanda tangan, dokumen, tanggal, tenggat pengiriman dan kewajiban
+pendukung. Wali Kelas mengatur NIPY cetak/tanda tangan miliknya sesuai penugasan.
+Tahun/semester tetap satu sumber dari Periode Akademik.
+
+Modul report-settings memakai model, provider/controller dan view tersendiri.
+Kop/kepala global, pengaturan dokumen per tahun/semester, identitas cetak wali
+berdasarkan ID guru. Token menolak simpan lama, aktor salah atau tugas wali
+tidak tersedia. Logo/tanda tangan dibatasi PNG/JPEG/WebP 1 MB dan diperiksa
+agar dapat dibuka. UI memakai data-editor, ClearableInput, StaticField, token
+radius/fokus dan aturan tombol file bersama ui-file-input.
+
+Renderer Leger/Cetak Raport membaca konfigurasi yang sama lewat snapshot dialog.
+Cetak menolak pengaturan/periode/wali yang berubah, nilai mapel kosong dan
+pendukung wajib yang belum lengkap. Nilai/absensi 0 sah. Setor Nilai memeriksa
+tenggat WIB pada setiap mutasi; status periode dan kunci tetap berlaku. Tidak
+ada backend yang diaktifkan dan tidak ada duplikasi markup kertas.
+
+Panduan: [Pengaturan Raport](../panduan-menu/35-pengaturan-raport.md).
+Teknis: [Modul Report Settings](../frontend/29-modul-report-settings.md).
+Panduan Leger, Cetak Raport dan Setor Nilai serta README ikut diperbarui.
+
+Pemeriksaan yang dijalankan:
+
+- Lint dan build produksi frontend berhasil, termasuk route baru (50 halaman).
+- verify-report-settings memeriksa model serta fungsi provider sebenarnya:
+  validasi field/gambar, atomisitas, read-after-save, token lama, batas peran,
+  penugasan/status guru, pemilik tanda tangan dan konfigurasi lintas periode.
+- verify-ledger, verify-grade-submissions dan verify-navigation lulus; mutasi
+  nilai juga diperiksa ditolak ketika tenggat lewat. Model menguji batas
+  23.59/00.00 WIB, kewajiban pendukung dan nilai/absensi 0.
+- Chrome headless: simpan, muat ulang isian, gambar valid/tipe ditolak, border
+  input bersama serta halaman pada 320/390/768/1024/1440px tanpa overflow halaman.
+- Kop, tanggal, kepala, logo/tanda tangan tersimpan muncul pada pratinjau dan
+  PDF satu halaman A4 dengan CSS RADISTER terisolasi. Mengosongkan catatan wali
+  yang diwajibkan menampilkan modal validasi saat mencetak lewat Leger.
+- Pergantian Ganjil ke Genap dan kembali melalui Periode Akademik diuji di UI:
+  kop tetap sama, tanggal/tenggat/aturan terpisah dan pengaturan lama terbaca lagi.
+  Navbar pengaturan dan teks tenggat pada Setor Nilai ikut diperiksa.
+- Route Guru/Siswa dan Wali tanpa tugas aktif tidak menampilkan form simpan.
+  Form wali dengan penugasan aktif diperiksa pada provider, belum skenario UI
+  lintas akun. Regresi cetak Leger tetap menghasilkan 1/22 halaman dan
+  mempertahankan proporsi kertas pada 768/390px tanpa runtime error.
+- Build dokumentasi dijalankan; penulisan operator perbandingan pada MDX
+  diperbaiki menjadi kode sebelum build diulang.
+
+Batas: seluruh pengaturan hilang saat reload/logout/ganti akun dummy; belum
+persistensi, komunikasi lintas akun, arsip PDF server, presence, audit, pemulihan
+idempoten, pengesahan tanda tangan atau printer fisik. Ini konfigurasi STS;
+pengaturan raport semester resmi belum dibuat.
+
+## Cetak Raport terhubung ke Leger (28 Desember 2026)
+
+Menu **Penilaian & Raport / Cetak Raport** tersedia di `/cetak-raport`.
+Daftar No/NIS/Nama/L-P/Kelas/Jumlah/Ranking/Rerata/Aksi mengikuti acuan RADISTER
+lokal dengan komponen tema remake. Filter Kelas/Bagian, pencarian, pagination,
+ekspor Excel seluruh hasil filter, pratinjau satu siswa serta cetak hasil filter
+menggunakan nilai, koreksi, pendukung dan ranking dari provider Leger yang sama.
+Tidak ada duplikasi fixture, data siswa atau editor nilai pada menu ini.
+
+ReportPreviewDialog diekstrak dari LedgerDialog untuk dipakai kedua menu.
+Renderer PrintableRaport, iframe/CSS RADISTER dan pipeline cetak A4 tetap sama.
+Snapshot diperiksa ulang sebelum output. Scope Admin/Wali, navigasi, ikon header,
+pencarian navbar dan katalog hak akses ikut diperbarui. Panduan ada pada
+[Cetak Raport](../panduan-menu/34-cetak-raport.md) dan
+[catatan teknis](../frontend/28-modul-report-printing.md).
+
+Pemeriksaan:
+
+- Lint frontend, build produksi frontend (49 halaman) dan build dokumentasi
+  berhasil; tidak ada backend yang diaktifkan.
+- verify-report-printing, verify-navigation dan verify-ledger lulus: filter lintas
+  kelas, ranking roster penuh, token berubah, akses dicabut, nilai dan kunci lama.
+- Chrome headless: 32 siswa master, filter VII A 22 siswa, tabel 10 baris dan
+  Excel tetap berisi 22 siswa beserta 16 mapel; angka L/P ringkas.
+- Koreksi nilai 0 di Leger langsung terbaca pada total tabel Cetak Raport dan
+  tulisan Nol pada kertas. Hasil kosong membuka modal validasi.
+- Pratinjau/cetak satu siswa menghasilkan satu halaman A4. Regresi cetak Leger
+  satu siswa dan satu kelas menghasilkan 1/22 halaman; CSS kertas terisolasi,
+  navigasi siswa dan ukuran kertas pada 768/390px tetap berjalan.
+- Halaman diperiksa pada 1440/1024/768/390/320px tanpa overflow halaman.
+  Route langsung Guru Mapel/Siswa serta wali tanpa tugas aktif tidak memuat data.
+  Tidak ditemukan runtime error pada skenario browser tersebut.
+
+Batas: simulasi frontend, belum PDF server/arsip otomatis, autentikasi nyata,
+pemeriksaan kelengkapan penerbitan resmi, pengaturan kop/tanda tangan atau printer
+fisik. Pratinjau dapat memperlihatkan nilai belum lengkap; identitas sekolah yang
+belum diatur memakai tempat kosong. Edit/hapus siswa tetap di Data Siswa.
+
+
+## Penghapusan kartu ringkasan atas Leger Nilai
+
+Kartu ringkasan atas `.ledger-info` pada [LedgerView.jsx](file:///e:/xampp/htdocs/arsip_digital/frontend/src/modules/ledger/views/LedgerView.jsx)
+dan aturan CSS terkait pada `ledger.css` dihapus sesuai permintaan pengguna
+agar tabel Leger Nilai tampil lebih ringkas langsung di bawah header halaman.
+Panduan Leger Nilai diperbarui; logika nilai, toolbar, dan pratinjau raport
+tidak berubah.
+
+## Ikon solid toolbar Leger Nilai
+
+Sesuai permintaan pengguna, toolbar **Leger Nilai** (`LedgerView.jsx`)
+dikembalikan menggunakan ikon **solid** (Font Awesome solid) alih-alih outline,
+mengikuti acuan toolbar Data Guru dan menu lainnya. Dukungan `iconSource` pada
+`ActionToolbar`, `RowActionMenu`, dan `Icon` tetap dipertahankan. Selain itu,
+`RowActionMenu` pada `LedgerTable.jsx` diberi `iconSource="fontawesome"` agar
+ikon **Pratinjau Raport** (`print`) memakai glyph Font Awesome solid dan tidak
+hilang akibat fallback SVG lokal. Panduan toolbar dan leger diperbarui; urutan,
+handler, ukuran, hover, dan tooltip tidak diubah.
+
+## Header Leger kembali satu baris tanpa pemecahan kata
+
+overflow-wrap anywhere pada pembungkus header terlalu agresif: kata pendek
+dapat pecah ketika padding stylesheet lain mengurangi ruang. Seluruh label
+header kedua tab kini memakai nowrap/word-break normal, termasuk No, L/P,
+Kelas, Jumlah, Rank dan Rata-rata. Padding header khusus Leger ditegaskan 4px
+agar urutan stylesheet setelah navigasi tidak mempersempit area teks.
+Rata-rata diberi 64px sehingga tetap utuh, tanpa memperlebar kolom mapel.
+Header kelompok tetap dua tingkat sesuai fungsi, bukan kata yang terbelah.
+Panduan teknis diperbarui; data, rumus dan aksi tidak berubah.
+
+Pemeriksaan Chrome headless pada kedua tab di 1600/1440/1366/1024/768/390px
+memastikan setiap label header tepat satu baris, tidak terpotong, tidak melewati
+garis dan memakai padding 4px. Header dua tingkat mapel tetap dipertahankan.
+Lint serta build frontend/dokumentasi lulus; pengujian memakai viewport browser,
+bukan perangkat fisik.
+
+## Batas isi seluruh kolom Leger pada kedua tab
+
+Aturan fit diterapkan ke seluruh header, isi identitas, sel nilai dan editor
+kepribadian. Header kelompok/field membungkus di dalam sel; nama/NIS/kelas
+panjang memakai ellipsis dan tooltip. Kode mapel vertikal yang panjang dibatasi
+dengan tooltip nama lengkap. Ukuran teks Leger dipastikan 11px agar tidak
+ditimpa aturan kepadatan dashboard. Field, silang dan select mengikuti batas
+kolom; angka/teks tidak dilukis di kolom sebelah.
+
+Lebar minimum dihitung dari konfigurasi kolom yang sama dengan colgroup,
+bukan formula terpisah di CSS. Hanya Nama Siswa mengisi ruang sisa container;
+No/NIS tidak diregangkan sehingga offset sticky identitas tetap cocok dengan
+lebar aktual, termasuk setelah tabel digulir. Toolbar, data/perhitungan dan
+layout print tetap. Dokumentasi teknis diperbarui, backend tidak diubah.
+
+Chrome headless memeriksa seluruh header (termasuk kelompok dan kode vertikal),
+batas input/select/silang serta offset sticky pada kedua tab di lebar
+1600/1440/1366/1024/768/390px. Nama panjang, kegiatan/catatan panjang, nilai 100,
+absensi 999 dan Sangat Baik dipakai untuk memeriksa isi padat. Semua pemeriksaan
+lulus tanpa halaman melebar atau galat runtime. Nama panjang diuji sebagai
+konten tampilan; nilai/pendukung diisi melalui editor. Lint, build frontend dan
+build dokumentasi lulus; pengujian memakai viewport, bukan perangkat fisik.
+
+## Teks header statistik Leger tidak melintasi garis
+
+Lebar Jumlah/Rank sebelumnya terlalu sempit untuk teks, padding dan border.
+Colgroup disesuaikan menjadi Jumlah 56px, Rata-rata 54px dan Rank 44px; kolom
+mapel tetap 44px. Label header statistik dibatasi pembungkus sel, Rata-rata
+dapat membungkus dua baris dan overflow header tidak melintasi garis maupun
+kolom Aksi sticky. Tabel tetap memakai scroll lokal pada layar sempit.
+Pemeriksaan glyph juga menemukan L/P terlalu rapat; kolom ini menjadi 32px
+pada kedua tab. Lebar dasar tabel nilai 562px dan pendukung 1242px.
+Dokumentasi ukuran diperbarui; perhitungan, data dan aksi tidak diubah.
+
+## Ikon outline toolbar Leger Nilai
+
+Sesuai permintaan pengguna, ikon Impor DKN, Ekspor, Simpan, Kunci/Buka Kunci dan
+Cetak pada toolbar Leger Nilai menjadi outline lokal. ActionToolbar mendukung
+iconSource per aksi dan meneruskannya ke menu kebab melalui RowActionMenu.
+Icon mengarahkan source outline ke OutlineIcon, yang ditambah path impor,
+simpan, kunci/buka kunci dan cetak. Default toolbar menu lain tetap solid.
+Urutan, handler, ukuran, hover, tooltip serta header/aksi baris tidak diubah.
+Panduan toolbar dan leger diperbarui. Backend tidak diubah.
+
+Pemeriksaan Chrome headless lulus: lima ikon SVG outline 16px pada desktop,
+ikon Kunci berubah menjadi Buka Kunci setelah konfirmasi, dan lima item outline
+pada kebab ponsel memakai callback sama. Toolbar Data Guru tetap solid dan tidak
+ada galat runtime. Lint, build frontend serta Docusaurus lulus. Pemeriksaan
+viewport ponsel bukan perangkat fisik.
+
+## Salin stylesheet print RADISTER dan isolasi kertas
+
+Permintaan copy layout ditindaklanjuti dengan menyalin bukan hanya body JSX
+PrintableRaport, tetapi blok laporan/print globals.css dan konfigurasi Tailwind
+RADISTER lokal. Source CSS berada pada modules/ledger/styles/radister-paper.css,
+konfigurasi tailwind.report.config.cjs dan hasil public/reports/radister.css.
+Script build:report disertakan pada build frontend. Versi aplikasi tidak diubah.
+
+Preview memakai iframe yang hanya memuat stylesheet laporan tersebut, sehingga
+font/line-height/padding dari modal dan tabel remake tidak bercampur. Override
+Georgia, lebar 620px dan CSS kertas buatan sebelumnya dibuang. Cetak memakai
+dokumen kosong berisi CSS khusus dan clone renderer preview, bukan stylesheet
+global aplikasi atau PRINT_STYLES SI-MATSAMA. Pemisah halaman dan aturan A4
+berasal dari source RADISTER. Helper pengukuran hanya disesuaikan ownerDocument
+untuk bekerja di iframe. Data identitas sekolah tetap mengikuti batas yang ada;
+tidak menyalin konfigurasi privat, backend atau data runtime RADISTER.
+
+**Bukti pemeriksaan:** body renderer dan blok CSS laporan dibandingkan dengan
+source RADISTER lokal dan sama (import renderer serta content path config
+disesuaikan). Chrome headless memeriksa bahwa iframe hanya memuat radister.css,
+judul 24px, font serif sumber, struktur nilai/terbilang/Mulok/pendukung, navigasi
+siswa dan warna remedial. Dokumen print tidak memuat CSS `_next`/Rubik remake.
+PDF aktual satu siswa menghasilkan 1 halaman A4 dan kelas 22 siswa menghasilkan
+22 halaman. Viewport 768/390px mempertahankan proporsi kertas tanpa membuat
+halaman induk melebar; tidak ada galat runtime. Lint, build frontend (termasuk
+build:report), model leger dan build dokumentasi lulus. Pemeriksaan bukan
+printer fisik atau penyimpanan/publikasi PDF server.
+
+## Ringkasan Leger disederhanakan dan renderer cetak RADISTER diadopsi
+
+Baris kelas/tahun/semester, rasio lengkap dan badge Terbuka yang mengulang
+informasi dihapus. Header Tabel Leger Interaktif menjadi satu ringkasan jumlah
+siswa, dengan status jelas Nilai dapat diedit atau Nilai dikunci · Hanya baca
+dan ikon informasi kunci. Filter/validasi kelengkapan tetap berjalan.
+
+Preview sederhana diganti PrintableRaport dari source lokal RADISTER. Body
+markup renderer dipertahankan, import/helper disesuaikan ke modul remake.
+Struktur kop, identitas dua kolom, tabel Angka/Huruf dan terbilang, Mulok,
+jumlah/rata-rata/rank, kegiatan, kepribadian/absensi berdampingan, catatan dan
+tiga kolom tanda tangan kini memakai renderer yang sama pada preview/cetak.
+Helper pengukuran/skala A4 dari RADISTER juga diadopsi. Navigasi siswa tersedia
+dalam dialog. Cetak per baris mengikuti siswa aktif; cetak toolbar mengikuti
+seluruh snapshot hasil filter, memakai clone DOM/stylesheet preview.
+
+Data sekolah yang belum tersedia (NSM/NPSN, yayasan/alamat, kepala/tanggal/logo/
+tanda tangan) tidak dikarang. Tempat kosong dipertahankan sampai pengaturan
+sekolah tersedia. Tetap pratinjau frontend; belum publikasi arsip PDF backend.
+Panduan dan catatan teknis menyebut perubahan, sumber dan batas ini.
+
+**Pemeriksaan:** body renderer dibandingkan langsung dengan RADISTER lokal dan
+sama setelah bagian import. Uji model memeriksa pemetaan ID/nilai nol, terbilang
+0/75/100 dan format kepribadian A/C. Chrome headless memeriksa penghapusan
+ringkasan, isi renderer, navigasi siswa, nilai remedial merah dan modal pada
+768/390px. PDF aktual dari HTML cetak menghasilkan 1 halaman A4 untuk siswa
+terpilih dan 22 halaman untuk kelas dummy, tanpa galat runtime. Pengecualian
+tipografi laporan dari modal-theme memperbaiki ukuran huruf/kolom yang sempat
+ditimpa aturan modal generik. Pemeriksaan bukan printer fisik atau publikasi
+PDF server; metadata sekolah yang belum diatur tetap kosong.
+
+## Tambahan 20 siswa dummy dan variasi nilai Leger
+
+Master Data Siswa mendapat 20 identitas fiktif tambahan di VII A, sehingga kelas
+ini memiliki 22 siswa dan total aktif contoh menjadi 32. Identitas lama tetap;
+ID/NIS/NISN serta nomor absen tambahan unik. Akun siswa tetap dibentuk provider
+yang sama. Leger membaca siswa master berdasarkan ID, bukan membuat salinan.
+
+ledgerExamples.js mengisi koreksi nilai awal seluruh mapel aktif kelas VII A,
+2026/2027 Ganjil, dengan profil tinggi/sedang/remidi, data ekskul/akhlak/absensi
+serta catatan bervariasi. Caption memberi penanda Data dummy. Nilai dibuat sekali
+saat provider dimuat, tidak acak ulang saat render, navigasi atau edit. Tidak
+menganggap data ini sebagai setoran guru; penugasan/backend tidak diubah.
+Reload mengembalikan contoh. Panduan siswa/leger serta catatan teknis diperbarui.
+
+## Tabel Akhlak/Kepribadian mengikuti pola sel RADISTER
+
+Pemadatan sebelumnya hanya diterapkan pada tab nilai. Source RADISTER
+app/leger/page.jsx diperiksa ulang untuk tabel berisi data: input kegiatan,
+predikat, tiga select akhlak, tiga absensi dan catatan berupa editor sel
+transparan. Tab pendukung kini memakai colgroup, dengan metadata lebar tunggal
+LEDGER_SUPPORT (130/44/116×3/44×3/180px), bukan min-width 150px seragam dan
+catatan 270px. Lebar dasar 1236px, identitas sama dengan tab nilai, baris 36px,
+editor 28px. Kedua tab berbagi typography, padding, ukuran silang dan gaya sel.
+Header pendukung tetap dua tingkat; warna tabel tetap token tema bersama.
+
+Kegiatan/catatan rata kiri dengan tooltip isi panjang; predikat dan absensi
+rata tengah. Pilihan Sangat Baik/Baik/Cukup/Kurang, nol versus kosong,
+validasi blur/Enter dan kunci provider dipertahankan. Aksi baris tetap dropdown
+sesuai aturan remake. Backend tidak diubah. Pemeriksaan browser menggunakan
+kedua tab yang diisi data, pergantian tab, pilihan akhlak, nilai 100, absensi 0,
+teks panjang, silang, validasi dan kunci, serta ukuran desktop/tablet/ponsel.
+
+## Pemadatan kolom dan header Leger Nilai
+
+Kolom mapel sebelumnya memakan 80–90px karena lebar input 76px dan header
+100px; identitas juga terlalu longgar. Tabel nilai kini memakai colgroup tetap:
+mapel 44px, identitas/hasil sesuai isi, Nama 190px, serta header dua tingkat
+sekitar 72px. Input/silang disesuaikan agar angka tiga digit tetap terbaca.
+Warna tema, urutan kolom, editor, statistik dan tab pendukung dipertahankan.
+Pemeriksaan visual mencakup tabel kosong/terisi dan angka tiga digit pada
+desktop serta viewport tablet/ponsel; scroll tetap di container tabel.
+
+## Penyelarasan ulang Leger dengan RADISTER
+
+Versi awal hanya memuat rekap dasar dan belum mengikuti layout/alur halaman
+RADISTER. Acuan dibaca ulang langsung pada app/leger/page.jsx, lib/masterData.js,
+ImportDknModal.jsx dan PrintableRaport.jsx. Revisi mengganti editor modal per
+siswa dengan editor sel (blur/Enter), header tabel dua tingkat dengan kode mapel
+tegak, kolom Kelas/Jumlah/Rata-rata/Rank, serta tab Ekskul, Akhlak & Absensi.
+Ranking dihitung pada seluruh roster sebelum pencarian/pagination; rumus rata-rata
+mengikuti RADISTER (jumlah dibagi semua mapel aktif, termasuk yang masih kosong).
+Nol tetap sah dan mapel tanpa nilai tidak dianggap lengkap.
+
+Informasi atas menampilkan kelas/wali, tahun, ujian STS/semester dan tanggal
+pembagian yang belum diatur. Periode mengikuti master; filter pribadi periode
+versi awal dihapus. Toolbar menyediakan Impor DKN khusus Admin, Ekspor, Simpan,
+Kunci/Buka Kunci dan Cetak Raport. Aksi baris mengikuti dropdown remake untuk
+Pratinjau Raport. Nilai pendukung dan koreksi berada pada record leger menurut
+ID siswa/kelas/periode, bukan mengubah biodata atau UH/STS sumber. Simpan memberi
+checkpoint versi memori; kunci melindungi nilai, data pendukung serta Setor Nilai.
+
+DKN mendukung sumber UH/STS remake dan header nilai akhir RADISTER, validasi
+seluruh batch sebelum mutasi. Excel menyertakan statistik dan data pendukung.
+Pratinjau/cetak memakai model konten raport bersama, dengan DRAFT bila belum
+lengkap/terkunci dan halaman browser per siswa. Belum renderer PDF final RADISTER,
+format RDM workbook penuh, terbilang/kop/tanda tangan, pengaturan tanggal,
+presence wali online, penerbitan arsip maupun recovery/audit backend. Batas ini
+ditulis pada panduan, bukan mengklaim seluruh aplikasi RADISTER sudah dipindahkan.
+
+**Bukti pemeriksaan revisi:**
+
+- verify-ledger.mjs memeriksa statistik parsial/rank, nol, validasi data pendukung,
+  checkpoint Simpan, kunci nilai/pendukung dan provider Setor Nilai yang sama.
+  Workbook UH/STS remake serta header nilai akhir RADISTER dibaca; konteks,
+  identitas dan nilai salah ditolak sebelum batch dimutasi. Model raport memakai
+  nilai rekap yang sama. Regresi Setor Nilai dan navigasi juga lulus.
+- Chrome headless menguji input inline/Enter, statistik, dua tab, predikat,
+  akhlak, absensi nol/invalid, Simpan, unduh-isi-impor template aktual, kunci semua
+  sel, buka kunci, workbook aktual dan pratinjau/cetak dua siswa. Masalah Enter
+  yang sempat menutup modal validasi diperbaiki dengan preventDefault.
+- Lebar 1440/768/390px diperiksa tanpa halaman melebar dan tanpa galat runtime.
+  Cetak diperiksa sebagai HTML per siswa, bukan hasil printer atau PDF final.
+  Browser merupakan viewport Chrome desktop, bukan perangkat fisik/Safari.
+
+## Leger Nilai terhubung Setor Nilai — pratinjau frontend
+
+Menu `/leger` tersedia di Penilaian & Raport, dengan ikon sidebar/header sama
+dan pencarian halaman. Placeholder Leger pada Buku Induk dihapus agar tidak ada
+dua pintu dengan arti berbeda. Katalog Hak Akses menambahkan Leger Nilai.
+Admin/Superuser dapat memeriksa semua kelas; Wali hanya kelas sesuai penugasan
+ID guru/tahun. Akun guru nonaktif/kepegawaian bukan Aktif ditolak saat mutasi.
+Fixture wali tahun aktif belum ditugaskan; kondisi itu dijelaskan, tidak diberi
+akses kelas sembarang atau ditambah penugasan otomatis.
+
+Modul ledger memakai models/controllers/views dan komponen bersama. Siswa,
+katalog mapel, tugas dan periode membaca provider existing. Filter Kelas/Bagian
+bersama, status kelengkapan/KKM, tahun/semester, pencarian, pagination sinkron,
+aksi Detail/Edit, Ekspor Excel, Cetak Tabel dan Kunci/Buka Kunci tersedia.
+Rekap hanya membaca snapshot setoran yang cocok dengan tugas/roster; draft
+tidak menggantikan setoran. Nol sah, mapel aktif mengikuti urutan master,
+KKM 70 masih contoh. Koreksi nilai akhir terpisah dari UH/STS dan mempunyai
+prioritas sampai dihapus. Sumber angka dan kolom Excel/cetak memakai model sama.
+
+Provider grade-submissions menyimpan koreksi/kunci menurut ID kelas serta
+tahun/semester. Kelengkapan kunci diperiksa untuk seluruh roster dan mapel,
+bukan hasil filter/halaman. Kunci memblokir edit/simpan/kirim Setor Nilai kelas
+tersebut. Token melindungi dialog lama, versi dan konteks; perubahan katalog/
+roster/tugas setelah dikunci memberi status perlu diperiksa tanpa membuka kunci
+otomatis. Kelas/tahun yang dipakai ikut registry referensi master.
+
+**Bukti pemeriksaan:**
+
+- `verify-ledger.mjs` lulus untuk sent-only, nol/KKM, kelengkapan, periode/roster,
+  koreksi, scope wali, keluaran dan navigasi. Harness hook deterministik menjalankan
+  fungsi provider aktual: kirim ke rekap, koreksi batch atomik, token kedaluwarsa,
+  blokir edit/save/send saat kunci, katalog stale, unlock, penolakan peran/akun
+  nonaktif dan hapus override kembali ke setoran. Harness hanya ada di script uji.
+- Regresi Setor Nilai (termasuk workbook), navigasi dan filter kelas bersama lulus.
+- Chrome headless: wali tanpa penugasan aktif tidak melihat kelas lain; Admin
+  gagal mengunci nilai kosong, mengoreksi dua siswa hingga lengkap, mengunci,
+  membaca alasan blokir melalui konteks provider Setor Nilai, lalu membuka kunci.
+  Workbook aktual memuat nilai koreksi dan periode; HTML cetak memuat tabel sama.
+- Viewport 1440/768/390px diperiksa; panel filter di dalam layar, tabel bergulir
+  dalam kartu dan tidak ada galat runtime. Bukan perangkat fisik/Safari atau
+  pengujian printer fisik. Izin granular belum ditegakkan merata oleh shell.
+
+Panduan menu 33 dan teknis 27 menuliskan langkah, contoh dan batas. README,
+daftar fitur, Periode Akademik dan dokumentasi Setor Nilai disinkronkan.
+Backend tidak diubah. Nilai/kunci hilang pada reload/logout/pergantian akun;
+roster periode lama belum snapshot historis, belum audit/idempotensi server,
+kehadiran/sikap/ekstrakurikuler atau penerbitan/pembaruan PDF raport RADISTER.
+
+## Penyelarasan filter Kelas dan Bagian
+
+Semua menu yang sudah memiliki filter kelas/rombel memakai pasangan **Kelas**
+dan **Bagian** melalui `ClassSectionFilters` dan helper `utils/classFilters.js`.
+Berlaku pada Data Siswa, Guru Mapel, Wali Kelas, Setor Nilai, Berkas Siswa
+(aktif/arsip/sampah), Raport Semester/STS, Arsip/Trash Ijazah, Arsip SKL dan Kleper.
+Menu yang sebelumnya tidak memiliki filter kelas tidak diberi filter tambahan.
+Pilihan kelas pada form tambah/edit tetap berupa relasi kelas, bukan filter.
+
+Bagian mengikuti kelas yang dipilih, tidak dapat dipilih sebelum Kelas terisi,
+dan dikosongkan saat Kelas berubah. Opsi membaca master, lingkup akses penugasan,
+atau kelas historis sesuai sumber modul. Nama kelas angka maupun Romawi dibaca
+dengan aturan bersama. Kleper memiliki pasangan masuk/keluar yang independen.
+Data Siswa tetap berurutan No. Absen dan menerjemahkan pasangan ke ID kelas untuk
+prapilihan kelulusan. Ekspor Guru Mapel hanya menyertakan tugas yang sesuai
+kelas/bagian serta mapel, bukan seluruh tugas guru yang kebetulan cocok.
+
+DataToolbar menghitung komponen pasangan sebagai dua kontrol. Urutan kontrol
+diatur agar Kelas dan Bagian berdampingan pada panel ponsel, tanpa scroll filter
+horizontal. Aturan penggunaan komponen untuk modul berikutnya dicatat di
+AGENTS.md dan [panduan responsivitas](../frontend/15-responsivitas.md); panduan
+menu dan catatan teknis terkait juga diperbarui. Backend tidak diubah.
+
+**Bukti pemeriksaan dan batas verifikasi:**
+
+- `verify-class-filters.mjs` lulus untuk normalisasi, pilihan bagian, reset,
+  pencocokan ID/nama, histori Kleper dan lingkup ekspor Guru Mapel. Regresi
+  teacher-code, student-attendance, grade-submissions dan navigation juga lulus.
+- Lint frontend dan build produksi Next.js `.next-verify` berhasil.
+- Chrome headless memeriksa 13 rute pada viewport 1440, 768 dan 390px: pasangan
+  filter, reset/disabled Bagian, hasil data, panel di dalam layar dan tidak ada
+  galat runtime. Pada ponsel pasangan tetap sejajar. Ekspor Excel Guru Mapel
+  aktual memuat hanya tugas kelas/bagian yang dipilih; prapilihan kelas pada
+  modal kelulusan Data Siswa dan pasangan historis Kleper juga diperiksa.
+- Pemeriksaan memakai viewport Chrome desktop, bukan perangkat fisik/Safari.
+  Rute dinamis per kelas/tahun memakai view bersama dan masuk build, tetapi
+  tidak semuanya dibuka satu per satu. Penyimpanan dan hak akses tetap simulasi
+  frontend; belum memverifikasi backend atau database.
+
+
+
+
+
+
+## No. Absen pada Data Siswa dan Alumni
+
+Kedua tabel menambahkan No. Absen setelah No. Nomor absen membaca field no_absen
+pada record siswa yang sama, bukan index hasil/filter. Definisi field, parsing,
+tampilan dan pengurutan bersama berada di models/studentAttendance.js. Form
+Penerimaan, detail, normalisasi, validasi, fieldRules dan workbook memakai metadata
+STUDENT_SECTIONS yang sama. Opsional bawaan, bilangan bulat positif 1–9999;
+Master Data Siswa dapat mewajibkannya. Fixture aktif diberi nomor 1/2 per kelas,
+alumni 1–3 agar tampilan tersedia. Tidak melakukan auto-renumber data pengguna.
+
+Data Siswa memakai No. Absen ↑ pada mount/Reset; opsi ↓, nama dan NIS tetap
+tersedia. Alumni menggunakan comparator yang sama. Urutan numerik (2 sebelum 10),
+kosong di akhir, tie-break nama/NIS/ID. Pencarian, filter, pagination, edit dan
+kelulusan tidak mengganti nomor menjadi nomor baris. Kelas/alumni tetap merujuk
+ID siswa yang sama. Ekspor Data Siswa menyertakan field baru, template perlu
+diunduh ulang. Ekspor/Print Alumni memakai ALUMNI_COLUMNS/alumniReportValues
+bersama dan urutan hasil filter; rentang workbook/format NIS/NISN/nama print
+menyesuaikan jumlah kolom. Lebar Nama Alumni tetap 23% dan tabel lokal bergulir.
+
+Panduan Data Siswa/Alumni dan catatan teknis students diperbarui. Backend tidak
+berubah. Nomor belum histori roster per kelas/tahun; state tetap siswa root yang
+bertahan navigasi/logout internal tetapi direset saat reload.
+
+**Bukti pemeriksaan:**
+
+- verify-student-attendance.mjs lulus: 1/2/10 dan kosong terakhir, descending,
+  array sumber tidak dimutasi, nomor tetap setelah filter, fieldRules opsional/
+  wajib, rentang/integer, ID dan nomor dipertahankan saat kelulusan, impor/ekspor
+  siswa serta kolom/urutan/format workbook Alumni.
+- Regresi model grade-submissions dan teacher-code lulus. Lint frontend, build
+  Next.js .next-verify dan build Docusaurus berhasil. Build awal menemukan urutan
+  import sebelum directive use client pada AlumniView; diperbaiki lalu build ulang
+  berhasil. Peringatan update checker Docusaurus tidak menggagalkan build.
+- Chrome headless: No. Absen 2 ditempatkan sebelum 10 dalam satu kelas; hasil
+  pencarian No=1 tetap memiliki No. Absen=10. Reset kembali ke absen ascending.
+  Nilai 0 menampilkan modal validasi; kosong boleh disimpan dan ditempatkan terakhir.
+- Edit record alumni di Data Siswa langsung muncul di Alumni dengan urutan 2/3/10.
+  Ekspor Excel aktual dan dokumen HTML cetak memuat kolom/urutan sama, termasuk
+  nama yang tetap memakai kelas print-name. Filter tahun tidak menomori ulang.
+  Ekspor Data Siswa memuat nilai No. Absen tersimpan. Tidak ada galat runtime.
+- Ukuran 1440/768/390px tidak membuat halaman melebar; tabel tetap bergulir dalam
+  container. Pemeriksaan menggunakan viewport Chrome desktop, bukan perangkat
+  fisik/Safari. Cetak diperiksa pada dokumen yang dibuat, bukan printer fisik.
+
+## Kode Guru mengikuti workflow RADISTER
+
+Kode Guru ditambahkan sebagai atribut kode_guru pada record guru, terpisah dari
+ID internal, username, NIP/NIY dan nomor urut tabel. Acuan dibaca dari RADISTER
+lokal: form Tambah/Edit guru-mapel/page.jsx, curriculumCodePattern di
+services/guru_mapel.go dan pemeriksaan edit pada services/guru_bulk_edit.go.
+Kode kurikulum diisi manual 1–16 digit; bukan kode akun internal RADISTER.
+Remake/source backend lain tidak diubah. Guru contoh yang sama diberi kode 1–12.
+
+Tambah/impor guru baru wajib kode unik; Edit dan Edit Terpilih dapat mengubah
+atau mengosongkan kode record lama seperti editor sumber. Duplikasi diperiksa
+pada seluruh guru, termasuk akun nonaktif. Kode string mempertahankan nol awal;
+kode 35 dan 0035 tetap berbeda. Kode baru tidak membuat username baru atau
+memindahkan relasi guru. Bulk memvalidasi kandidat akhir sehingga pertukaran
+kode dua guru diperbolehkan bila unik, sedangkan konflik menolak seluruh batch.
+
+Model, form tambah/edit/bulk/detail, pencarian dan kolom Data Guru/Guru Nonaktif/
+Guru Mapel/Wali Kelas/Riwayat serta pemantauan Setor Nilai diselaraskan.
+Pilihan guru menampilkan kode + nama melalui helper bersama. Key relasi tugas,
+setoran dan akun tetap menggunakan ID yang sama. Tugas mapel baru memerlukan
+kode valid; hubungan lama tanpa kode boleh dipertahankan/diakhiri.
+
+Template Data Guru kini mempunyai satu Kode Guru tersimpan, sekaligus penghubung
+Penugasan Awal. Referensi file sementara G001 dihapus dari petunjuk/contoh aktif;
+file biodata tanpa kode atau kode huruf harus memakai template baru. Template
+penugasan Wali/Jabatan/Mapel memakai kode guru. Parser tetap menerima file tugas
+lama berbasis Username; bila keduanya ada harus menunjuk ID sama, tanpa fallback
+kode asing ke username. Format baru Guru Mapel juga memeriksa Nama Guru sesuai
+kode. Impor tugas hanya menautkan guru terdaftar, tidak menciptakan akun baru.
+Sel kode numeric tak aman (raw angka Excel berisiko dibulatkan) ditolak; kode
+panjang/nol awal perlu sel teks. Workbook guru dan penugasan diuji round-trip.
+
+Validasi kode, pemilihan label dan resolver identitas dipusatkan di
+utils/teacherCode.js. TeachersProvider memeriksa peran/validasi pada mutasi
+biodata/create/bulk; view tidak menyalin aturan kode. Panduan Data Guru, penugasan,
+riwayat, Guru Nonaktif, Setor Nilai, teknis modul dan README diperbarui bersama.
+
+**Pemeriksaan yang dijalankan:**
+
+- verify-teacher-code.mjs lulus: pola 1–16 digit, wajib/opsional edit, keunikan
+  pemilik akun nonaktif, nol awal, record lama tanpa kode, pertukaran kode bulk,
+  ID/username tetap, resolver kode/nama/username konflik, workbook guru dengan
+  satu kolom kode, Penugasan Awal serta template baru/legacy Wali/Jabatan/Mapel.
+  Guard tugas mapel baru tanpa kode menolak, tetapi tugas lama tetap dapat dipertahankan.
+- verify-grade-submissions.mjs, verify-navigation.mjs dan
+  verify-academic-period.mjs lulus pada pemeriksaan regresi.
+- Lint frontend, build Next.js melalui .next-verify dan build Docusaurus berhasil.
+  Update checker Docusaurus memberi peringatan konfigurasi lokal yang tidak
+  menggagalkan build. Tidak ada perubahan dependensi atau backend.
+- Chrome headless: tambah 0035 dengan wali VII A menghasilkan akun guru13;
+  tambah kode duplikat ditolak. Edit ke 0036 tampak pada detail/Wali/Mapel/Riwayat
+  dengan ID 13 dan username guru13 tetap. Kode guru Ahmad diubah ke 099;
+  Matematika dan dua baris pemantauan Setor Nilai tetap merujuk guru yang sama.
+- Edit Terpilih menukar kode Ahmad/Siti tanpa mengganti guru01/guru02. Template
+  Excel aktual diunduh, dibaca dengan ExcelJS dan diisi untuk impor kode 0037;
+  kode tersimpan dengan nol awal. Kode 11 milik Agus nonaktif tidak dapat dipakai guru lain.
+- Pada 1440/768/390px form dan halaman tidak melampaui viewport; input kode
+  menggunakan inputmode numeric. Tabel tetap bergulir di container. Tidak ada
+  galat runtime pada skenario browser tersebut.
+
+**Batas:** browser memakai viewport Chrome desktop, bukan perangkat fisik/Safari.
+Belum menguji semua kombinasi file/keadaan UI, dua admin bersamaan, persistensi,
+relink akun database, migrasi data lama atau pemulihan/idempotensi server.
+Model/Excel/guard diuji terpisah dari browser. State kode mengikuti batas reset
+guru dashboard: navigasi internal bertahan, reload/logout/pergantian akun reset.
+
+## Edit Mata Pelajaran berwarna biru
+
+Atas permintaan pengguna, warna Edit di kolom Aksi Mata Pelajaran diganti dari
+amber menjadi biru #2563eb, termasuk hover dengan latar biru muda #e8f1ff.
+Panah, Hapus, ukuran dan perilaku tombol tetap. Catatan teknis diperbarui.
+Pemeriksaan statis memastikan kedua selector Edit memakai warna biru; lint dan
+build dokumentasi dijalankan. Browser tidak diulang untuk pergantian palet ini.
+
+## Warna aksi Mata Pelajaran
+
+Tombol panah urutan aktif kini hijau, Edit amber dan Hapus merah sejak keadaan
+normal. Hover diberi latar lembut sesuai aksi; panah batas yang disabled tetap
+abu-abu tanpa hover. Perubahan hanya CSS subjects-row-actions, tanpa mengganti
+ukuran, urutan, ikon, tooltip atau callback. Catatan teknis modul diperbarui.
+
+Lint frontend dan build Docusaurus berhasil. Chrome headless memeriksa warna
+normal, hover Edit/Hapus, panah disabled serta pembukaan/pembatalan modal edit
+dan hapus. Pada 1440/390px tombol tetap berwarna sesuai aksi dan halaman tidak
+overflow; tidak ditemukan galat runtime. Tabel tetap bergulir di dalam kartu.
+Pemeriksaan memakai viewport Chrome, bukan perangkat fisik/Safari. Build produksi
+frontend tidak diulang untuk perubahan CSS ini; halaman dikompilasi melalui
+Next.js dev dengan direktori .next-verify.
+
+## Selaraskan dropdown Pengaturan dan Akun
+
+Tinggi item dropdown Pengaturan sebelumnya terukur 35,5px, sedangkan Akun 32px.
+Keduanya kini memakai aturan .top-navbar-dropdown-link bersama: min-height 32px,
+padding 7px 10px, gap 8px, teks 12px dan ikon 16×16px. Override ukuran khusus
+Akun dihapus agar perubahan berikutnya mengikuti sumber yang sama. Tinggi total
+popover tetap mengikuti isi, termasuk blok identitas pada Akun.
+
+Seluruh item Pengaturan memakai OutlineIcon, termasuk Register jika tersedia.
+Ikon gear, sekolah, kalender, buku dan tambah pengguna ditambahkan pada komponen
+SVG bersama; kartu identitas dan ikon Akun/Logout memakai varian outline yang
+sudah tersedia. Header/sidebar/toolbar tidak diubah. Tujuan tautan, warna aktif,
+hover dan pemisah identitas dipertahankan. Catatan teknis shell diperbarui.
+
+Lint frontend dan build Docusaurus berhasil. Chrome headless membandingkan CSS
+sebelumnya dengan aturan baru: semua 4 item Akun dan 5 item Pengaturan kini 32px,
+ikon outline 16×16px, font/padding/gap seragam. Navigasi Mata Pelajaran serta
+penanda aktif masih berfungsi. Pada lebar 320/390/768/1440px kedua popover tetap
+berada di viewport dan Escape menutup menu. Tidak ditemukan galat runtime.
+Pemeriksaan memakai viewport Chrome desktop, bukan perangkat fisik/Safari.
+Build produksi frontend tidak diulang untuk perubahan UI ini; halaman dikompilasi
+dan diuji melalui server Next.js dev dengan direktori .next-verify.
+
+## Setor Nilai — frontend dan pemantauan Admin
+
+Menu /setor-nilai ditambahkan pada Penilaian & Raport dengan acuan alur RADISTER
+setor-nilai/page.jsx, SubmissionTable.jsx dan dknScores.js. Guru/wali mengisi
+UH 1–5/STS hanya untuk penugasan miliknya pada periode aktif yang Dibuka.
+Admin/Superuser memantau status, membuka Detail sebagai teks dan ekspor sesuai
+filter. Siswa tidak mendapatkan menu atau tabel nilai pada URL langsung.
+Ikon sidebar/header/pencarian selaras dan fitur grades tercantum di Hak Akses.
+
+Modul grade-submissions memisahkan model, controller/provider, komponen dan view.
+State isian, draft tersimpan dan snapshot setoran dipisahkan. Rata-rata memakai
+STS wajib + UH terisi lalu dibulatkan; nol dihitung. KKM 70 hanya contoh sumber.
+Isi Cepat berlaku seluruh roster kelas, bukan hanya halaman. Simpan Draft dan
+Kirim Nilai memeriksa angka serta versi; pengiriman mewajibkan STS semua siswa.
+Perubahan nilai/roster sesudah kirim menandai Perlu dikirim ulang. Impor DKN
+memeriksa seluruh baris, NIS/nama, metadata periode/penugasan sebelum penerapan.
+Template dan status Admin memakai ExcelJS bersama. Tahun/guru/kelas pada nilai
+mendaftar referensi master, termasuk setelah tugas dilepas sepanjang sesi.
+
+Pengujian menemukan handleNavigation masih menahan route baru melalui allowlist
+terpisah. Daftar tersebut dihapus; kesiapan mengikuti href/disabled pada model
+menu. Pemeriksaan seluruh tautan sidebar memastikan route yang siap mempunyai
+page.jsx dan tidak muncul dua kali pada bagian navigasi. Menu belum tersedia
+tetap disabled. Tidak mengaktifkan backend atau item pratinjau lain.
+
+Panduan menu 32 dan catatan teknis 26 ditambahkan. Panduan Periode Akademik,
+Guru Mapel, teknis master/penugasan/shell, arsitektur, README, indeks dan inventaris
+dokumentasi diperbarui. Pernyataan bahwa belum ada pemakai guard pengisian nilai
+diganti: Setor Nilai sekarang memakai guard pada mutasi frontend; Leger belum ada.
+
+**Pemeriksaan yang dijalankan:**
+
+- verify-grade-submissions.mjs lulus: kepemilikan/peran, akun/mapel/kelas/periode
+  tertutup, token konteks lama, angka kosong/nol/desimal/tidak valid, roster aktif,
+  rata-rata, draft vs snapshot, perubahan roster, identitas dan duplikasi impor,
+  Excel round-trip, formula sumber ditolak dan metadata semester berbeda ditolak.
+- verify-academic-period.mjs dan verify-navigation.mjs lulus. Navigasi diuji pada
+  Admin/Superuser/Superadmin/Guru/Wali/Siswa, termasuk pencarian dan status aktif.
+- Lint dan build Next.js melalui .next-verify berhasil. Build Docusaurus berhasil;
+  update checker Docusaurus memberi peringatan konfigurasi lokal yang tidak
+  menggagalkan build. Tidak ada perubahan dependensi.
+- Chrome headless: Guru melihat IPA VIII A, nilai 80 + UH 70 menghasilkan 75,
+  draft bertahan pada navigasi internal, pengiriman tidak lengkap menyebut siswa,
+  isi cepat mempertahankan UH, setoran berhasil dan perubahan ditandai kirim ulang.
+  Angka 101 memakai modal validasi; tombol silang mengosongkan nilai.
+- Unduhan Excel dibaca kembali oleh ExcelJS. Impor salah semester tidak mengubah
+  isian; Excel valid diterapkan ke dua siswa. Admin hanya memantau/detail teks,
+  ekspor mengikuti dua hasil filter dan page size atas/bawah sinkron. Wali mendapat
+  tugas Bahasa Indonesia VII A; akun siswa ditolak pada URL langsung.
+- Ukuran Chrome 320/390/768/1024/1440px: halaman tidak overflow horizontal;
+  panel filter tetap di viewport dan kebab menampilkan aksi guru. Tidak ada
+  galat runtime browser pada skenario yang diperiksa.
+
+**Batas verifikasi:** viewport Chrome desktop, bukan perangkat fisik/Safari.
+Belum menguji seluruh kombinasi data atau dua pengguna bersamaan. Pemeriksaan
+periode tertutup/token lama dilakukan pada model yang dipakai provider, bukan
+simulasi dua sesi yang berbagi backend. Belum ada API, MySQL, kunci Leger,
+idempotensi jaringan atau penerbitan nilai ke Leger nyata. Semua state nilai
+reset pada reload/logout/pergantian akun; setoran guru tidak bertahan untuk
+kemudian dibaca setelah login Admin. Source RADISTER hanya dibaca sebagai acuan.
+
+## Periode Akademik bersama — 27 Desember 2026
+
+Master Tahun Ajaran dikembangkan dan berganti nama menjadi **Periode Akademik**;
+URL /settings/master/tahun dan ID izin year tetap dipertahankan. Satu pasangan
+ID tahun/semester aktif, status pengisian nilai per pasangan, revisi konfirmasi,
+serta pemeriksaan peran Admin/Superuser berada pada MasterDataProvider.
+Tahun baru belum aktif dan pengisian nilainya Ditutup. Pergantian periode tidak
+menyalin, memindahkan atau menghapus penugasan/biodata/arsip.
+
+Guru Mapel dan Raport Semester/STS kini memilih tahun dan semester dari sumber
+bersama. Modul yang sudah membaca tahun aktif tetap menggunakannya, termasuk
+wali, jabatan, tambah/detail guru, salin penugasan, siswa/alumni dan upload arsip.
+Dashboard menampilkan semester dan status. Filter historis tetap lokal.
+Daftar semester dipusatkan pada utils/academicPeriod.js. Tahun yang dipakai
+antrean raport, berkas siswa, ijazah dan SKL diregistrasikan sepanjang portal
+untuk perlindungan edit/hapus, tanpa memindahkan store root berkas.
+
+Panduan Periode Akademik memuat hubungan seluruh modul, langkah, contoh dan
+batas reset. Catatan teknis master menjelaskan file, state, referensi dan rencana
+backend bersama untuk integrasi RADISTER. Label navigasi, pencarian, Hak Akses,
+pesan validasi, README dan panduan terkait diselaraskan. Tidak ada backend,
+source aplikasi lain atau modul nilai/leger yang dibuat/diubah. Buka/tutup nilai
+masih status pratinjau dan helper untuk integrasi; pengelolaan arsip tetap tersedia.
+
+**Bukti pemeriksaan:**
+
+- node frontend/scripts/verify-academic-period.mjs lulus: pasangan valid/tidak valid,
+  revisi lama, aktivasi tanpa otomatis membuka nilai, status independen dan guard
+  pengisian untuk pasangan aktif yang Dibuka.
+- Lint frontend, build Next.js melalui .next-verify dan build Docusaurus lulus.
+  Build dokumentasi memeriksa tautan; peringatan update checker Docusaurus tidak
+  menghalangi build.
+- Chrome headless memeriksa Batal, ganti semester/tahun, status yang dipertahankan
+  per pasangan, default Guru Mapel/Wali Kelas/Master Jabatan/Raport Semester/STS,
+  penugasan Ganjil mapel dan wali 2025/2026 yang tetap tersedia, antrean PDF lama
+  yang tidak berubah periode serta pemisahan antrean STS/Semester.
+- Upload antrean tetap tersedia saat nilai Ditutup; tahun rujukan antrean tidak
+  bisa dihapus. Penambahan tahun baru diikuti default tahun lulus Ijazah/SKL dan
+  ringkasan dashboard. Tidak ditemukan galat runtime browser pada skenario ini.
+- Ukuran 320/390/768/1024/1440px: halaman dan modal tidak melampaui viewport;
+  Escape menutup modal. Pilihan tahun/semester modal diberi nama aksesibel eksplisit.
+- Akun Admin dapat mengganti periode; Guru Mapel/Wali/Siswa ditolak saat membuka
+  pengubahan periode melalui URL langsung. Reload mengembalikan periode contoh.
+
+**Batas:** pemeriksaan memakai viewport Chrome desktop, bukan perangkat fisik
+atau Safari. Belum memeriksa semua kombinasi mutasi seluruh modul. Tidak ada
+nilai nyata, OCR, persistensi database, sinkronisasi antar pengguna/perangkat atau
+integrasi lintas aplikasi yang diuji. Master/periode tetap memori dashboard dan
+reset saat reload/logout/berganti akun. Panduan membedakannya dari store root siswa/berkas.
+
+## Rapikan modal Tambah Mata Pelajaran
+
+Checkbox Aktifkan di Leger dibuat sejajar teks di kiri melalui selector flex
+yang mengatasi aturan grid label form. Form diberi jarak 14px antarbagian agar
+isian nama tidak menempel pada baris kode/induk. Ukuran checkbox 13px, gap teks
+7px dan margin 0. Tidak mengubah field, aksi, tabel atau aturan mapel.
+Dokumentasi teknis diperbarui. Lint berhasil. Chrome headless pada 1440/390px
+memeriksa checkbox 13px di kiri, gap teks 7px, pusat vertikal sejajar, jarak
+antarisian 14px serta klik label yang tetap mengubah checkbox. Tidak ditemukan
+galat runtime. Pemeriksaan menggunakan viewport Chrome dan data frontend.
+
+## Nama menu Mata Pelajaran
+
+Nama Master Mata Pelajaran disingkat menjadi Mata Pelajaran pada menu
+Pengaturan, pencarian, judul, breadcrumb, informasi, katalog Hak Akses dan
+pesan validasi/peran. Panduan, catatan teknis dan README diselaraskan. URL
+/settings/master/mapel, nama file panduan dan ID permission subject tetap agar
+tautan/data tidak terputus. Tidak mengubah kolom, aksi atau alur penyimpanan.
+
+## Koreksi hasil pemeriksaan kesamaan katalog mapel RADISTER
+
+Pemeriksaan ulang menemukan data awal sebelumnya masih 14 mapel datar,
+meskipun header dan jumlah aksi sudah sama. Katalog bawaan kini disamakan
+berdasarkan source: 19 mapel, 16 aktif, induk PAI/MULOK, kode/nama/urutan/status
+yang sama. ID relasi 14 mapel lama dipertahankan. Ikon edit/hapus juga menjadi
+pen/trash sesuai source, menggantikan pen-to-square/trash-can. Panduan mengakui
+batas perbandingan source bawaan versus katalog database runtime yang tidak
+dibaca. Tema aplikasi dan batas frontend tetap. Lint/build frontend berhasil.
+Uji model membandingkan 19 record penuh terhadap referensi yang diturunkan
+dari source RADISTER. Chrome headless memeriksa isi ketujuh kolom, keempat
+ikon, hitungan 16 aktif, perubahan status PAI/submapel serta hubungan Matematika
+pada Guru Mapel yang masih tersambung. Tidak ditemukan galat runtime.
+
+## Samakan Master Mata Pelajaran dengan kolom dan aksi RADISTER
+
+Menghapus pagination/view/filter/pencarian tabel dan menampilkan semua mapel.
+Kolom: No, Kode, Induk Mapel, Mata Pelajaran, Urutan, Status, Aksi. Status
+checkbox dan aksi langsung atas/bawah/edit/hapus mengikuti source RADISTER.
+Form memakai kode/induk/nama, status hanya saat tambah. Urutan dan hierarki
+memakai model bersama. Hapus menjadi sembunyikan record/reparent anak sambil
+mempertahankan ID tugas lama. Tidak menyalin backend atau menambah kontrol
+pemulihan server palsu. Panduan/teknis/ringkasan diperbarui.
+Lint dan build frontend berhasil. Uji model membandingkan tujuh header serta
+empat label aksi langsung dengan source lokal RADISTER, memeriksa urutan/batas,
+validasi induk dan kode, eksklusi status induk/anak, soft delete/reparent serta
+referensi tugas lama. Chrome headless memastikan semua 14 baris awal ada di DOM,
+tanpa view/filter/pagination; reorder, form, checkbox, parent terkunci, hapus
+induk dan mapel berpenugasan, simpan ulang tugas lama, serta lebar 320/390/768/
+1440px tanpa overflow halaman/galat runtime. Batas: fixture frontend, bukan
+Leger/backend, transaksi server atau pemulihan lintas perangkat.
+
+## Master Mata Pelajaran dan sumber Guru Mapel
+
+Menambah /settings/master/mapel: kode/nama/kelompok/status, CRUD, filter,
+pagination dan dropdown aksi dengan komponen bersama. Katalog 14 mapel awal
+dipindahkan ke SubjectsProvider dengan ID tetap. Pilihan, filter, validasi,
+detail dan Excel Guru Mapel membaca satu sumber. Nonaktif menahan tugas baru
+tanpa menghapus tugas lama; history melindungi penghapusan. Label periode lama
+tetap snapshot. Pengaturan/pencarian/katalog izin serta dokumentasi diperbarui.
+DataToolbar tanpa aksi massal tidak menampilkan toolbar/kebab kosong.
+Backend, kurikulum resmi dan nilai belum diimplementasikan.
+Lint dan build frontend berhasil. Uji model mencakup normalisasi/duplikat,
+filter, ID tetap, tugas lama mapel nonaktif versus penugasan baru, konflik
+periode, template/impor/ekspor dengan nama master terbaru. Chrome headless
+memeriksa tambah/edit/status/hapus, validasi yang mempertahankan draft, proteksi
+mapel berhistory meski tugas berakhir, sinkron Guru Mapel, snapshot label/periode
+riwayat, Excel dan pagination. Tidak ada overflow pada 320/390/768/1440px atau
+galat runtime. Superuser/Admin dapat membuka; Guru/Wali/Siswa diblokir.
+Data dan pemeriksaan memakai fixture frontend, bukan backend/kurikulum resmi.
+Build Docusaurus berhasil. Inventaris dokumentasi kini 64 halaman, 44 route,
+17 modul dan 247 tautan relatif antardokumen dengan target tersedia.
+
+## Ikon header halaman lebih kecil pada ponsel
+
+Aturan page-heading.css bersama pada lebar sampai 640px hanya mengecilkan
+simbol ikon 20px ke 18px; ikon gambar header menjadi 20px. Kotak/background
+hijau tetap 34px dengan bentuk dan bayangan semula, sesuai koreksi pengguna.
+Mencakup semua menu yang memakai header bersama, tanpa mengubah ukuran desktop,
+judul/badge, navbar, sidebar atau tombol aksi. Dokumentasi responsivitas
+diperbarui. Lint berhasil. Chrome headless memeriksa lebar 390/640px dengan
+kotak tetap 34px dan simbol 18px, serta 641/768/1440px tetap 34px/20px.
+Header Daftar Guru/Guru Mapel/Dashboard/Profil diperiksa tanpa overflow atau
+galat runtime. Ukuran latar tidak berubah; tidak menjalankan build frontend
+produksi ulang karena perubahan hanya CSS bersama.
+
+## Bedakan ikon menu guru dan selaraskan header
+
+Data Guru memakai kumpulan pengguna; Penugasan Guru memakai clipboard tugas.
+Enam submenu memakai identitas, akun terkunci, guru mengajar, toga, struktur
+jabatan dan riwayat. Header membaca objek ikon submenu yang sama. Renderer
+sidebar mendukung props ikon bernama dan path SVG lama, termasuk flyout.
+Tidak mengganti font/dependensi, ukuran atau aturan menu. Dokumentasi teknis
+diperbarui. Lint/build frontend berhasil. Uji konfigurasi memastikan delapan
+jenis ikon unik tersedia, header memakai objek submenu yang sama dan path SVG
+lama tetap didukung. Chrome headless memeriksa ikon kedua induk, kecocokan
+enam header/sidebar, pemuatan font lokal dan drawer 390px tanpa overflow atau
+galat runtime. Pemeriksaan terbatas pada pratinjau desktop/viewport ponsel.
+
+## Pisahkan menu Data Guru dan Penugasan Guru
+
+Data Guru berisi Daftar Guru/Guru Nonaktif; Penugasan Guru berisi Guru Mapel,
+Wali Kelas, Master Jabatan dan Riwayat Penugasan. Konfigurasi label/rute/ikon/
+pencarian/breadcrumb dipusatkan di utils/teacherNavigation.js. Sidebar membuka
+induk sesuai item aktif, judul daftar menjadi Daftar Guru. URL, ID, data serta
+peran tidak diubah; tidak ada halaman atau backend baru. Panduan, ringkasan,
+README, catatan teknis dan laporan audit dokumentasi diperbarui.
+Lint dan build frontend berhasil. Uji model memeriksa pembagian 2/4 submenu,
+alias, active group, breadcrumb, pencarian dan batas peran. Chrome headless
+memeriksa klik keenam halaman, induk otomatis aktif, judul Daftar Guru, hasil
+pencarian, flyout saat sidebar diperkecil, serta drawer 390px yang menutup
+setelah navigasi. Tidak ditemukan overflow halaman atau galat runtime pada
+skenario tersebut. Pemeriksaan terbatas pada fixture frontend.
+
+## Label dan kontras Akun Nonaktif
+
+Teks badge sel gabungan Username/Password menjadi Akun Nonaktif. Warna khusus
+latar merah muda, teks merah tua dan border lembut membuatnya terlihat pada
+baris putih/abu-abu. Selector dan komponen dipakai Data Guru, Wali Kelas dan
+Guru Mapel; badge kepegawaian, state akun dan split saat aktif tetap sama.
+Panduan terkait serta catatan teknis diperbarui.
+
+## Perjelas gabungan kredensial nonaktif dan pemisahan saat aktif
+
+Struktur colspan=2 tetap dipakai. Latar badge Nonaktif diperlebar memenuhi sel
+gabungan Username/Password agar penggabungan terlihat jelas. Aktivasi kembali
+merender dua sel kredensial dan ikon semula melalui teacher.active yang sama.
+Tidak mengubah akun, penugasan atau header tabel. Panduan dan catatan teknis
+diperbarui. Lint/build frontend berhasil. Chrome headless memeriksa batas sel
+gabungan tepat dari awal Username sampai akhir Password, latar status selebar
+sel, lalu aktivasi dari Data Guru yang langsung mengembalikan dua sel dan tiga
+ikon di Guru Mapel tanpa reload. Nonaktifkan kembali menghasilkan satu sel
+colspan=2 lagi. Lebar 390/768/1440 tidak meluber dan tanpa galat runtime.
+Pemeriksaan memakai akun dummy frontend, bukan autentikasi server.
+
+## 27 Desember 2026 - Audit kelengkapan dokumentasi
+
+Memetakan 43 route page.jsx dan 16 modul ke panduan/catatan teknis.
+Melengkapi ringkasan menu, arsitektur/provider, kredensial akun nonaktif,
+riwayat mapel, batas proteksi master dan fixture arsip. Penjelasan lama yang
+bertentangan dikoreksi pada panduan aktif. Tidak mengubah kode frontend/backend.
+Temuan yang memerlukan perubahan kode dicatat terpisah tanpa dianggap selesai.
+Laporan: [Audit dokumentasi](02-audit-dokumentasi.md).
+Build Docusaurus berhasil dengan onBrokenLinks/onBrokenMarkdownLinks=throw.
+Pemeriksaan inventaris memverifikasi 62 halaman Markdown, 43 route (9 redirect),
+16 modul dan 235 tautan relatif antardokumen. Pemeriksaan diff tidak menemukan
+whitespace bermasalah. Tidak menjalankan ulang frontend/browser karena perubahan
+pekerjaan ini hanya dokumentasi; bukan audit runtime atau backend.
+
+## Sel akun nonaktif gabungan
+
+Username dan Password akun guru nonaktif kini digabung menjadi satu sel dengan
+badge Nonaktif di tengah melalui TeacherAccountCells bersama. Berlaku pada Data
+Guru, Wali Kelas dan Guru Mapel. Akun aktif dan kelas tanpa guru tetap seperti
+sebelumnya; kepegawaian/penugasan tidak berubah. Panduan terkait diperbarui.
+Lint dan build frontend berhasil. Chrome headless memeriksa colspan dua kolom,
+badge di tengah, keselarasan Kepegawaian/Aksi, akun aktif tetap lengkap, kelas
+tanpa wali tetap dua tanda —, serta penonaktifan dari Wali Kelas tersinkron ke
+Guru Mapel. Lebar 390/768/1440 tidak meluber dan tidak ada galat runtime.
+Pemeriksaan terbatas pada data frontend dan viewport Chrome.
+
+## Penjelasan akun nonaktif pada Guru Mapel
+
+Panduan Guru Mapel diperjelas: username/password kosong ketika akun nonaktif;
+badge Kepegawaian Aktif tidak berarti akun aktif. Contoh Agus Setiawan serta
+jalur aktivasi melalui Data Guru/Guru Nonaktif dicatat. Tidak mengubah kode,
+data atau tampilan aplikasi.
+## 27 Desember 2026 - Guru Mapel frontend
+
+Menambah menu Guru Mapel: pasangan kelas–mapel per tahun/semester, banyak tugas
+per guru, edit terpilih, impor/template/ekspor, pengakhiran sebagian/seluruh tugas
+dan data dummy. Identitas/akun memakai Data Guru; akun dan kepegawaian terpisah
+dari tugas. Detail Guru dan Riwayat Penugasan membaca hubungan yang sama.
+Katalog mapel masih contoh terpusat, belum Master Mapel/kurikulum atau nilai RADISTER.
+Penyalinan riwayat mapel dan backend tetap rencana. Dokumentasi panduan dan teknis
+menjelaskan perbedaan dengan alur server RADISTER.
+
+Pemeriksaan: pnpm frontend lint dan build berhasil; Docusaurus build berhasil.
+Uji model mencakup konflik pasangan, pemindahan atomik, isolasi semester,
+guru tidak tersedia, filter pasangan yang sama, periode riwayat dan Excel.
+Chrome headless memeriksa tambah, konflik, edit beberapa guru, akhiri sebagian,
+Detail Guru, Riwayat, template/impor/ekspor dan sinkronisasi nonaktif akun.
+Lebar 320/390/768/1024/1440 tidak meluber dan tidak ditemukan galat runtime.
+Superuser dapat membuka halaman; Guru/Wali/Siswa diblokir pada pratinjau.
+Pemeriksaan hanya pada fixture dan satu tab, bukan autentikasi, transaksi atau
+konkurensi server. State dashboard hilang saat reload/logout/ganti akun portal.
+
+## 27 Desember 2026 - Nonaktifkan akun dari Wali Kelas
+
+Kolom Password Wali Kelas menambah ikon gembok setelah reset sandi, melalui
+callback onDeactivate pada TeacherAccountCells bersama Data Guru. Modal akun,
+validasi tanggal/alasan dan mutasi TeachersProvider dipakai ulang. Status akun
+pada ID guru yang sama langsung terbaca Data Guru/Guru Nonaktif, tanpa mengubah
+kepegawaian atau penugasan. Ikon tidak tampil untuk kelas tanpa guru atau akun
+yang sudah nonaktif. Panduan/teknis diperbarui; backend tidak diubah.
+Lint, build frontend dan Docusaurus berhasil. Chrome headless memeriksa urutan
+mata/reset/gembok, kelas kosong tanpa tombol akun, Batal/validasi, penonaktifan
+dari Wali Kelas yang langsung terbaca Data Guru/Guru Nonaktif, kepegawaian dan
+hubungan wali tetap, serta aktivasi yang mengembalikan username/ikon yang sama.
+Lebar 320/390/768/1440 tanpa overflow halaman atau galat runtime. Pengujian
+terbatas pada akun/data pratinjau, bukan pencabutan akses server.
+
+## 27 Desember 2026 - Label status Riwayat Penugasan
+
+Label Tercatat diganti Aktif pada tabel/filter, detail dan Excel; pasangan
+status kini Aktif/Sebagian Berakhir/Berakhir. Label detail dan Excel memakai
+helper model yang sama. Keterangan menegaskan status berlaku pada tahun ajaran
+baris tersebut, terpisah dari akun, kepegawaian dan tahun aktif aplikasi.
+Tidak mengubah aturan, key status, data periode atau backend.
+
+## 26 Desember 2026 - Kepegawaian di Guru Nonaktif
+
+Menambah kolom Kepegawaian setelah Username pada Guru Nonaktif. Badge Aktif/
+Berhenti/Pensiun membaca record guru yang sama dengan Data Guru melalui
+TeacherEmploymentBadge bersama, tanpa menggandakan state/style. Lebar delapan
+kolom dibagi ulang dan colspan kosong disesuaikan. Panduan/teknis diperbarui;
+tidak ada perubahan backend atau mutasi status baru.
+Lint, build frontend dan dokumentasi berhasil. Chrome headless memeriksa
+delapan kolom, akun nonaktif dengan kepegawaian Aktif, perubahan ke Berhenti
+melalui Data Guru yang langsung terbaca pada Guru Nonaktif, dan lebar 320–1440
+tanpa overflow halaman atau galat runtime. Data tetap pratinjau dalam memori.
+
+## 26 Desember 2026 - Status Kepegawaian guru
+
+Data Guru menambah kolom/filter dan aksi Kepegawaian: Aktif/Berhenti/Pensiun.
+Modal tanggal/catatan dan konfirmasi memperlihatkan bahwa akun/relasi tugas
+tetap. Perubahan menyimpan riwayat pada ID guru yang sama; default fixture/
+tambah/impor Aktif, termasuk guru contoh dengan akun nonaktif. Edit biodata
+tetap terpisah. Ekspor menyertakan status/tanggal/catatan terakhir.
+Aturan bersama menolak tugas baru/salin untuk kepegawaian Berhenti/Pensiun;
+tugas lama dapat dipertahankan atau diakhiri. Provider memeriksa peran/status
+asal; tanggal/catatan divalidasi. Guru berhistory kepegawaian dijaga dari hapus.
+Dokumentasi diperbarui. Seluruhnya frontend, tidak ada perubahan backend.
+
+Lint dan build frontend berhasil. Build Docusaurus berhasil setelah penulisan
+pembanding tanggal diperbaiki menjadi teks yang valid untuk MDX. Uji model
+memeriksa status/tanggal/catatan, stale state, riwayat, akun tetap, edit biodata,
+filter, tugas baru/salin ditolak dan tugas lama tetap. Chrome headless menguji
+form/validasi/batal/konfirmasi, filter Pensiun, ekspor Excel berikut status akun
+yang terpisah, edit biodata, pilihan Wali/Jabatan, sumber salin dan riwayat tugas
+tidak berubah, akun diblokir tanpa mengubah Pensiun, serta kepegawaian kembali
+Aktif tanpa mengaktifkan akun. Dua kejadian kepegawaian tetap terlihat.
+Admin/Superuser diizinkan; Wali/Guru/Siswa ditolak. Lebar 320/390/768/1024/1440
+tanpa page overflow atau galat runtime. Verifikasi terbatas pada pratinjau lokal.
+
+## 26 Desember 2026 - Penjelasan status akun dan tugas guru
+
+Memperjelas dokumentasi perbedaan Nonaktifkan Akun dengan berakhirnya tugas:
+akun dapat diblokir tanpa mengakhiri tugas, dan mengakhiri seluruh tugas tidak
+menonaktifkan akun. Panduan memberi tabel kondisi serta dua tindakan terpisah
+ketika guru berhenti. Tidak ada status/tombol Nonaktifkan Guru tambahan; menu
+Guru Nonaktif saat ini membaca akun nonaktif. Menautkan penjelasan dari Data
+Guru dan memperbarui petunjuk ikon gembok. Hanya dokumentasi yang diubah.
+
+## 26 Desember 2026 - Tombol nonaktifkan akun Data Guru
+
+Kolom Password Data Guru menambah ikon gembok setelah reset sandi. Tombol
+membuka modal status akun bersama dengan tanggal/alasan; tidak mengakhiri
+penugasan. Slot tambahan AccountPasswordCell dipakai TeacherAccountCells
+tanpa menyalin komponen atau handler. Akun nonaktif tetap tidak menampilkan
+username/password. Panduan dan teknis diperbarui; backend tidak diubah.
+
+## 26 Desember 2026 - Dropdown Guru Nonaktif
+
+Lebar RowActionMenu Guru Nonaktif disesuaikan menjadi 168 px agar label
+Aktifkan Kembali tetap satu baris. Komponen/desain bersama dan aksi tidak berubah.
+Panduan menu diperbarui.
+
+## 26 Desember 2026 - Riwayat periode penugasan frontend
+
+Wali Kelas/Master Jabatan menyimpan daftar relasi beserta catatan periode.
+Pergantian/pelepasan/nama jabatan menutup catatan lama, penugasan baru membuka
+periode baru; no-op tidak menggandakan. Riwayat guru/tahun tetap tampil ketika
+seluruh tugas berakhir, dengan filter/status Tercatat/Sebagian berakhir/Berakhir.
+Detail dan Excel memuat periode, waktu WIB, keterangan dan pelaku. Tanggal
+mulai fixture lama tidak dikarang. Salin tidak menghidupkan tugas berakhir.
+Aksi pelepasan diberi label Akhiri. Identitas guru/tahun yang dirujuk history
+dijaga dari hapus. Status akun tetap terpisah. Panduan/teknis/README diperbarui.
+Seluruhnya frontend di memori; tidak mengubah atau menambahkan backend.
+
+Lint, build frontend dan Docusaurus berhasil. Uji model memeriksa ganti/akhiri/
+tugaskan kembali, no-op, catatan berakhir tidak termutasi, snapshot nama jabatan,
+tanggal fixture kosong, pengelompokan/status dan salin. Chrome headless menguji
+pergantian wali, batal/akhiri, penugasan ulang, simpan tanpa perubahan, pelepasan
+jabatan dan rename, hasil akhir guru tetap tampil, larangan salin tugas berakhir,
+salin tugas tersimpan ke tahun aktif serta proteksi guru yang hanya punya
+riwayat jabatan. Excel hasil filter dibaca ulang: satu guru/tahun dengan empat
+periode menghasilkan empat baris data dan status berakhir. Admin/Superuser
+diizinkan; Wali/Guru/Siswa ditolak. Lebar 320–1440 tanpa page overflow atau galat
+runtime. Bukti ini hanya pratinjau lokal, bukan persistensi/audit server.
+
+## 26 Desember 2026 - Guru Nonaktif, tahap pertama
+
+Menu `/guru/nonaktif` terpisah dari Riwayat Penugasan; khusus Admin/Superuser.
+Daftar memakai store guru yang sama, pencarian/urutan/pagination dan dropdown
+Detail/Aktifkan Kembali. Modal akun Data Guru/Wali Kelas meminta tanggal/alasan
+penonaktifan, mencatat kejadian status dan memeriksa status asal. Aktivasi
+mempertahankan ID/username, alasan terakhir dan mereset sandi contoh.
+Guru nonaktif/bercatatan status/berpenugasan wali ditahan dari Hapus Data Guru.
+Tidak menghapus atau mengakhiri tugas, tidak mencabut sesi/login nyata; alur
+pengakhiran/riwayat tugas permanen menjadi tahap menu berikutnya. Dokumentasi
+menu, teknis dan README diperbarui. Backend RADISTER tidak diubah.
+
+Lint, build frontend dan build Docusaurus berhasil. Uji model memeriksa alasan/
+tanggal, stale status, identitas tetap, reset sandi contoh dan dua kejadian status.
+Chrome headless memeriksa catatan lama kosong, validasi, batal, nonaktifkan,
+detail alasan beberapa baris, aktivasi, sandi reset dan riwayat Ahmad Fauzi
+tetap sama sebelum/sesudah. Admin/Superuser dapat membuka; Wali/Guru/Siswa
+ditolak. Lebar 320/390/768/1024/1440 tanpa overflow halaman atau galat runtime.
+Tidak menguji penghentian sesi server karena integrasi tersebut belum tersedia.
+
+## 26 Desember 2026 - Ekspor dan Print Alumni
+
+Toolbar Alumni menambah Ekspor Excel dan Print sebelum Muat Ulang. Keduanya
+mengambil seluruh hasil filter/pencarian lintas halaman, tanpa Aksi/kredensial.
+Kolom/nilai laporan dipakai bersama Excel dan print. NIS/NISN Excel berupa teks;
+Print memakai kop dan CSS SI-MATSAMA bersama dalam iframe, A4 portrait.
+Controller memeriksa peran, hasil kosong dan klik bersamaan dengan useFeedback.
+Panduan/teknis diperbarui; cetak biodata belum dibuat dan backend tidak berubah.
+Lint, build frontend dan build dokumentasi berhasil. Workbook dibaca ulang untuk memeriksa
+delapan kolom, L/P serta NIS/NISN dengan nol awal tetap string. Generator Print
+di Chrome memeriksa delapan kolom, portrait, teks aman dan cleanup iframe;
+kedua output tidak menyertakan kredensial. Dialog OS/printer fisik belum diuji.
+
+## 26 Desember 2026 - Data dummy Alumni
+
+Menambah tiga identitas alumni fiktif dengan NIS/NISN unik, variasi L/P,
+kelas IX A/IX B dan tahun kelulusan 2024/2025 serta 2025/2026. Fixture masuk
+store siswa root yang sama sehingga detail/Data Siswa/Kleper tetap sinkron;
+12 siswa aktif lama tetap tersedia. Akun fixture alumni nonaktif secara bawaan.
+Catatan biodata bertanda DATA DUMMY. Data kembali ke fixture saat reload.
+Panduan Alumni, Data Siswa dan dokumentasi teknis diperbarui.
+
+## 26 Desember 2026 - Kolom NISN dan L/P Alumni
+
+Menambahkan NISN setelah NIS dan L/P setelah Nama Siswa pada daftar Alumni.
+Nilai mengikuti biodata yang sama, bukan salinan baru. Jenis kelamin kosong
+ditampilkan —. Tabel menjadi sembilan kolom, termasuk colspan saat kosong;
+lebar dibagi ulang agar Nama tetap proporsional. Dokumentasi diperbarui.
+
+## 26 Desember 2026 - Lebar kolom Alumni
+
+Mengganti aturan kolom selain Nama yang sebelumnya dipadatkan menjadi 1%.
+Tabel kini memakai layout tetap dengan proporsi tiap kolom; Nama memperoleh
+26% dan tidak lagi menyerap seluruh sisa ruang ketika daftar kosong.
+Nama panjang dapat membungkus. Panduan Alumni dan teknis diperbarui.
+Uji CSS di Chrome untuk tabel kosong/terisi pada lebar 320/768/1440 memastikan
+kolom Nama sekitar 26% dan tidak ada overflow halaman. Pemeriksaan ini memakai
+fixture tabel terisolasi; tidak mengulang seluruh alur kelulusan.
+
+## 26 Desember 2026 - Alumni dari Data Siswa
+
+Menambah submenu `/master_siswa/alumni` dan toolbar Tetapkan Alumni kelas 9,
+mengikuti alur pilihan/konfirmasi RADISTER. Siswa aktif dicentang otomatis,
+yang tidak dipilih tetap aktif. Hasil memakai ID/biodata/file/akun yang sama,
+dengan snapshot kelas/tahun dan waktu/pelaku penetapan. Tahun aktif tidak diubah.
+Daftar lintas tahun menyediakan pencarian, filter, pagination, muat ulang
+state dan Detail dengan renderer biodata bersama. Tidak ada editor/hapus pada
+daftar Alumni. Status/kelas/tahun alumni terkunci pada Edit Siswa; hapus alumni
+ditolak. Manual/impor Lulus harus memberi konteks kelulusan yang sah. Pemeriksaan
+peran dilakukan juga pada mutasi provider; akses khusus Admin/Superuser.
+Dokumentasi menu/teknis/README diperbarui. Data masih di memori root; API,
+keanggotaan lintas tahun, transaksi/idempotensi, cetak biodata dan kenaikan kelas
+7/8 belum diimplementasikan pada pekerjaan ini.
+
+Lint, build frontend dan build dokumentasi berhasil. Uji model memeriksa pemilihan sebagian,
+ID tetap, tanggal WIB, filter/pencarian, penolakan kelas/tahun/NIS yang tidak
+sah dan pemrosesan ulang, tanpa memutasi input. Chrome headless memeriksa
+daftar kosong, pilihan otomatis, konfirmasi/batal, satu hasil alumni, detail
+baca, edit biodata tetap menjaga alumni dan status/kelas terkunci. Akses Admin/
+Superuser berhasil; Wali/Guru/Siswa ditolak. Lebar 320/390/768/1024/1440 tidak
+menimbulkan page overflow atau galat runtime. Ini pengujian frontend lokal;
+transaksi server, login nyata dan penyimpanan permanen belum tersedia.
+
+## 26 Desember 2026 - Penyelarasan layout cetak SI-MATSAMA
+
+Inventaris fitur cetak menemukan Berkas Siswa/Arsip Tersimpan dan Kleper.
+Checklist mengikuti `utils/berkasSiswaActionHandler.js` dan `styles/print.css`
+SI-MATSAMA di WSL: kop bergaris, informasi kelas/wali/tanggal, tabel berkelompok,
+badge status serta dua area tanda tangan. Tidak menambah Print pada menu lain.
+Kleper memakai gaya laporan bersama, tetap A4 portrait, delapan kolom dan
+halaman per huruf dari Excel acuan; sumber SI-MATSAMA tidak memiliki Kleper.
+Utilitas `utils/printDocument.js` mengisolasi CSS di iframe, menunggu font,
+membersihkan dokumen setelah cetak, serta menulis data dengan textContent.
+CSS cetak global Berkas Siswa dihapus agar tidak mengganggu menu lain.
+Font Rubik lokal mengikuti font laporan yang diwarisi dari aplikasi sumber.
+Cakupan data tidak berubah: checklist halaman terlihat, Kleper seluruh filter.
+Panduan dan teknis diperbarui; tidak ada perubahan backend.
+
+Lint, build frontend dan build Docusaurus berhasil. Dokumen generator diperiksa di Chrome:
+nomor awal pagination, header bertingkat, tiga warna badge, dua tanda tangan,
+delapan kolom Kleper serta data menyerupai HTML tetap sebagai teks. PDF uji
+checklist satu halaman dan dua kelompok Kleper menjadi dua halaman portrait.
+Cleanup setelah afterprint dan penanganan kegagalan print diperiksa. Dialog
+interaktif OS dan printer fisik belum diuji; pemeriksaan generator tidak
+menggantikan pengujian klik seluruh alur menu.
+
+## 26 Desember 2026 - Penyederhanaan filter Kleper
+
+Pilihan urutan Nama A–Z/Z–A dihapus dari UI dan state. Model selalu mengurutkan
+A–Z; filter Huruf A–Z tetap tersedia. Ekspor/Print tetap seluruh hasil filter.
+
+## 26 Desember 2026 - Orientasi Print Kleper
+
+Print Kleper diubah menjadi A4 portrait pada CSS dokumen cetak iframe.
+Pengaturan halaman workbook Excel tidak diubah. Panduan/teknis diperbarui.
+
+## 26 Desember 2026 - Kleper dari Master Data Siswa
+
+Menu `/kleper` mengikuti layout kelompok huruf A–Z file Excel acuan, tanpa
+menyalin identitas file. Data diturunkan langsung dari student.id dan master;
+kelas/tahun masuk serta keluar menjadi kolom terpisah. Master Data Siswa
+menambah pilihan kelas keluar/tahun keluar dan kelas masuk dari master,
+termasuk template/impor/validasi/referensi tahun. Kleper hanya membaca data.
+Toolbar hanya Ekspor Excel dan Print, keduanya seluruh hasil filter/lintas
+halaman; tanpa filter seluruh siswa. Dropdown baris Detail mengikuti komponen
+bersama. Ekspor lembar per huruf, cetak terisolasi per huruf tanpa Aksi.
+Panduan/teknis ditambahkan; backend belum dibuat.
+Lint, build frontend dan build Docusaurus berhasil. Browser memeriksa 12 siswa master, toolbar hanya 2 aksi,
+ekspor seluruh hasil lintas halaman dan filter huruf, susunan Excel 8 kolom,
+judul/lembar per huruf, update master pada ID sama serta kelas/tahun keluar.
+NIS dengan nol awal tetap teks. Dokumen Print diperiksa sesuai filter tanpa
+Aksi dan tanpa menafsirkan nama sebagai HTML; dialog/printer fisik tidak diuji.
+Impor Data Siswa memakai header baru berhasil dan tampil di Kleper. Filter
+kelas/tahun, validasi hasil kosong dan lebar 320/390/768/1440 diperiksa tanpa
+page overflow/error runtime.
+
+## 26 Desember 2026 - Log Upload SKL dan log arsip bersama
+
+Route/sidebar Log Upload SKL aktif: tabel ringkasan, detail file, checkbox,
+filter kalender/alasan, pencarian nested, ekspor pilihan dan hapus batch/file
+dengan konfirmasi. Ada 12 fixture. Upload SKL satuan/batch menambah log hasil;
+duplikat batch diberi status Dilewati dan bukan sukses/gagal. Batch gagal tetap
+tidak menyimpan sebagian. Hapus log tidak mengubah arsip/PDF.
+Page/hook/model/CSS log Ijazah diekstrak ke komponen bersama; provider data
+SKL/Ijazah tetap terpisah. Formatter kalender/waktu WIB juga dipakai bersama.
+Tidak ada backend/worker yang diaktifkan. Panduan dan catatan teknis diperbarui.
+Lint, build frontend dan build Docusaurus berhasil. Browser memeriksa kedua halaman
+log: fixture/filter bulan/pencarian nested, detail, batal/hapus catatan file,
+ekspor Excel 12 kolom, upload SKL satuan/batch nyata, sebagian duplikat/semua
+dilewati, batch gagal, isolasi state saat navigasi dan hapus log tanpa menghapus
+arsip. Tabel saat filter kosong serta lebar 320/390/768/1440 diperiksa tanpa
+page overflow/error runtime. Backend belum dibuat/diuji.
+
+## 26 Desember 2026 - Aturan input file Edit Terpilih
+
+AGENTS.md menetapkan kelas ui-archive-edit-file sebagai kewajiban untuk input
+file native pada modal Edit Terpilih sekarang dan selanjutnya: padding 2px
+simetris, tinggi mengikuti isi, tanpa override per fitur. Panduan frontend
+mencatat pemakaian dan pengecualian input transparan pemilih kustom.
+Tidak ada perubahan perilaku atau CSS pada pekerjaan ini.
+
+## 26 Desember 2026 - Padding PDF Pengganti
+
+Isian file pada Edit Terpilih Ijazah dan SKL memakai kelas bersama
+ui-archive-edit-file dengan padding 2px simetris. Tinggi mengikuti isi;
+jarak tombol Choose File ke border menjadi lebih rapat. Upload satuan/batch
+tidak diubah.
+
+Lint dan build dokumentasi berhasil. Computed style browser pada kedua editor
+memastikan padding 2px simetris, tinggi field 34px dan tombol 28px tanpa terpotong.
+
+## 26 Desember 2026 - Arsip SKL
+
+Modul SKL dengan MVC/provider terpisah tersedia di `/arsip_skl`, mengikuti kolom
+dan aksi source SI-MATSAMA: upload satuan/batch Excel+ZIP, edit per baris/pilihan,
+Lihat/Download, ekspor Excel/ZIP, hapus baris ke trash serta hapus pilihan
+permanen. Ada 12 fixture dan PDF DUMMY, bukan surat resmi. Toolbar/filter,
+pagination dan dropdown memakai komponen bersama; ikon header/sidebar sama.
+Batch membatasi 50 PDF/ZIP dan 1 MB/PDF serta melewati NISN terdaftar.
+Identitas/validasi PDF, form field dan badge diekstrak agar SKL/ijazah DRY.
+Masih frontend Admin/Superuser; backend, log upload dan halaman Trash SKL belum
+dibuat. Panduan/batas penyimpanan serta rencana backend ditambahkan.
+Lint, build frontend dan build Docusaurus berhasil. Browser memeriksa fixture/ikon, validasi
+pilihan kosong, edit pilihan tanpa label/nama PDF berulang, Excel 7 kolom dan
+ZIP 10 PDF, upload satuan/unduh, penolakan 1 MB lebih satu byte, penolakan
+51 PDF/ZIP, batch valid dengan skip NISN duplikat, serta batch gagal tanpa
+penambahan sebagian. Hapus baris, batal/hapus permanen, tabel kosong dan lebar
+320/390/768/1440 diperiksa tanpa page overflow. Regresi edit Arsip Ijazah
+dengan field/validasi bersama berhasil tanpa error runtime. Backend belum diuji.
+
+## 26 Desember 2026 - Penyelarasan ikon navigasi dan header
+
+Ikon sidebar/header menu tersedia dipusatkan pada utils/menuIcons.js: dashboard,
+guru, siswa, penugasan, berkas beserta submenunya, Raport STS/Semester dan
+Arsip/Trash/Riwayat/Log Upload Ijazah. Mode trash kini memakai ikon trash;
+STS memakai ikon STS, bukan ikon Semester. Daftar Akun Admin memakai ikon
+sidebar kartu identitas. Header pengaturan mengikuti ikon dropdown navbar.
+Ukuran/tata letak/warna dan ikon outline akun dipertahankan.
+Lint, build frontend dan build Docusaurus berhasil. Browser membandingkan
+ikon header dengan sidebar secara persis pada 18 halaman tersedia, lalu
+memeriksa nama ikon 4 header pengaturan terhadap dropdown navbar. Semua cocok
+tanpa error runtime. Menu rencana yang belum memiliki halaman tidak diuji.
+
+## 26 Desember 2026 - Ikon Log Upload Ijazah
+
+Ikon header disamakan dengan sidebar memakai double-document-white.svg
+melalui komponen Icon bersama. Tidak mengubah ukuran atau susunan header.
+
+## 26 Desember 2026 - Lebar kolom Log Upload Ijazah
+
+Tanggal Upload, Uploader dan Aksi dibuat pas mengikuti isi, tetap satu baris.
+Minimum tabel 1500px dilepas agar tidak memaksa ruang kosong. Ukuran dan bobot
+teks tidak berubah.
+Pemeriksaan browser dengan CSS sumber terbaru pada 390/1440px memastikan
+ketiga kolom satu baris, lebar sekitar 164/104/46px, tanpa page overflow.
+
+## 26 Desember 2026 - Log Upload Ijazah
+
+Route/menu Log Upload Ijazah mengikuti source SI-MATSAMA: ringkasan batch,
+rincian file dalam modal, checkbox, filter kalender/alasan, pencarian nested,
+ekspor Excel pilihan, hapus log batch/file dengan konfirmasi. Seluruh aksi
+baris memakai dropdown bersama. Tabel/toolbar tetap tampil saat kosong.
+Ada 12 fixture dengan 4 status semantik; upload baru/batch pratinjau menambah
+log. Kegagalan batch tidak mengarang jumlah PDF dan tidak menyimpan sebagian.
+Hapus catatan tidak menghapus arsip/PDF. Dokumentasi menjelaskan perbedaan
+fixture Parsial dengan perilaku batch frontend serta rencana backend/retensi.
+RowActionMenu bersama kini menempatkan portal di atas overlay modal asal agar
+aksi file di Detail dapat diklik. Lint, build frontend dan build dokumentasi berhasil. Browser
+menguji fixture, filter bulan/pencarian file nested, batal/hapus catatan file,
+ekspor Excel 12 kolom dengan rincian, log sukses upload satuan/batch nyata,
+log batch gagal, hapus log tanpa menghapus arsip serta keadaan filter kosong.
+Lebar 320/390/768/1440 tidak menimbulkan page overflow/error runtime.
+Integrasi backend, worker dan penyimpanan server belum diuji/belum dibuat.
+
+## 26 Desember 2026 - Lebar kolom Riwayat Ijazah
+
+NISN, Tahun Lulus, Waktu Perubahan dan Aksi dibuat pas dengan isi memakai
+penanda field pada header/sel dan nowrap. Minimum tabel 2600px dilepas agar
+tidak memaksa ruang kosong. Typography dan fungsi tabel tetap.
+Lint berhasil. Browser pada 390/1440px memastikan NISN sekitar 82px,
+tahun 72px, waktu 147px dan aksi 48px; seluruhnya satu baris tanpa page overflow.
+
+## 26 Desember 2026 - Pemulihan style header bersama
+
+Override typography th dan kelas scope halaman Riwayat Ijazah dihapus agar
+header halaman/tabel memakai aturan bersama sepenuhnya. Hanya teks data
+`tbody td` yang memiliki ukuran khusus 10,5px/bobot 400.
+Browser membandingkan judul dan th dengan Arsip Ijazah: ukuran, ketebalan
+dan warnanya sama. Teks data Riwayat tetap 10,5px/400.
+
+## 26 Desember 2026 - Koreksi lingkup typography Riwayat Ijazah
+
+Pengecilan dibatasi hanya pada teks data di tbody: 10,5px/bobot 400. Judul,
+filter, pencarian, pagination, keterangan dan modal dikembalikan ke typography
+bersama semula. Header tetap 12px/bobot 600. Penyesuaian ukuran opsi portal
+FilterSelect yang ditambahkan pada pekerjaan typography juga dibatalkan.
+Computed style browser memastikan isi 10,5px/400, header 12px/600, judul
+desktop 20px/700, serta filter/pencarian/keterangan/pagination kembali 12px.
+
+## 26 Desember 2026 - Ketebalan header Riwayat Ijazah
+
+Ketebalan th Riwayat Ijazah dikembalikan ke 600 seperti header tabel bersama.
+Ukuran header tetap 12px; isi tabel tetap 10,5px dan bobot normal 400.
+
+## 26 Desember 2026 - Ukuran header Riwayat Ijazah
+
+Ukuran header tabel Riwayat Ijazah dikembalikan ke 12px seperti tampilan
+sebelum pengecilan. Bobot tetap normal 400; ukuran isi/filter tidak diubah.
+Nama Sebelum pada fixture juga hanya berisi nama, tanpa akhiran penjelasan
+"(ejaan lama)"; contoh perbedaan nama ditunjukkan melalui ejaan nama itu sendiri.
+
+## 26 Desember 2026 - Typography Riwayat Ijazah
+
+Teks Riwayat Ijazah diperkecil sedikit: isi tabel 10,5px, filter 11px dan
+judul responsif 15–18px; header tabel tetap 10px. Bobot header, isi, nilai perubahan,
+judul halaman/modal dan heading panel filter menjadi normal 400. Warna
+nilai lama/baru tetap. Style dibatasi pada Riwayat Ijazah. FilterSelect
+menyamakan ukuran opsi portal dengan ukuran teks pemicu.
+Lint frontend dan build dokumentasi berhasil. Pemeriksaan computed style di
+browser memastikan header/sel/nilai perubahan/judul berbobot 400, isi 10,5px,
+header 10px, judul desktop 18px, serta opsi filter ponsel 11px.
+
+## 26 Desember 2026 - Riwayat Ijazah
+
+Route/menu Riwayat Ijazah mengikuti source SI-MATSAMA: tabel 8 kelompok
+Sebelum/Sesudah, pengubah/waktu WIB, checkbox, ekspor pilihan dan hapus log.
+Filter kalender serta urutan waktu/NISN memakai kontrol bersama. Tabel dan
+toolbar selalu tampil saat kosong. Ada 12 fixture dummy; edit metadata Arsip
+Ijazah menambah snapshot dalam satu pembaruan state provider dengan arsip.
+PDF-only/edit tanpa perubahan tidak menggandakan riwayat. Hapus log tidak
+menghapus atau memulihkan arsip. Panduan dan rencana transaksi audit backend
+ditambahkan; semua data masih memori frontend.
+
+Lint, build frontend dan build Docusaurus berhasil. Browser menguji 12 fixture,
+filter bulan, validasi tanpa pilihan, ekspor Excel nyata 10 log/21 kolom,
+edit arsip menghasilkan Sebelum/Sesudah, hapus log tunggal/pilihan tanpa
+mengubah arsip, serta tabel kosong. Lebar 320/390/768/1440 tidak menimbulkan
+page overflow/error runtime. Pemeriksaan belum mencakup integrasi backend.
+
+## 26 Desember 2026 - Badge dan dropdown ijazah
+
+Badge Keterangan di Arsip Ijazah dan Trash Ijazah mengikuti helper model bersama:
+hijau untuk lengkap, merah untuk tanggungan, jingga untuk belum/kurang/menunggu,
+abu-abu untuk kosong/keterangan lain. Dropdown baris Trash Ijazah diperlebar
+menjadi 164px agar Hapus Permanen tidak turun menjadi dua baris.
+Lint frontend dan build Docusaurus berhasil. Browser memeriksa tiga warna
+berbeda pada kedua menu dan label Hapus Permanen satu baris di lebar
+320/390/768/1400px, tanpa error runtime.
+
+## 26 Desember 2026 - Isian PDF pengganti ijazah
+
+Nama PDF lama di bawah input PDF Pengganti pada Edit Ijazah Terpilih dihapus.
+Input tetap menampilkan nama file baru melalui kontrol native ketika dipilih.
+PDF lama tetap tersimpan bila tidak ada pengganti; handler file tidak diubah.
+
+## 26 Desember 2026 - Label editor ijazah
+
+Label visual berulang pada setiap sel Edit Ijazah Terpilih dihapus dari JSX,
+bukan disembunyikan memakai font-size. Nama kolom cukup di header tabel;
+aria-label kontrol tetap menyebut nama field dan nomor baris. Label pada form
+Upload Ijazah tetap ditampilkan.
+Lint frontend berhasil. Browser memeriksa 10 baris edit tanpa label berulang,
+kontrol tetap bernama untuk aksesibilitas, dan 10 label upload satuan tetap ada.
+
+## 26 Desember 2026 - Trash Ijazah dan fixture arsip
+
+Menu Sampah Ijazah menjadi Trash Ijazah pada sidebar, header, pencarian dan
+panduan. Route `/trash_ijazah` memakai view/controller/provider diplomas yang
+sama: tabel/filter/footer tetap tampil saat kosong, dropdown Lihat/Pulihkan/
+Hapus Permanen, toolbar pulihkan/hapus permanen dan konfirmasi. Konflik nomor
+diperiksa sebelum memulihkan seluruh pilihan. Tersedia 12 arsip dan 6 trash
+dummy dengan PDF lokal bertanda DUMMY, bukan dokumen resmi. Hapus dari arsip
+menambah tanggal dihapus; pulihkan mengembalikan metadata dan PDF yang sama.
+Masih state frontend; belum ada backend, worker, log atau penyimpanan cloud.
+
+Lint frontend, build frontend dan build Docusaurus berhasil. Browser menguji
+validasi pilihan kosong, pulihkan satu data, unduh PDF dummy setelah pulih,
+hapus lunak kembali ke trash, batal lalu hapus permanen seluruh pilihan dan
+tabel/toolbar saat kosong. Navigasi sidebar mempertahankan data antarmenu.
+Lebar 320/390/768/1400 diperiksa tanpa page overflow/error runtime. Ini belum
+pengujian backend atau penghapusan file fisik.
+
+## 26 Desember 2026 - Perataan tombol pemilih file
+
+Skin input file modal bersama memakai padding vertikal seimbang dan line-height
+eksplisit. Editor tidak lagi memaksa tinggi input file mengikuti input teks;
+tombol Choose File tetap berada di dalam border tanpa terpotong di bawah.
+Perubahan berlaku pada modal upload Ijazah dan pemakai skin bersama lainnya.
+Pemeriksaan browser pada modal Upload Ijazah memastikan tinggi 38px, padding
+4px pada setiap sisi dan tombol file tidak terpotong. Pemilihan/upload file
+tidak diubah; pemeriksaan ini berfokus pada tampilan.
+
+## 26 Desember 2026 - Penataan filter otomatis bersama
+
+Aturan panel filter dipusatkan pada DataToolbar/master-data.css. Semua kontrol
+dipasangkan dua kolom; jumlah ganjil membuat kontrol terakhir selebar panel.
+Tombol reset tidak ikut hitungan. Tahun tidak lagi memaksa baris penuh sehingga
+Arsip Ijazah menempatkan tahun/keterangan sejajar. Modifier pasangan per halaman
+Raport dihapus karena sudah otomatis. Tinggi isian teks disamakan dengan select
+pada panel ponsel. Dokumentasi responsivitas diperbarui.
+
+Lint frontend dan build Docusaurus berhasil. Pemeriksaan browser pada Arsip
+Ijazah, Raport STS, Berkas Siswa, Wali Kelas dan Master Jabatan di lebar 320,
+390 serta 540 piksel memastikan panel/halaman tidak melebar; tahun/keterangan
+Ijazah sejajar. Pemeriksaan ini mencakup tata letak frontend, bukan integrasi
+backend.
+
+## 26 Desember 2026 - Arsip Ijazah
+
+Modul diplomas menyediakan route Arsip Ijazah, tabel/filter/pagination kosong,
+pencarian navbar, checkbox, upload satuan/batch Excel + ZIP, template, edit per
+baris/pilihan, Lihat/Download, ekspor Excel/ZIP serta soft-trash dengan konfirmasi.
+Kolom/tindakan mengacu source SI-MATSAMA WSL, tema memakai komponen bersama.
+Seluruh batch divalidasi sebelum mutasi. State portal hanya memori; backend,
+cloud/job, OCR dan halaman Trash Ijazah belum dibuat. Panduan dan teknis ditambah.
+Lint, build frontend dan build Docusaurus berhasil. Browser menguji validasi
+pilihan kosong, upload PDF satuan, edit terpilih, unduh ZIP, hapus lunak serta
+lebar ponsel tanpa pelebaran/page error. Batch Excel + ZIP diuji dengan file
+contoh lokal. Ini belum verifikasi integrasi backend atau data asli.
+
+## 26 Desember 2026 - Label Hapus Log
+
+Label toolbar Log Upload Berkas disingkat menjadi Hapus Log pada tooltip dan
+kebab. Perilaku validasi penghapusan tetap. Panduan diperbarui.
+
+## 26 Desember 2026 - Label Hapus Permanen
+
+Label toolbar Sampah Berkas disingkat dari Hapus Permanen Terpilih menjadi
+Hapus Permanen, termasuk tooltip dan kebab. Aksi tetap memproses baris yang
+dicentang dan meminta konfirmasi. Panduan diperbarui.
+
+## 26 Desember 2026 - Label toolbar Berkas Siswa disingkat
+
+Label di toolbar, tooltip dan kebab menjadi Download ZIP, Cetak Tabel dan
+Hapus Semua Data. Cakupan aksi dan konfirmasi tetap; panduan diperbarui.
+
+## 26 Desember 2026 - Panel filter raport dipadatkan
+
+Filter STS/Semester pada layar sempit ditata tiga pasangan: jumlah/urutan,
+tingkat/bagian dan semester/tahun. Modifier data-filter-paired pada CSS bersama
+menempatkan tahun di sebelah semester; label Semester mencegah teks semua
+semester terpotong. Nilai/handler filter tetap sama. Dokumentasi diperbarui.
+Uji browser STS/Semester berhasil pada lebar 320/390/540px: semester dan tahun
+sejajar serta panel/halaman tidak melebar. Lint frontend dan build Docusaurus
+berhasil.
+
+## 26 Desember 2026 - Raport MID menjadi Raport STS
+
+Menu STS aktif di /raport_siswa/sts; alamat MID lama dialihkan. Tampilan dan
+workflow memakai view/controller/model Semester bersama dengan reportType,
+termasuk filter, tab edit, upload maksimal 50 PDF/1 MB, ekspor dan antrean.
+Batch/edit menyimpan jenis; antrean serta record key STS/Semester dipisahkan.
+Rencana satu PDF per siswa dari RADISTER dan pemeriksaan identitas/jenis STS
+dicatat tanpa mengaktifkan OCR atau backend. Panduan STS, teknis dan README
+diperbarui.
+Pemeriksaan perubahan STS: lint frontend, build frontend dan build Docusaurus
+berhasil. Browser menguji redirect MID, judul/modal STS, batch dan edit Genap,
+pemisahan antrean saat navigasi ke Semester lalu kembali, lebar ponsel dan
+page error. Semua skenario tersebut berhasil; isi PDF/OCR belum diperiksa.
+
 ## 25 Desember 2026 - Halaman catatan Pemantauan Berkas
 
 Menu Pemantauan Berkas sekarang membuka ringkasan rancangan yang ditata dalam

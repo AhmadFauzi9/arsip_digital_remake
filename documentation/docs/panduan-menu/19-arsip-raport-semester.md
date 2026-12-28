@@ -11,10 +11,14 @@ pratinjau frontend; file belum dikirim atau disimpan di server.
 
 ## Melihat daftar raport
 
+[Raport STS](20-arsip-raport-sts.md) menggunakan alur yang sama, dengan antrean
+dan identitas jenis dokumen terpisah. File STS dari RADISTER direncanakan satu
+PDF per siswa; tidak dicampurkan ke antrean Semester.
+
 1. Buka **Arsip Raport → Raport Semester**.
 2. Pilih jumlah baris, urutan, tingkat kelas, bagian, semester, atau tahun ajaran. Cari nama,
    NIS, atau NISN untuk menyaring tabel.
-   Pilih Tingkat dahulu untuk mengaktifkan Bagian. Tanpa bagian, seluruh bagian
+   Pilih Kelas dahulu untuk mengaktifkan Bagian. Tanpa bagian, seluruh bagian
    pada tingkat tersebut ditampilkan. Mengganti tingkat mengosongkan bagian.
    Pilihan urutan memakai label Nama A–Z/Z–A, NIS ↑/↓, Kelas ↑/↓ dan Tahun ↑/↓.
    Panah ↑ berarti urutan menaik, sedangkan ↓ berarti menurun. Kelas diurutkan berdasarkan
@@ -66,3 +70,14 @@ Backend direncanakan membaca OCR setiap PDF, mengekstrak identitas, lalu
 mencocokkan data siswa dan konteks tahun ajaran/semester. Hasil ambigu atau
 bertentangan harus dikonfirmasi manual sebelum disimpan ke arsip. Ini rencana,
 bukan fitur yang sudah berjalan. Lihat [catatan teknis modul](../frontend/19-modul-student-reports.md).
+
+## Pilihan awal periode
+
+Tahun dan semester awal mengikuti [Periode Akademik](09-master-tahun-ajaran.md).
+Filter dapat diubah manual. Antrean menyimpan pasangan saat PDF dimasukkan;
+pergantian periode tidak memindahkan antrean lama. Status tutup pengisian nilai
+tidak menghalangi pengelolaan arsip PDF ini. OCR/backend belum tersedia.
+
+Filter Kelas/Bagian memakai komponen bersama: Bagian aktif setelah Kelas
+dipilih, opsinya mengikuti kelas tersebut dan direset saat Kelas berubah.
+Perubahan berlaku pula di ponsel melalui panel filter yang sama.

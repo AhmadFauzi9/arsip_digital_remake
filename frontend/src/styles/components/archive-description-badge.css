@@ -1,0 +1,4 @@
+.ui-archive-description { display:inline-block; padding:6px 10px; border-radius:var(--radius-menu); background:#f0f3f5; color:#536779; font-size:10px; }
+.ui-archive-description[data-tone="complete"] { background:#e5f4ec; color:#087a50; }
+.ui-archive-description[data-tone="waiting"] { background:#fff3e6; color:#995d00; }
+.ui-archive-description[data-tone="danger"] { background:#feeef1; color:#b82e48; }

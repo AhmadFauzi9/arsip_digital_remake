@@ -28,7 +28,9 @@ export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-ve
     const rect = trigger.current.getBoundingClientRect();
     const width = Math.min(menuWidth, window.innerWidth - 24);
     const height = Math.min(items.length * 34 + 12, window.innerHeight - 24);
-    setPosition({ width, left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: Math.max(12, rect.bottom + height + 8 > window.innerHeight ? rect.top - height - 6 : rect.bottom + 6) });
+    const overlay = trigger.current.closest(".ui-form-dialog-overlay");
+    const zIndex = overlay ? Math.max(9000, (parseInt(getComputedStyle(overlay).zIndex, 10) || 10000) + 1) : 9000;
+    setPosition({ width, zIndex, left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: Math.max(12, rect.bottom + height + 8 > window.innerHeight ? rect.top - height - 6 : rect.bottom + 6) });
   }
 
   return <>
@@ -42,7 +44,7 @@ export default function RowActionMenu({ label, items, triggerIcon = "ellipsis-ve
         buttons[event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length]?.focus();
       }
     }}>
-      {items.map(item => <button key={item.label} role="menuitem" type="button" className={item.danger ? "is-danger" : ""} disabled={item.disabled} onClick={() => { setPosition(null); trigger.current?.focus(); item.onSelect(); }}><Icon name={item.icon} source={iconSource} /><span>{item.label}</span></button>)}
+      {items.map(item => <button key={item.label} role="menuitem" type="button" className={item.danger ? "is-danger" : ""} disabled={item.disabled} onClick={() => { setPosition(null); trigger.current?.focus(); item.onSelect(); }}><Icon name={item.icon} source={item.iconSource || iconSource} /><span>{item.label}</span></button>)}
     </div>, document.body)}
   </>;
 }

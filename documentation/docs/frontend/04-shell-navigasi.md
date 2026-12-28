@@ -5,6 +5,15 @@ sidebar_position: 4
 
 ## Alur layout
 
+Ikon menu yang muncul di sidebar dan header halaman memakai `utils/menuIcons.js`
+bersama, lalu dirender melalui Icon/resolver yang sama. Model navigation tidak
+menyimpan salinan path ikon tersebut. Dashboard, guru, siswa, penugasan, berkas,
+raport dan ijazah memakai konstanta ini; mode arsip/trash memilih ikon sesuai
+item sidebar, bukan ikon induk. Tidak ada perubahan ukuran, warna atau jarak.
+Konsep ikon pengaturan tetap sekolah/kalender/kartu identitas/gear. Dropdown
+Pengaturan dan Akun memakai varian OutlineIcon bersama; ikon header/sidebar
+tetap memakai sumber ikon menunya. Menu yang masih rencana tidak memperoleh halaman baru.
+
 Halaman Berkas Siswa mendaftarkan pencarian kontekstual melalui
 `controllers/usePageSearch.js`. ShellProvider menyimpan konfigurasi field;
 useNavbarSearch dan NavbarSearch memakai konfigurasi yang sama pada input desktop
@@ -41,7 +50,7 @@ dengan menu biasa. Warna latar/ikon tetap menjadi penanda menu aktif.
 Menu aktif pada flyout sidebar mengecil juga mengikuti ketebalan teks biasa.
 
 Sidebar memiliki judul kelompok seperti pola RADISTER: **MASTER DATA**
-(Data Guru, Data Siswa), **ARSIP AKADEMIK** (Berkas Siswa, Arsip Raport,
+(Data Guru, Penugasan Guru, Data Siswa), **ARSIP AKADEMIK** (Berkas Siswa, Arsip Raport,
 Ijazah, SKL, Buku Induk Siswa), dan **ADMINISTRASI** (Surat Menyurat).
 Dashboard berada di atas kelompok. Judul berhuruf kapital disertai garis
 horizontal, dan menjadi pemisah garis saat sidebar mengecil.
@@ -49,6 +58,10 @@ horizontal, dan menjadi pemisah garis saat sidebar mengecil.
 Susunan kelompok berasal dari `sections` pada `models/navigation.js`, memakai
 referensi parent/submenu yang sama dengan flyout. Pengelompokan tidak menambah
 route, izin atau implementasi fitur; menu nonaktif tetap nonaktif.
+
+Grup Data Siswa berisi Data Siswa (`/master_siswa`) dan Alumni
+(`/master_siswa/alumni`) khusus Admin/Superuser. Rute Alumni ikut daftar navigasi
+yang sudah tersedia dan pencarian navbar; header/sidebar memakai ikon bersama.
 
 `app/(dashboard)/layout.jsx` memanggil `DashboardShell` melalui API publik modul
 `@/modules/shell`. Shell memasang provider, sidebar dan navbar sekali, lalu
@@ -63,7 +76,7 @@ dapat memakai navigasi yang sama tanpa menyalin komponen layout.
 | `controllers/useSidebarController.js` | Submenu, tooltip, flyout, klik luar, Escape dan respons ponsel |
 | `controllers/useNavbarController.js` | Dropdown navbar, klik luar, Escape dan handler aksi pratinjau |
 | `views/Sidebar.jsx` | Markup sidebar sumber dengan logo lengkap/ikon |
-| `views/TopNavbar.jsx` | Markup navbar sumber, akun dan pengaturan |
+| `views/TopNavbar.jsx` | Markup navbar sumber, indikator periode aktif, pencarian, akun dan pengaturan |
 | `views/DashboardShell.jsx` | Komposisi shell dan children halaman |
 
 ## Ukuran dan aset
@@ -108,10 +121,10 @@ yang belum tersedia. Profil Saya, Aktivitas Akun dan Keamanan Akun kini memakai
 route nyata di modul account. Data Guru membuka `/guru/data` melalui modul
 teachers dan tersedia pada pencarian navbar. Wali Kelas membuka `/wali-kelas`
 pada modul teachers; `/guru/wali-kelas` mengarah ke sana. Master Jabatan tersedia di `/guru/master-jabatan`; lihat [modul Master Jabatan](12-modul-coordinators.md).
-Riwayat Penugasan berada di `/guru/riwayat-penugasan`, pada submenu Data Guru
+Riwayat Penugasan berada di `/guru/riwayat-penugasan`, pada submenu Penugasan Guru
 dan pencarian navbar. Halaman hanya membaca penugasan lintas tahun, terpisah
 dari Detail Guru yang menampilkan tahun aktif.
-Master Kelas dan Master Tahun Ajaran membuka route nyata
+Master Kelas dan Periode Akademik membuka route nyata
 `/settings/master/kelas` dan `/settings/master/tahun`, serta tersedia di pencarian.
 Halaman Hak Akses Pengguna tersedia di `/settings/access`, menggantikan
 label Pengaturan pada tautan menu. Route `/settings` mengarah ke halaman baru.
@@ -198,3 +211,78 @@ Background shell dashboard memakai `background-attachment: fixed` pada
 `.dashboard-compact .dashboard-content` di `layout/wrapper.css`. Gambar
 mengikuti viewport sehingga tidak bergerak saat konten halaman digulir.
 Aturan dipakai semua menu dashboard tanpa mengubah background halaman login.
+
+## Guru Mapel
+
+Sidebar Penugasan Guru, pencarian navbar dan daftar rute memuat /guru/mapel untuk Admin/Superuser. Provider juga memeriksa peran sebelum mutasi. Katalog hak akses memiliki read/manage/import/export Guru Mapel sebagai rancangan; pembatas halaman saat ini tetap role Admin/Superuser, belum penegakan izin granular/backend.
+
+## Pemisahan Data Guru dan Penugasan Guru
+
+Dua induk setingkat berada pada bagian Master Data:
+
+| Induk | Submenu |
+| --- | --- |
+| Data Guru | Daftar Guru, Guru Nonaktif |
+| Penugasan Guru | Guru Mapel, Wali Kelas, Master Jabatan, Riwayat Penugasan |
+
+utils/teacherNavigation.js menjadi satu sumber TEACHER_NAVIGATION untuk label,
+rute, ikon, kata kunci dan alias. Model navigation menyaring item sesuai peran
+dan menghitung active; kedua grup tidak dimasukkan lagi ke Arsip Akademik.
+useSidebarController tetap memakai grup yang memuat item aktif untuk membuka
+induk otomatis; panjang submenu mengikuti jumlah item, termasuk mode flyout
+dan drawer ponsel. Pencarian navbar menurunkan enam entri dari konfigurasi sama.
+Kata kunci Data Guru tetap menemukan Daftar Guru; Penugasan Guru menemukan
+keempat halaman penugasan, bukan route induk kosong yang baru.
+
+teacherBreadcrumbItems menghasilkan Beranda → nama induk → halaman. Induk
+pengelompokan ditampilkan sebagai teks tanpa tautan karena tidak memiliki
+halaman tersendiri. Enam view memakai helper tersebut; halaman /guru/data
+berjudul Daftar Guru. URL, alias lama, provider, data dan pembatas peran tidak
+diubah. Data Guru tetap nama kelompok/konsep pada panduan dan dialog fitur.
+
+## Ikon Data Guru dan Penugasan Guru
+
+| Menu | Ikon Font Awesome lokal |
+| --- | --- |
+| Data Guru (induk) | users |
+| Daftar Guru | address-card |
+| Guru Nonaktif | user-lock |
+| Penugasan Guru (induk) | clipboard-check |
+| Guru Mapel | chalkboard-user |
+| Wali Kelas | graduation-cap |
+| Master Jabatan | sitemap |
+| Riwayat Penugasan | clock-rotate-left |
+
+Kedelapan bentuk berbeda dan memakai Font Awesome Solid lokal, tanpa CDN.
+MENU_ICONS menyimpan props name/source bagi ikon baru; path SVG lama tetap
+didukung melalui menuIconProps pada renderer sidebar/flyout. TEACHER_NAVIGATION
+memilih ikon setiap menu; teacherPageIconProps mengambil objek yang sama untuk
+header keenam halaman. Mengganti ikon cukup di konfigurasi, bukan terpisah pada
+view. fontAwesome.mjs menambah pemetaan users/clipboard-check/user-lock ke font
+6.4.0 lokal yang sudah ada. Ukuran/warna header dan sidebar mengikuti CSS semula.
+
+## Mata Pelajaran
+
+Pengaturan navbar dan pencarian halaman menuju /settings/master/mapel, khusus Admin/Superuser. Ikon book-open berasal dari MENU_ICONS.subjectMaster dan sama dengan header. Tidak menambah induk sidebar atau mengubah kelompok Data Guru/Penugasan Guru.
+
+## Penilaian dan kesiapan route
+
+Setor Nilai (/setor-nilai) muncul untuk Admin/Superuser/Guru/Wali dan memakai
+ikon MENU_ICONS.gradeSubmission pada sidebar/header. Pencarian menolak hasil
+Setor Nilai untuk siswa. Sidebar kini mengikuti href dan disabled dari model menu;
+daftar allowlist kedua di handleNavigation dihapus karena menahan menu baru
+yang halamannya sudah tersedia. Item yang belum dibuat tetap disabled tanpa
+href. Verifikasi konsistensi dengan node frontend/scripts/verify-navigation.mjs.
+
+## Ukuran dan ikon dropdown navbar
+
+Dropdown Pengaturan mengikuti ukuran item Akun melalui .top-navbar-dropdown-link:
+min-height 32px, padding 7px 10px, gap 8px dan teks 12px. Ikon kedua dropdown
+16×16px dan tidak menyusut. Aturan tidak disalin ke selector dropdown khusus akun.
+Tinggi total popover mengikuti jumlah item; blok identitas pada Akun dipertahankan.
+Lebar dan tujuan tautan, badge aktif, hover, pemisah serta warna Logout tetap.
+
+Semua ikon item pada kedua dropdown memakai OutlineIcon: gear, sekolah, kalender,
+buku, kartu identitas, tambah pengguna serta ikon akun/logout yang sudah ada.
+Register juga memakai outline bila kelak ditampilkan. Varian baru ditambahkan
+pada komponen SVG bersama tanpa mengganti ikon header/sidebar atau toolbar aplikasi.

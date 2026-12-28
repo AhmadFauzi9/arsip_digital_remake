@@ -1,0 +1,28 @@
+.subjects-caption { margin:0 0 14px; color:#075443; font-size:12px; font-weight:500; }
+.subjects-scroll { max-height:560px; overflow:auto; }
+.subjects-table { min-width:820px; table-layout:fixed; }
+.subjects-table thead { position:sticky; top:0; z-index:1; }
+.subjects-table th:first-child { width:44px; }
+.subjects-table th:nth-child(2) { width:90px; }
+.subjects-table th:nth-child(3) { width:110px; }
+.subjects-table th:nth-child(5) { width:70px; }
+.subjects-table th:nth-child(6) { width:110px; }
+.subjects-table th:last-child { width:150px; }
+.subjects-table td { overflow-wrap:anywhere; }
+.subjects-table :is(th,td):nth-child(5) { text-align:center; }
+.subjects-table .subjects-empty { height:100px; text-align:center; }
+.subjects-active-check { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; text-indent:0; }
+.subjects-row-actions { display:flex; align-items:center; justify-content:center; gap:5px; }
+.subjects-row-actions button { display:grid; place-items:center; width:28px; height:28px; padding:0; border:0; border-radius:var(--radius-menu); background:transparent; color:#087449; }
+.subjects-row-actions button:enabled:hover { background:#e3f0e8; color:#075443; }
+.subjects-row-actions .edit { color:#2563eb; }
+.subjects-row-actions .edit:enabled:hover { background:#e8f1ff; color:#2563eb; }
+.subjects-row-actions .delete { color:#d83b50; }
+.subjects-row-actions .delete:enabled:hover { background:#fff1f2; color:#d83b50; }
+.subjects-row-actions button:disabled { background:transparent; color:#94a3b8; }
+.subjects-row-actions button:focus-visible { outline:2px solid #0b8b57; outline-offset:2px; }
+
+/* Label checkbox tidak mengikuti grid label isian teks di modal. */
+.subjects-editor { display:grid; gap:14px; }
+.data-editor label.subjects-active-check { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:7px; }
+.subjects-editor .subjects-active-check > input[type="checkbox"] { flex:0 0 13px; width:13px; height:13px; margin:0; padding:0; accent-color:#0b8b57; }

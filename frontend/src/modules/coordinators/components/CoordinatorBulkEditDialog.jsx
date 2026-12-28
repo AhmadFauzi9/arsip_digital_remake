@@ -3,6 +3,7 @@ import FormDialog from "@/components/ui/FormDialog";
 import Icon from "@/components/ui/Icon";
 import InfoHint from "@/components/ui/InfoHint";
 import MultiSelectInput from "@/components/ui/MultiSelectInput";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
 export default function CoordinatorBulkEditDialog({ state }) {
   const formId = useId();
@@ -18,7 +19,7 @@ export default function CoordinatorBulkEditDialog({ state }) {
           <tbody>{state.bulkDrafts.map((draft, index) => {
             const role = state.rows.find(row => row.id === draft.roleId);
             return <tr key={draft.roleId}><td>{index + 1}</td><th scope="row">{role?.jabatan}</th><td>
-              <MultiSelectInput label={`Tambah guru untuk ${role?.jabatan}`} placeholder="Tambah guru..." values={draft.teacherIds} options={state.teachers.map(teacher => ({ value: teacher.id, label: teacher.nama + (!teacher.active ? " — Nonaktif" : ""), disabled: !teacher.active }))} onChange={teacherIds => state.changeBulkTeachers(draft.roleId, teacherIds)} removeLabel={name => `Lepas ${name} dari ${role?.jabatan}`} />
+              <MultiSelectInput label={`Tambah guru untuk ${role?.jabatan}`} placeholder="Tambah guru..." values={draft.teacherIds} options={state.teachers.map(teacher => ({ value: teacher.id, label: teacher.nama + (teacherAssignmentUnavailableReason(teacher) ? " — Tidak tersedia" : ""), disabled: Boolean(teacherAssignmentUnavailableReason(teacher)) }))} onChange={teacherIds => state.changeBulkTeachers(draft.roleId, teacherIds)} removeLabel={name => `Lepas ${name} dari ${role?.jabatan}`} />
             </td></tr>;
           })}</tbody>
         </table>

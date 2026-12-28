@@ -43,6 +43,4 @@
 .student-file-tutorial-nav button.student-file-tutorial-dot { width:10px; min-width:10px; height:10px; padding:0; border-radius:50%; }
 .ui-form-dialog.student-file-tutorial.is-zoom { width:calc(100vw - 32px); }
 .student-file-tutorial.is-zoom .student-file-tutorial-image { width:max-content; cursor:zoom-out; }
-.student-files-print { display:none; }
-@media print { body > :not(.student-files-print) { display:none!important; } .student-files-print { display:block!important; color:#111; font:11px/1.4 Arial,sans-serif; } .student-files-print h1 { text-align:center; font-size:16px; } .student-files-print > p { text-align:center; } .student-files-print table { width:100%; border-collapse:collapse; } .student-files-print th,.student-files-print td { border:1px solid #333; padding:5px; } .student-files-signatures { display:flex; justify-content:space-between; padding-inline:25px; } .student-files-signatures p { text-align:center; white-space:pre-line; } }
 @media(max-width:480px) { .student-file-modes { padding:10px; } .student-file-modes > div { gap:8px; } }

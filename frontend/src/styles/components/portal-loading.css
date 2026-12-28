@@ -1,0 +1,63 @@
+.ui-portal-loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top, #f7fbf9 0%, #edf5f0 55%, #e5f0ea 100%);
+}
+
+.ui-portal-loading-card {
+  width: min(100%, 380px);
+  padding: 32px 28px;
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  border: 1px solid #dfece5;
+  box-shadow: 0 18px 44px rgba(7, 84, 67, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.ui-portal-loading-brand {
+  height: 30px;
+  width: auto;
+  margin-bottom: 4px;
+}
+
+.ui-portal-loading-spinner {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 3px solid #d4e9df;
+  border-top-color: #0b8b57;
+  animation: ui-portal-spin 0.85s linear infinite;
+}
+
+.ui-portal-loading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ui-portal-loading-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #183040;
+}
+
+.ui-portal-loading-text span {
+  font-size: 12px;
+  color: #5b7469;
+  line-height: 1.45;
+}
+
+@keyframes ui-portal-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-portal-loading-spinner { animation: none; border-top-color: #0b8b57; border-right-color: #0b8b57; }
+}

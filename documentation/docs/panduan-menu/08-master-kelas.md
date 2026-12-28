@@ -16,7 +16,7 @@ berlaku lintas tahun; data awal berisi VII A/B, VIII A/B dan IX A/B.
 
 Klik **Tambah Kelas** di kanan header (ikon plus pada ponsel) untuk membuka
 modal. Isian memiliki background abu-abu muda dan garis abu-abu yang sama
-dengan form Master Tahun Ajaran.
+dengan form Periode Akademik.
 
 1. Pada modal tambah, pilih **Tingkat**, misalnya `7`.
 2. Pilih **Bagian**, misalnya `C`. Pratinjau menampilkan `VII C`.
@@ -38,18 +38,22 @@ pencarian.
   diterapkan setelah tombol Hapus ditekan.
 
 Tabel mengikuti sumber tanpa pagination; isi panjang digulir di dalam panel.
-Kelas yang dipakai penugasan tidak dapat dihapus atau diganti nama/tingkatnya.
-Perlindungan tersebut tetap berlaku meskipun jumlah penugasan tidak ditampilkan
-pada layout baru. Ubah penugasan terlebih dahulu jika perlu mengganti identitas.
+Kelas dengan penugasan wali aktif tidak dapat dihapus atau diganti nama/tingkat.
+Kelas yang dirujuk tugas/riwayat Guru Mapel juga tidak dapat dihapus. Hubungan
+mapel memakai ID kelas; perubahan nama tidak diblokir oleh referensi mapel saja.
+Riwayat wali yang sudah diakhiri masih menyimpan label lama, tetapi saat ini
+bukan pelindung penghapusan kelas tersendiri. Jangan menganggap proteksi ini
+sudah mencakup seluruh referensi siswa/arsip di server.
 
 ## Batas pratinjau
 
 Belum ada database, impor kelas, data legacy, kenaikan kelas atau pemindahan
 siswa. Tombol impor dan daftar perbaikan legacy dari sumber tidak ditampilkan
 karena fitur tersebut belum dibuat. Penugasan dikelola di
-[Wali Kelas](11-wali-kelas.md); toolbar Data Guru tetap menjadi pintasan.
+[Wali Kelas](11-wali-kelas.md) dan [Guru Mapel](30-guru-mapel.md).
+Toolbar Data Guru tidak memiliki tombol penugasan wali kelas.
 
 Navigasi internal mempertahankan data; reload, logout atau menutup tab
 mengembalikan contoh awal. Sukses/info memakai toast dan validasi/error memakai
-modal. Lihat [Master Tahun Ajaran](09-master-tahun-ajaran.md) dan
+modal. Lihat [Periode Akademik](09-master-tahun-ajaran.md) dan
 [Data Guru](07-data-guru.md).

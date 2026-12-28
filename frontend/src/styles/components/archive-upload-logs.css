@@ -1,0 +1,6 @@
+.archive-upload-table { width:100%; }
+.archive-upload-table td { overflow-wrap:anywhere; }
+.archive-upload-table .archive-upload-id { max-width:180px; }
+.archive-upload-table :is(th,td):is(:nth-child(2),:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(11),:nth-child(12),:last-child) { width:1%; white-space:nowrap; }
+.archive-upload-date { white-space:nowrap; }
+.archive-upload-detail { min-width:750px; }

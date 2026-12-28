@@ -1,3 +1,4 @@
+import { STUDENT_ATTENDANCE_FIELD } from "./studentAttendance";
 import { getJakartaDate } from "@/utils/identity";
 
 const field = (key, label, extra = {}) => ({ key, label, ...extra });
@@ -30,7 +31,7 @@ export const STUDENT_SECTIONS = [
   { id: "wali", label: "Wali Siswa", fields: [...parentFields("wali", "Wali"), field("hubungan_wali", "Hubungan dengan Siswa"), field("alamat_wali", "Alamat Wali", { textarea: true })] },
   { id: "masuk", label: "Penerimaan", fields: [
     field("tahun_masuk", "Tahun Ajaran Masuk", { source: "years", required: true }),
-    field("classId", "Kelas Saat Ini", { source: "classes", requiredWhen: "active" }), field("kelas_diterima", "Diterima di Kelas"),
+    field("classId", "Kelas Saat Ini", { source: "classes", requiredWhen: "active" }), STUDENT_ATTENDANCE_FIELD, field("kelas_diterima", "Diterima di Kelas", { source: "classNames" }),
     field("tanggal_masuk", "Tanggal Masuk", { type: "date" }), field("asal_sekolah", "Asal Sekolah"),
     field("alamat_sekolah", "Alamat Sekolah Asal", { textarea: true }), field("nis_asal", "Nomor Induk Sekolah Asal"),
     field("tanggal_pindah", "Tanggal Pindah dari Sekolah Asal", { type: "date" }), field("nomor_ijazah", "Nomor Ijazah Sebelumnya"),
@@ -43,6 +44,7 @@ export const STUDENT_SECTIONS = [
   ] },
   { id: "keluar", label: "Status & Keluar", fields: [
     field("status", "Status Siswa", { options: STUDENT_STATUSES, required: true }), field("tanggal_keluar", "Tanggal Meninggalkan Madrasah", { type: "date", requiredWhen: "left" }),
+    field("kelas_keluar_id", "Kelas Keluar", { source: "classes" }), field("tahun_keluar", "Tahun Ajaran Keluar", { source: "years" }),
     field("alasan_keluar", "Alasan Meninggalkan Madrasah", { textarea: true, requiredWhen: "left" }), field("tujuan_keluar", "Sekolah / Tujuan Pindah"),
     field("nomor_ijazah_lulus", "Nomor Ijazah Kelulusan"), field("tanggal_lulus", "Tanggal Kelulusan", { type: "date" }),
   ] },
@@ -95,7 +97,10 @@ export function validateStudent(draft, rows, { classes, years, fieldRules }) {
   }
   if (draft.nis && !/^\d{1,20}$/.test(draft.nis)) return fail("nis", "NIS harus berupa angka, maksimal 20 digit.");
   for (const key of ["nis", "nisn", "nik"]) if (draft[key] && rows.some(row => row.id !== draft.id && row[key] === draft[key])) return fail(key, `${STUDENT_FIELDS.find(item => item.key === key).label} sudah digunakan siswa lain.`);
-  if (draft.tahun_masuk && !years.some(year => year.name === draft.tahun_masuk)) return fail("tahun_masuk", "Tahun masuk tidak tersedia di Master Tahun Ajaran.");
+  if (draft.tahun_masuk && !years.some(year => year.name === draft.tahun_masuk)) return fail("tahun_masuk", "Tahun masuk tidak tersedia di Periode Akademik.");
+  if (draft.tahun_keluar && !years.some(year => year.name === draft.tahun_keluar)) return fail("tahun_keluar", "Tahun keluar tidak tersedia di Periode Akademik.");
+  if (draft.kelas_diterima && !classes.some(row => row.name === draft.kelas_diterima)) return fail("kelas_diterima", "Kelas masuk tidak tersedia di Master Kelas.");
+  if (draft.kelas_keluar_id && !classes.some(row => row.id === draft.kelas_keluar_id)) return fail("kelas_keluar_id", "Kelas keluar tidak tersedia di Master Kelas.");
   if (draft.classId && !classes.some(row => row.id === draft.classId)) return fail("classId", "Kelas tidak tersedia di Master Kelas.");
   if (draft.tanggal_lahir > getJakartaDate()) return fail("tanggal_lahir", "Tanggal lahir tidak boleh di masa depan.");
   for (const key of ["tanggal_masuk", "tanggal_pindah", "tanggal_keluar", "tanggal_lulus"]) if (draft[key] && draft[key] < draft.tanggal_lahir) return fail(key, "Tanggal administrasi tidak boleh mendahului tanggal lahir.");
@@ -104,12 +109,18 @@ export function validateStudent(draft, rows, { classes, years, fieldRules }) {
   return null;
 }
 export function createStudentExamples() {
-  return ["Aditya Pratama", "Zahra Amalia", "Rafi Ramadhan", "Nabila Putri", "Fajar Maulana", "Alya Safitri", "Dimas Saputra", "Nadia Lestari", "Rizky Akbar", "Salma Azzahra", "Bagas Firmansyah", "Hana Khairunnisa"].map((nama, index) => ({
-    ...emptyStudent("2026/2027"), id: `siswa-contoh-${index + 1}`, nama, nis: `2600${String(index + 1).padStart(2, "0")}`, nisn: `90000000${String(index + 1).padStart(2, "0")}`,
+  const rows = ["Aditya Pratama", "Zahra Amalia", "Rafi Ramadhan", "Nabila Putri", "Fajar Maulana", "Alya Safitri", "Dimas Saputra", "Nadia Lestari", "Rizky Akbar", "Salma Azzahra", "Bagas Firmansyah", "Hana Khairunnisa"].map((nama, index) => ({
+    ...emptyStudent("2026/2027"), id: `siswa-contoh-${index + 1}`, no_absen: String(Math.floor(index / 6) + 1), nama, nis: `2600${String(index + 1).padStart(2, "0")}`, nisn: `90000000${String(index + 1).padStart(2, "0")}`,
     jenis_kelamin: index % 2 ? "Perempuan" : "Laki-laki", tempat_lahir: "Kota Contoh", tanggal_lahir: "2013-05-12", classId: `class-${index % 6 + 1}`,
     alamat: "Jalan Pendidikan, Desa Contoh", desa: "Desa Contoh", kabupaten: "Kabupaten Contoh", anak_ke: "1", jumlah_saudara: "2", tinggal: "Orang tua",
     ayah_nama: `Ayah Contoh ${index + 1}`, ibu_nama: `Ibu Contoh ${index + 1}`, ayah_pekerjaan: "Wiraswasta", ibu_pekerjaan: "Wiraswasta",
     ayah_pendidikan: "SMA/SMK/MA", ibu_pendidikan: "SMA/SMK/MA", ayah_agama: "Islam", ibu_agama: "Islam", alamat_ortu: "Jalan Pendidikan, Desa Contoh",
     asal_sekolah: "MI Contoh", tanggal_masuk: "2026-07-13", kelas_diterima: "VII A", catatan: "Identitas fiktif untuk pratinjau Buku Induk.",
   }));
+  const additions = ["Ahmad Fikri", "Aisyah Humaira", "Bima Aryasatya", "Citra Maharani", "Daffa Alfarizi", "Dewi Anggraini", "Fahri Hakim", "Fatimah Zahra", "Gilang Permana", "Intan Permatasari", "Ilham Maulana", "Kirana Safira", "Lutfi Hidayat", "Mutiara Putri", "Naufal Farhan", "Nur Azizah", "Rangga Saputra", "Siti Khadijah", "Yoga Prasetyo", "Zaskia Rahma"].map((nama, index) => {
+    const number = index + 13;
+    return { ...rows[0], id: `siswa-contoh-${number}`, nama, no_absen: String(index + 3), nis: `2600${String(number).padStart(2, "0")}`, nisn: `90000000${String(number).padStart(2, "0")}`,
+      jenis_kelamin: index % 2 ? "Perempuan" : "Laki-laki", ayah_nama: `Ayah Contoh ${number}`, ibu_nama: `Ibu Contoh ${number}`, catatan: "DATA DUMMY — siswa fiktif untuk pratinjau Leger Nilai kelas VII A." };
+  });
+  return [...rows, ...additions];
 }

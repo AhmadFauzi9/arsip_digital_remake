@@ -50,10 +50,10 @@
  .data-filter-panel-heading button { display:grid; place-items:center; width:26px; height:26px; padding:0; border:0; border-radius:var(--radius-menu); background:#dfede5; color:#075443; cursor:pointer; }
  .data-filter-panel-heading strong { font-size:var(--font-size-filter); font-weight:500; }
  .data-toolbar .data-filters > :is(select,.ui-filter-select-trigger) { width:100%; min-width:0; max-width:none; height:38px; border-color:#e0ebe5; background:#fff; }
- .data-toolbar .data-filters > :is(.data-filter-year,.data-filter-wide) { grid-column:1/-1; }
- .data-toolbar .data-filters > .data-filter-text { width:100%; min-width:0; background:#fff; border-color:#e0ebe5; }
+ .data-toolbar .data-filters > :is(.data-filter-year,.data-filter-wide,.data-filter-paired) { grid-column:auto; }
+ .data-toolbar .data-filters[data-filter-odd="true"] > :nth-last-child(1 of :not(.data-filter-panel-heading):not(.data-reset)) { grid-column:1/-1; }
+ .data-toolbar .data-filters > .data-filter-text { width:100%; min-width:0; height:38px; background:#fff; border-color:#e0ebe5; }
  .data-filters[data-open="true"][data-compact-pair="true"] { grid-template-columns:68px minmax(0,1fr); }
- .data-toolbar .data-filters[data-compact-pair="true"] > :is(.data-filter-year,.data-filter-wide) { grid-column:auto; }
  .data-filters[data-compact-pair="true"] .data-reset { grid-column:1/-1; }
  .data-filters .data-reset { justify-self:start; }
  .data-filters[data-open="true"][data-side="top"] { top:auto; bottom:calc(100% + 8px); }
@@ -61,7 +61,7 @@
 .data-reset { flex-shrink:0; padding:6px; border:0; background:transparent; color:#075443; font-size:11px!important; }
 .data-table-scroll { max-width:100%; overflow-x:auto; border-radius:var(--radius-menu); scrollbar-width:thin; }
 .data-table { width:100%; border-collapse:collapse; margin:0; text-align:left; font-size:11px; line-height:1.5; }
-.teacher-table { min-width:1050px; }
+.teacher-table { min-width:1140px; }
 .data-table :is(th,td) { padding:10px 8px; border:0; vertical-align:middle; }
 .data-table th { font-size:10px; font-weight:600; white-space:nowrap; }
 .data-table td { height:46px; color:#294252; }
@@ -78,6 +78,14 @@
 .teacher-password button:hover { background:#e0eee5; color:#075443; }
 .teacher-status { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:70px; padding:6px 9px; border:0; border-radius:var(--radius-menu); background:#f0f2f4; color:#64748b; font-size:10px!important; }
 .teacher-status.is-active { background:#e6f4ec; color:#087449; }
+.teacher-employment-badge[data-employment="Aktif"] { background:#e6f4ec; color:#087449; }
+.teacher-employment-badge[data-employment="Berhenti"] { background:#fff0e7; color:#9c4f26; }
+.teacher-employment-badge[data-employment="Pensiun"] { background:#f0ecf8; color:#715297; }
+.teacher-employment-context { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; color:#52675d; font-size:11px; }
+.teacher-employment-history { margin-top:16px; color:#52675d; font-size:11px; }
+.teacher-employment-history summary { cursor:pointer; margin-bottom:8px; }
+.teacher-employment-history table { min-width:560px; }
+.teacher-employment-history td { vertical-align:middle; white-space:pre-wrap; overflow-wrap:anywhere; }
 .teacher-status > span { width:5px; height:5px; border-radius:50%; background:currentColor; }
 .data-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:11px; color:#718393; }
 .data-pagination-summary { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-width:0; }
@@ -99,9 +107,15 @@
 .teacher-bulk-table th { position:sticky; top:0; z-index:1; }
 .teacher-bulk-table :is(th,td):first-child { min-width:42px; text-align:center; }
 .teacher-bulk-table td { padding:8px; min-width:180px; }
-.teacher-bulk-table td:nth-child(2) { min-width:230px; }
+.teacher-bulk-table td:nth-child(2) { min-width:110px; }
+.teacher-bulk-table td:nth-child(3) { min-width:230px; }
 .teacher-bulk-table tr.has-error td { background:#fff1f2; }
 .data-editor :is(input:not([type="checkbox"]),select) { width:100%; height:38px; padding:8px 10px; border:1px solid #dce7e1; border-radius:var(--radius-input); background:#fff; color:#183040; font:inherit; font-size:12px; }
+.data-editor input[type="file"] { height:auto; }
+.teacher-inactive-full { grid-column:1/-1; }
+.teacher-inactive-full dd { white-space:pre-wrap; overflow-wrap:anywhere; }
+.data-editor .teacher-inactive-full textarea { width:100%; min-height:86px; padding:10px; border:1px solid #dce7e1; border-radius:var(--radius-input); background:#fff; color:#183040; font:inherit; resize:vertical; }
+.data-editor input[type="file"].ui-archive-edit-file { height:auto; min-height:0; padding:2px; }
 .data-note { margin:14px 0 0; color:#718393; font-size:11px; line-height:1.6; }
 .teacher-initial-assignments { position:relative; margin-top:18px; border:1px solid #e1ece5; border-radius:var(--radius-inset); background:#f7faf8; }
 .teacher-initial-disclosure > summary { padding:12px 48px 12px 14px; color:#075443; font-size:12px; font-weight:500; cursor:pointer; }
@@ -133,4 +147,19 @@
 @media(max-width:639px) {
  .data-card { padding:14px; }.data-pagination { align-items:flex-start; }.data-pagination > span { flex-basis:100%; }.data-form-grid,.data-detail-grid { grid-template-columns:1fr; }.data-add { padding:8px 10px; }
  .teacher-import-tools { align-items:flex-start; flex-direction:column; }
+}
+
+/* Sel akun nonaktif tetap sejajar dengan dua kolom kredensial bersama. */
+.data-table td.teacher-account-inactive { text-align:center; }
+
+/* Latar status memenuhi gabungan Username/Password agar colspan terbaca jelas. */
+.teacher-account-inactive > .teacher-status { display:flex; width:100%; min-width:0; border:1px solid #efb8bf; background:#fde6e7; color:#9b283d; }
+
+/* Filter dengan aksi per baris saja tidak memesan tempat untuk toolbar kosong. */
+@container data-panel (min-width:601px) {
+ .data-toolbar[data-has-actions="false"] { grid-template-columns:max-content minmax(180px,1fr); }
+ .data-toolbar[data-has-actions="false"][data-search-wrap="true"] { grid-template-columns:minmax(0,1fr); }
+}
+@container data-panel (max-width:600px) {
+ .data-toolbar[data-has-actions="false"] { grid-template-columns:38px minmax(0,1fr); }
 }

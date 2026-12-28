@@ -3,19 +3,21 @@ import ClearableInput from "@/components/ui/ClearableInput";
 import MasterRowActions from "./MasterRowActions";
 
 export default function MasterYearsPanel({ state }) {
-  return <section className="master-year-panel master-year-layout" aria-label="Master Tahun Ajaran">
-    <aside className="master-year-current-card" aria-label="Tahun pelajaran aktif">
+  return <section className="master-year-panel master-year-layout" aria-label="Periode Akademik">
+    <aside className="master-year-current-card" aria-label="Periode akademik aktif">
       <div className="master-year-current-cover" aria-hidden="true" />
       <div className="master-year-current-body">
         <span className="master-year-current-icon" aria-hidden="true"><Icon src="/icons/event-date-&-time.svg" style={{ width:32, height:32 }} /></span>
-        <h2>Tahun Pelajaran Aktif</h2>
+        <h2>Periode Aktif</h2>
         <p className="master-year-current-code" aria-live="polite">{state.activeYear?.name || "Belum dipilih"}</p>
-        <dl className="master-year-current-status"><div><dt>Status</dt><dd>{state.activeYear ? "Aktif" : "Belum ditetapkan"}</dd></div></dl>
+        <span className="master-period-semester">Semester {state.activeSemester}</span>
+        <dl className="master-year-current-status"><div><dt>Pengisian nilai · pratinjau</dt><dd>{state.gradeEntryOpen ? "Dibuka" : "Ditutup"}</dd></div></dl>
+        <div className="master-period-actions"><button type="button" className="master-settings-primary" onClick={() => state.openPeriod()}>Ubah Periode</button><button type="button" className="master-settings-control" onClick={() => state.openPeriod("status")}>{state.gradeEntryOpen ? "Tutup" : "Buka"} Pengisian Nilai</button></div>
       </div>
     </aside>
     <div className="master-year-main">
-      <header className="master-settings-section-heading"><div><h2>Master Tahun Ajaran</h2><p>Daftar tahun ajaran berlaku untuk semua modul.</p></div></header>
-      <p className="master-settings-help">Tahun baru tidak otomatis aktif. Aktivasi tidak memindahkan siswa atau mengubah histori.</p>
+      <header className="master-settings-section-heading"><div><h2>Tahun Ajaran</h2><p>Daftar tahun ajaran berlaku untuk semua modul.</p></div></header>
+      <p className="master-settings-help">Tahun baru belum aktif dan pengisian nilainya ditutup. Pergantian periode tidak memindahkan data atau penugasan.</p>
       <div className="master-settings-table-wrap">
         <div className="master-settings-table-caption"><h3>Daftar Tahun Ajaran</h3><span>{state.sortedRows.length} Data</span></div>
         <div className="master-settings-table-scroll"><table className="master-settings-table" aria-label="Daftar Tahun Ajaran">

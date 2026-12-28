@@ -3,7 +3,58 @@ title: 17. Modul students dan biodata Buku Induk
 sidebar_position: 17
 ---
 
-## Acuan dan cakupan
+## Alumni dan kelulusan kelas 9
+
+Panduan: [Alumni](../panduan-menu/28-alumni.md). Acuan workflow dibaca dari
+`E:\xampp\htdocs\radister\docs\menu\16-alumni.md`, halaman `/alumni` dan
+`components/students/StudentProgressionModal.jsx` pada source RADISTER.
+Adaptasi hanya frontend kelulusan, bukan penyalinan API/transaksi backend atau
+kenaikan kelas 7/8. Tidak menambahkan fitur cetak biodata yang belum tersedia.
+
+| File | Tanggung jawab |
+| --- | --- |
+| `models/studentAlumni.js` | Kelas 9, calon, validasi/rencana kelulusan, snapshot kelas/tahun, filter dan tanggal WIB |
+| `models/studentAlumniExamples.js` | Tiga identitas alumni fiktif lintas dua tahun, dimasukkan ke store siswa root; akun fixture nonaktif |
+| `controllers/useStudentGraduation.js` | Pilihan calon terpisah, pratinjau validasi dan konfirmasi penetapan |
+| `controllers/StudentsProvider.jsx` | Pemeriksaan peran/mutasi, validasi seluruh batch, menjaga metadata saat edit, menolak hapus/reaktivasi alumni |
+| `controllers/useAlumniController.js` | Pencarian, tahun, pagination, detail berdasarkan ID terkini dan muat ulang state |
+| `models/alumniWorkbook.js` | Excel daftar alumni dari kolom/nilai laporan bersama; NIS/NISN teks |
+| `controllers/printAlumni.js` | Daftar alumni A4 portrait melalui utils/printDocument, penulisan aman textContent |
+| `components/StudentGraduationDialog.jsx` | Form pilihan/konfirmasi memakai FormDialog dan tema tabel bersama |
+| `views/AlumniView.jsx` | Daftar baca dengan DataToolbar, RowActionMenu, PageSizeSelect/Pagination dan detail biodata bersama |
+| `app/(dashboard)/master_siswa/alumni/page.jsx` | Route melalui index publik students |
+
+`graduation` berada pada record siswa root yang sama, berisi `year`, `classId`,
+snapshot `className`, `at` dan `by`. Tidak membuat provider atau salinan biodata
+khusus alumni. `saveBatch` mempertahankan metadata dari record sebelumnya;
+nilai metadata yang dikirim draft/impor tidak dipercaya. Status Lulus baru
+manual/impor memerlukan identitas/kelas 9/tahun keluar yang sah dan membuat
+metadata pencatatan. Metadata tetap dipertahankan ketika biodata diedit.
+Detail Alumni memakai StudentDialogs readOnly dan mencari kembali record lewat
+ID; tidak menampilkan editor pada halaman Alumni. StudentFields memakai
+StaticField untuk status/kelas/tahun yang terkunci, dengan penjagaan sama di provider.
+
+`planGraduation` memvalidasi seluruh hasil memakai validateStudent/fieldRules
+sebelum mutasi. Keanggotaan lintas periode belum ada, sehingga pemeriksaan
+keanggotaan aktif pada tahun setelah kelulusan RADISTER menjadi pekerjaan
+backend. Tolak proses ulang di state frontend, tetapi jangan menyatakan ini
+idempotensi jaringan/transaksi. Tidak mengubah akun, ID, tahun aktif atau file.
+Scope UI/role dan batas penyimpanan mengikuti panduan Alumni.
+
+Ekspor/Print memakai seluruh `filtered`, bukan `shown`. Kolom dan nilai output
+berasal dari ALUMNI_COLUMNS/alumniReportValues pada model, ringkasan filter dari
+alumniFilterSummary. Controller memeriksa peran dan hasil kosong dengan
+useFeedback, serta menahan klik bersamaan selama pembuatan output. Print memakai
+iframe/CSS/kop bersama; tidak menambah CSS cetak global atau dependensi baru.
+
+Tabel Alumni memakai `table-layout:fixed` di `styles/students.css`, dengan
+proporsi No/NIS/NISN/Nama/L-P/Kelas/Tahun/Ditetapkan/Aksi
+4/10/13/23/4/12/14/14/6 persen. NISN dan jenis kelamin dibaca langsung dari
+record siswa; Laki-laki ditampilkan L, Perempuan P dan nilai kosong sebagai —.
+Kolom Nama tidak menyerap seluruh sisa lebar saat tabel kosong. Nama panjang
+dapat membungkus; pada layar sempit hanya tabel yang bergulir dalam kartu.
+
+## Acuan biodata
 
 Rencana pengembangan berikutnya tercatat pada
 [biodata mandiri dan koordinasi Buku Induk](../pengembangan/04-rencana-biodata-mandiri.md):
@@ -41,8 +92,13 @@ kesamaan visual/cetak DOCX. Peta bagian ada di [panduan Data Siswa](../panduan-m
 | `styles/students.css` | Layout form/tab/foto dan lebar tabel lokal; radius/palet tabel tetap bersama |
 
 StudentsProvider berada di bawah MasterDataProvider, sehingga kelas/tahun dibaca
-dari sumber yang sama. classId menyimpan ID kelas; kelas diterima menyimpan teks
-historis. Tahun masuk menyimpan nama master dan didaftarkan pada registerYearReferences.
+dari sumber yang sama. Kelas masuk memilih nama historis Master Kelas;
+`kelas_keluar_id` dan `tahun_keluar` opsional ditambahkan untuk Kleper beserta
+validasi, fieldRules dan mapping impor/ekspor. Referensi tahun mencakup masuk
+dan keluar. Kleper membaca record siswa lewat ID tanpa menyimpan salinan.
+Lihat [modul Kleper](23-modul-kleper.md). classId menyimpan ID kelas saat ini;
+kelas diterima tetap nama historis. Tahun masuk/keluar menyimpan nama master
+dan didaftarkan pada registerYearReferences.
 Pesan penolakan perubahan/hapus tahun diperluas agar mencakup biodata siswa
 selain penugasan organisasi yang sudah memakai mekanisme referensi ini.
 Penghapusan/rename kelas belum dijaga oleh referensi siswa dan jumlah siswa
@@ -121,3 +177,39 @@ serta build Docusaurus. Bukti aktual dicatat di riwayat perubahan.
 
 Bukti tampilan hasil browser: [desktop](/evidence/data-siswa-desktop.png) dan
 [form ponsel](/evidence/data-siswa-mobile-form.png).
+
+## No. Absen bersama
+
+models/studentAttendance.js menjadi sumber definisi field no_absen, parsing/
+tampilan, comparator numerik dan sortStudentRows. Metadata dimasukkan pada
+STUDENT_SECTIONS bagian Penerimaan, sehingga form/detail, normalisasi, validasi,
+fieldRules dan workbook memakai field yang sama. No. Absen opsional bawaan;
+format positif 1–9999 tetap divalidasi bila diisi meskipun tidak wajib.
+
+useStudentsController memakai sort absen pada mount/Reset. Pilihan nama/NIS
+tetap ada; opsi angka memakai panah. filterAlumni memakai compareAttendance yang
+sama. Nomor kosong/tidak valid diurutkan terakhir, tie-break nama/NIS/ID. Sorting
+tidak memutasi array store dan tidak mengganti nilai no_absen menjadi index baris.
+Fixture aktif diberi 1/2 per kelas dan alumni diberi 1–3 agar tampilan tersedia.
+
+StudentRecordsProvider tetap satu sumber; planGraduation dan saveBatch membawa
+field melalui record yang sama. Tidak ada salinan alumni atau auto-renumber
+setelah filter, pindah kelas, hapus atau kelulusan. Nomor ini belum histori
+roster per periode; integrasi backend nanti memerlukan kebijakan nomor per
+keanggotaan kelas/tahun sebelum memindahkan siswa antarperiode.
+
+ALUMNI_COLUMNS/alumniReportValues memasukkan No. Absen untuk Excel/Print. Rentang
+merge/autofilter workbook mengikuti jumlah kolom; format NIS/NISN dan kelas teks
+print-name ditentukan melalui label agar penyisipan kolom tidak menggeser format.
+Tabel alumni tetap fixed, Nama 23%, dengan lebar kolom baru yang ringkas.
+
+Verifikasi model/workbook: node frontend/scripts/verify-student-attendance.mjs.
+Kasus: 1/2/10, kosong di akhir, nomor tidak berubah oleh filter, urutan tidak
+memutasi store, validasi fieldRules, identitas kelulusan serta ekspor/impor.
+Hasil lint/build/browser dicatat pada catatan perubahan. Backend tidak diubah.
+
+Filter kelas Data Siswa kini memakai ClassSectionFilters dan matchesClassId,
+dengan state classFilters `{grade,section}`. classFilter (ID) diturunkan hanya
+bila pasangan merujuk satu kelas, untuk prapilih modal kelulusan. Editor biodata
+tetap menyimpan classId; Reset mengosongkan kedua filter. Lihat
+[kontrak filter](15-responsivitas.md#filter-kelas-dan-bagian-bersama).

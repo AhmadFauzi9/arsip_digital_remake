@@ -58,6 +58,13 @@
 - Seluruh select tunggal memakai indikator panah bersama pada design-tokens.css:
   --select-arrow-inset/size/space. Jangan menambah panah/padding terpisah di modul.
   Select multiple/listbox tetap native tanpa panah dropdown tunggal.
+- Filter kelas/rombel pada menu sekarang dan berikutnya wajib memakai
+  `components/ui/ClassSectionFilters.jsx`: dua pilihan Kelas dan Bagian dari
+  sumber kelas modul/master, bukan satu daftar rombel atau markup pasangan
+  terpisah. Bagian mengikuti Kelas, nonaktif sebelum Kelas dipilih, dan dikosongkan
+  saat Kelas berubah. Pakai `utils/classFilters.js` untuk pencocokan ID/nama kelas;
+  form penugasan/biodata tetap memilih ID kelas yang sebenarnya. Detail kontrak
+  dan contoh ada di `documentation/docs/frontend/15-responsivitas.md`.
 - Fokus input/select/textarea memakai token --input-focus-border/halo/width/shadow
   pada design-tokens.css: border hijau tipis dan halo lembut. Jangan menambah
   outline/box-shadow fokus field tersendiri di CSS fitur. Pencarian/login/upload
@@ -82,6 +89,12 @@
   `--radius-input` di design-tokens.css, termasuk form dalam modal/portal.
   Jangan menulis angka radius input tersendiri atau memakai radius tombol.
   Refactor struktur tidak boleh mengubah perilaku/visual tanpa permintaan.
+- Setiap modal Edit Terpilih yang memakai input file native wajib menggunakan
+  kelas bersama `ui-archive-edit-file` pada input tersebut. Aturan ada di
+  `styles/master-data.css`: padding luar 2px pada seluruh sisi, tinggi mengikuti
+  isi, tombol Choose File tetap utuh di dalam border. Jangan menyalin atau
+  menimpa padding ini di CSS fitur. Berlaku untuk menu sekarang dan berikutnya;
+  pemilih file kustom yang transparan/overlay mengikuti pembungkusnya sendiri.
 - Informasi tetap pada form edit ditampilkan sebagai teks melalui StaticField,
   bukan input disabled (contoh kelas/tahun penugasan dan identitas guru otomatis).
   Disabled dipakai untuk kontrol yang sementara tidak tersedia.

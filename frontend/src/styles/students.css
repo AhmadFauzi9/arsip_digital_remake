@@ -1,4 +1,4 @@
-.student-table { min-width:1250px; }
+.student-table { min-width:1330px; }
 .student-table td { vertical-align:middle; }
 .ui-form-dialog.student-dialog { width:min(860px,100%); }
 .student-sections { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid #edf2ef; }
@@ -17,4 +17,26 @@
 .student-account-page > .data-card + .data-card { margin-top:20px; }
 .student-import { display:grid; gap:14px; }
 .student-import label { display:grid; gap:6px; }
+.student-alumni-table { min-width:1080px; table-layout:fixed; }
+.student-alumni-table td { vertical-align:middle; }
+.student-alumni-table thead th:nth-child(1), .student-alumni-table thead th:nth-child(6) { width:4%; }
+.student-alumni-table thead th:nth-child(2) { width:8%; }
+.student-alumni-table thead th:nth-child(3) { width:9%; }
+.student-alumni-table thead th:nth-child(4) { width:12%; }
+.student-alumni-table thead th:nth-child(5) { width:23%; }
+.student-alumni-table thead th:nth-child(7) { width:10%; }
+.student-alumni-table thead th:nth-child(8), .student-alumni-table thead th:nth-child(9) { width:12%; }
+.student-alumni-table thead th:nth-child(10) { width:6%; }
+.student-alumni-table :is(th,td) { overflow-wrap:anywhere; }
+.student-alumni-table .teacher-name { white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.student-graduation-banner { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px; margin-bottom:16px; background:#f2f8f5; border:1px solid #dceae2; font-size:11px; color:#326454; }
+.ui-form-dialog.student-graduation-dialog { width:min(720px,100%); }
+.student-graduation-year { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.student-graduation-list { margin-top:18px; max-height:45vh; }
+.student-graduation-list table { min-width:440px; }
+.student-graduation-list td { vertical-align:middle; }
+.student-graduation-list :is(th,td):is(:first-child,:nth-child(2),:last-child) { width:1%; white-space:nowrap; }
+.student-graduation-count { margin-right:auto; color:#718393; font-size:11px; }
 @media(max-width:640px) { .student-sections { gap:5px; margin-bottom:14px; } .student-sections button { flex:1 0 calc(25% - 5px); padding:7px 5px; } }
+
+.student-attendance { white-space:nowrap; }

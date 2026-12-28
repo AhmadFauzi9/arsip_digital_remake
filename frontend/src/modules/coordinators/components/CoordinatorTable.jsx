@@ -16,7 +16,7 @@ export default function CoordinatorTable({ state }) {
         </div> : <span className="coordinator-unassigned">Belum ditugaskan</span>}</td>
         <td><RowActionMenu label={"Aksi jabatan " + row.jabatan} items={[
           { label: "Edit", icon: "pen-to-square", onSelect: () => state.openForm(row) },
-          { label: "Hapus", icon: "trash-can", danger: true, onSelect: () => state.openRemove([row]) },
+          { label: "Akhiri", icon: "trash-can", danger: true, onSelect: () => state.openRemove([row]) },
         ]} /></td>
       </tr>)}{!state.shown.length && <tr><td colSpan={5} className="coordinator-empty">Tidak ada jabatan sesuai filter.</td></tr>}</tbody>
     </table>

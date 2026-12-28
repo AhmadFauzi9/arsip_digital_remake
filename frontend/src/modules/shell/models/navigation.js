@@ -1,3 +1,5 @@
+import { TEACHER_NAVIGATION } from "@/utils/teacherNavigation";
+import { MENU_ICONS } from "@/utils/menuIcons";
 // Menu asli SI-MATSAMA; fungsi murni, tanpa state atau API.
 import { isAdminRole, isSuperRole } from "@/utils/previewRoles";
 export function buildSidebarNavigation({ pathname, user, role, loading, hasPermission }) {
@@ -6,17 +8,15 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
   const isActive = path => pathname === path || pathname.startsWith(path + "/");
   const isBerkasRoute = pathname === "/berkas_siswa" || pathname.startsWith("/berkas_siswa/");
   const canReadRaport = !loading && Boolean(user) && ["superuser", "admin", "guru"].includes(roleLower) && hasPermission("raport.read");
-  const guruMenuItems = [
-    {href:"/guru/data",label:"Data Guru",icon:"/icons/add-profile-white.svg",active:pathname === "/guru/data" || pathname.startsWith("/guru/data/")},
-    ...(isAdminOrSuper ? [{href:"/wali-kelas",label:"Wali Kelas",icon:"/icons/toga.svg",active:pathname === "/wali-kelas" || pathname.startsWith("/wali-kelas/") || pathname === "/guru/wali-kelas"}] : []),
-    {href:"/guru/master-jabatan",label:"Master Jabatan",icon:"/icons/user-card.svg",active:pathname === "/guru/master-jabatan" || pathname.startsWith("/guru/master-jabatan/")},
-    {href:"/guru/riwayat-penugasan",label:"Riwayat Penugasan",icon:"/icons/log-white.svg",active:isActive("/guru/riwayat-penugasan")},
-  ];
+  const teacherGroups = TEACHER_NAVIGATION.map(group => ({ ...group,
+    items: group.items.filter(item => !item.adminOnly || isAdminOrSuper).map(item => ({ ...item,
+      active: isActive(item.href) || (item.aliases || []).some(isActive) })),
+  }));
   const berkasMenuItems = [
     {
       href: "/berkas_siswa",
       label: "Arsip Berkas Siswa",
-      icon: "/icons/report.svg",
+      icon: MENU_ICONS.studentFiles,
       active:
         isBerkasRoute &&
         !pathname.startsWith("/berkas_siswa/arsip") &&
@@ -27,7 +27,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
     {
       href: "/berkas_siswa/arsip",
       label: "Arsip Tersimpan",
-      icon: "/icons/white-archive-bookfile.svg",
+      icon: MENU_ICONS.archive,
       active:
         pathname === "/berkas_siswa/arsip" ||
         pathname.startsWith("/berkas_siswa/arsip/"),
@@ -37,7 +37,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
           {
             href: "/berkas_siswa/trash_berkas_siswa",
             label: "Sampah Berkas",
-            icon: "/icons/trash-white.svg",
+            icon: MENU_ICONS.trash,
             active:
               pathname === "/berkas_siswa/trash_berkas_siswa" ||
               pathname.startsWith("/berkas_siswa/trash_berkas_siswa/"),
@@ -47,7 +47,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
     {
       href: "/berkas_siswa/riwayat",
       label: "Log Upload Berkas",
-      icon: "/icons/log-white.svg",
+      icon: MENU_ICONS.history,
       active:
         pathname === "/berkas_siswa/riwayat" ||
         pathname.startsWith("/berkas_siswa/riwayat/"),
@@ -57,7 +57,7 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
           {
             href: "/berkas_siswa/proses",
             label: "Pemantauan Berkas",
-            icon: "/icons/info-circle.svg",
+            icon: MENU_ICONS.information,
             active:
               pathname === "/berkas_siswa/proses" ||
               pathname.startsWith("/berkas_siswa/proses/"),
@@ -67,40 +67,50 @@ export function buildSidebarNavigation({ pathname, user, role, loading, hasPermi
   ];
 
 
+  const gradeItems = [
+    ...((isAdminOrSuper || ["guru", "wali_kelas"].includes(roleLower)) && hasPermission("grades.read") ? [{ href: "/setor-nilai", label: "Setor Nilai", icon: MENU_ICONS.gradeSubmission, active: isActive("/setor-nilai") }] : []),
+    ...((isAdminOrSuper || roleLower === "wali_kelas") && hasPermission("ledger.read") ? [{ href: "/leger", label: "Leger Nilai", icon: MENU_ICONS.ledger, active: isActive("/leger") }] : []),
+    ...((isAdminOrSuper || roleLower === "wali_kelas") && hasPermission("report_print.read") ? [{ href: "/cetak-raport", label: "Cetak Raport", icon: MENU_ICONS.reportPrinting, active: isActive("/cetak-raport") }] : []),
+    ...((isAdminOrSuper || roleLower === "wali_kelas") && hasPermission("report_settings.read") ? [{ href: "/settings/raport", label: "Pengaturan Raport", icon: MENU_ICONS.reportSettings, active: isActive("/settings/raport") }] : []),
+  ];
+  const gradeGroups = !loading && user && gradeItems.length ? [{ key: "penilaian", title: "Penilaian & Raport", icon: MENU_ICONS.gradeSubmission, items: gradeItems }] : [];
   const groups = [
-    {key: "guru", title: "Data Guru", icon: "/icons/toga.svg", items: guruMenuItems},
-    {key: "berkas", title: "Berkas Siswa", icon: "/icons/report.svg", items: berkasMenuItems},
+    ...gradeGroups,
+    ...teacherGroups,
+    ...(isAdminOrSuper && hasPermission("student.read") ? [{key: "siswa", title: "Data Siswa", icon: MENU_ICONS.identity, items: [
+      {href: "/master_siswa", label: "Data Siswa", icon: MENU_ICONS.identity, active: pathname === "/master_siswa"},
+      {href: "/master_siswa/alumni", label: "Alumni", icon: MENU_ICONS.graduation, active: isActive("/master_siswa/alumni")},
+    ]}] : []),
+    {key: "berkas", title: "Berkas Siswa", icon: MENU_ICONS.studentFiles, items: berkasMenuItems},
     ...(canReadRaport ? [{key: "raport", title: "Arsip Raport", icon: "/icons/notebook.svg", items: [
-      {href: "/raport_siswa/mid",label: "Raport MID",icon: "/icons/layout-4-white.svg",active: isActive("/raport_siswa/mid")},
-      {href: "/raport_siswa/semester",label: "Raport Semester",icon: "/icons/note.svg",active: isActive("/raport_siswa/semester")},
+      {href: "/raport_siswa/sts",label: "Raport STS",icon: MENU_ICONS.sts,active: isActive("/raport_siswa/sts")},
+      {href: "/raport_siswa/semester",label: "Raport Semester",icon: MENU_ICONS.semester,active: isActive("/raport_siswa/semester")},
     ]}] : []),
     ...(isAdminOrSuper ? [{key: "ijazah", title: "Ijazah", icon: "/icons/graduate.svg", items: [
-      {href: "/arsip_ijazah",label: "Arsip Ijazah",icon: "/icons/file-certificate-white.svg",active: isActive("/arsip_ijazah")},
-      {href: "/trash_ijazah",label: "Sampah",icon: "/icons/trash-white.svg",active: isActive("/trash_ijazah")},
-      {href: "/riwayat_ijazah",label: "Riwayat Ijazah",icon: "/icons/event-date-&-time.svg",active: isActive("/riwayat_ijazah")},
-      {href: "/log_upload_ijazah",label: "Log Upload Ijazah",icon: "/icons/double-document-white.svg",active: isActive("/log_upload_ijazah")},
+      {href: "/arsip_ijazah",label: "Arsip Ijazah",icon: MENU_ICONS.diploma,active: isActive("/arsip_ijazah")},
+      {href: "/trash_ijazah",label: "Trash Ijazah",icon: MENU_ICONS.trash,active: isActive("/trash_ijazah")},
+      {href: "/riwayat_ijazah",label: "Riwayat Ijazah",icon: MENU_ICONS.calendar,active: isActive("/riwayat_ijazah")},
+      {href: "/log_upload_ijazah",label: "Log Upload Ijazah",icon: MENU_ICONS.uploadLog,active: isActive("/log_upload_ijazah")},
     ]}] : []),
-    {key: "skl", title: "SKL", icon: "/icons/list-check-2-white.svg", items: [
-      {href: "/arsip_skl",label: "Arsip SKL",icon: "/icons/list-check-2-white.svg",active: isActive("/arsip_skl")},
-      {href: "/log_upload_skl",label: "Log Upload SKL",icon: "/icons/double-document-white.svg",active: isActive("/log_upload_skl")},
+    {key: "skl", title: "SKL", icon: MENU_ICONS.skl, items: [
+      {href: "/arsip_skl",label: "Arsip SKL",icon: MENU_ICONS.skl,active: isActive("/arsip_skl")},
+      {href: "/log_upload_skl",label: "Log Upload SKL",icon: MENU_ICONS.uploadLog,active: isActive("/log_upload_skl")},
     ]},
     {key: "induk", title: "Buku Induk Siswa", icon: "/icons/book-white.svg", items: [
       {label: "Buku Induk",icon: "/icons/book-white.svg",disabled: true},
-      {label: "Kleper",icon: "/icons/list.svg",disabled: true},
-      {label: "Leger",icon: "/icons/layout-4-white.svg",disabled: true},
+      {href:"/kleper",label: "Kleper",icon: MENU_ICONS.kleper,active:isActive("/kleper")},
     ]},
   ];
 
 
   const sections = [
     ...(isAdminOrSuper ? [{ key: "master", title: "Master Data", items: [
-      { group: groups.find(group => group.key === "guru") },
-      ...(isAdminOrSuper && hasPermission("student.read") ? [{ link: {
-        href: "/master_siswa", label: "Data Siswa", icon: "/icons/user-card.svg", active: isActive("/master_siswa"),
-      } }] : []),
+      ...teacherGroups.map(group => ({ group })),
+      ...(groups.some(group => group.key === "siswa") ? [{ group: groups.find(group => group.key === "siswa") }] : []),
     ] }] : []),
-    { key: "arsip", title: "Arsip Akademik", items: groups.filter(group => group.key !== "guru").map(group => ({ group })) },
-    { key: "administrasi", title: "Administrasi", items: [...(isSuperRole(roleLower) ? [{ link: { href:"/settings/admin-accounts", label:"Daftar Akun Admin", icon:"/icons/user-card.svg", active:isActive("/settings/admin-accounts") } }] : []), { link: {
+    ...(gradeGroups.length ? [{ key: "penilaian", title: "Penilaian", items: gradeGroups.map(group => ({ group })) }] : []),
+    { key: "arsip", title: "Arsip Akademik", items: groups.filter(group => ![...teacherGroups.map(group => group.key), "siswa", "penilaian"].includes(group.key)).map(group => ({ group })) },
+    { key: "administrasi", title: "Administrasi", items: [...(isSuperRole(roleLower) ? [{ link: { href:"/settings/admin-accounts", label:"Daftar Akun Admin", icon:MENU_ICONS.identity, active:isActive("/settings/admin-accounts") } }] : []), { link: {
       label: "Surat Menyurat", icon: "/icons/lock-white.svg", disabled: true,
     } }] },
   ];

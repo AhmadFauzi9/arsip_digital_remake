@@ -1,6 +1,7 @@
 import "./globals.css";
 import "@/styles/design-tokens.css";
 import "@/styles/components/table-theme.css";
+import "@/styles/components/portal-loading.css";
 import "@/styles/fontawesome.css";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { TooltipProvider } from "@/components/ui/TooltipProvider";

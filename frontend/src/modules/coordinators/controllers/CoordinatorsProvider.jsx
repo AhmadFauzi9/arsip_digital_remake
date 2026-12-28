@@ -3,19 +3,25 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useMasterData } from "@/modules/master";
 import { useTeachers } from "@/modules/teachers/context";
 import { createCoordinatorAssignmentExamples, createCoordinatorRoles, normalizeCoordinatorRole, planCoordinatorChanges, validateCoordinatorRole } from "../models/coordinators";
+import { transitionAssignmentTimeline } from "@/utils/assignmentTimeline";
+import { usePreviewSession } from "@/modules/auth/context";
 
 const CoordinatorsContext = createContext(null);
 export function CoordinatorsProvider({ children }) {
   const [roles, setRoles] = useState(createCoordinatorRoles);
-  const [assignments, setAssignments] = useState(() => createCoordinatorAssignmentExamples(roles));
+  const [assignmentState, setAssignmentState] = useState(() => transitionAssignmentTimeline([], createCoordinatorAssignmentExamples(roles), "coordinator", Object.fromEntries(roles.map(row => [row.id, row.jabatan])), { initial: true }));
+  const { assignments, history: assignmentHistory } = assignmentState;
   const roleSequence = useRef(0);
   const { teachers } = useTeachers();
-  const { years, activeYear, registerYearReferences } = useMasterData();
-  useEffect(() => registerYearReferences("coordinators", assignments.map(row => row.year)), [registerYearReferences, assignments]);
-  useEffect(() => {
-    const available = new Set(teachers.map(teacher => teacher.id));
-    setAssignments(old => { const next = old.filter(row => available.has(row.teacherId)); return next.length === old.length ? old : next; });
-  }, [teachers]);
+  const { years, activeYear, registerYearReferences, registerTeacherAssignmentReferences } = useMasterData();
+  const { user } = usePreviewSession();
+  useEffect(() => registerYearReferences("coordinators", assignmentHistory.map(row => row.year)), [registerYearReferences, assignmentHistory]);
+  useEffect(() => registerTeacherAssignmentReferences("coordinators", assignmentHistory.map(row => row.teacherId)), [registerTeacherAssignmentReferences, assignmentHistory]);
+  function updateAssignments(next, nextRoles = roles) {
+    const labels = Object.fromEntries(nextRoles.map(row => [row.id, row.jabatan]));
+    const event = { at: new Date().toISOString(), by: user?.username || "Pengguna pratinjau", reason: "Perubahan penugasan atau nama Master Jabatan" };
+    setAssignmentState(current => transitionAssignmentTimeline(current.history, next, "coordinator", labels, event));
+  }
   function addRole(name) {
     const issue = validateCoordinatorRole(name, roles);
     if (issue) return issue;
@@ -25,7 +31,7 @@ export function CoordinatorsProvider({ children }) {
   function saveAssignments(year, changes) {
     const plan = planCoordinatorChanges(year, changes, roles, assignments, teachers, years);
     if (plan.issue) return plan.issue;
-    setRoles(plan.roles); setAssignments(plan.next); return "";
+    setRoles(plan.roles); updateAssignments(plan.next, plan.roles); return "";
   }
   function removeAssignments(year, roleIds) {
     if (!roleIds.length || !assignments.some(row => row.year === year && roleIds.includes(row.roleId))) return "Jabatan terpilih belum memiliki penugasan pada tahun ini.";
@@ -34,7 +40,7 @@ export function CoordinatorsProvider({ children }) {
   function importAssignments(year, records) {
     const plan = prepareAppendAssignments(records.map(row => ({ ...row, year })), teachers);
     if (plan.issue) return plan.issue;
-    setAssignments(plan.next); return "";
+    updateAssignments(plan.next); return "";
   }
   function prepareAppendAssignments(records, candidates) {
     let next = assignments;
@@ -52,8 +58,8 @@ export function CoordinatorsProvider({ children }) {
     }
     return { next };
   }
-  return <CoordinatorsContext.Provider value={{ roles, assignments, teachers, years, activeYear, addRole, saveAssignments, removeAssignments, importAssignments,
-    prepareInitialAssignments: (records, created) => prepareAppendAssignments(records, [...teachers, ...created]), commitInitialAssignments: next => setAssignments(next),
+  return <CoordinatorsContext.Provider value={{ roles, assignments, assignmentHistory, teachers, years, activeYear, addRole, saveAssignments, removeAssignments, importAssignments,
+    prepareInitialAssignments: (records, created) => prepareAppendAssignments(records, [...teachers, ...created]), commitInitialAssignments: next => updateAssignments(next),
   }}>{children}</CoordinatorsContext.Provider>;
 }
 export function useCoordinators() {

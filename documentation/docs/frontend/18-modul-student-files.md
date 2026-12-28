@@ -5,6 +5,11 @@ sidebar_position: 18
 
 ## Ruang lingkup
 
+Label toolbar Berkas Siswa/Arsip disingkat menjadi Download ZIP, Cetak Tabel
+dan Hapus Semua Data. ActionToolbar memakai label yang sama untuk tooltip,
+aria-label serta kebab. Cakupan tetap: ZIP kelas, cetak halaman terlihat dan
+hapus seluruh data kelas yang dipilih; konfirmasi controller tetap menjelaskan.
+
 Log Upload memakai route riwayat, UploadLogsView, useUploadLogs dan model
 uploadLogs pada modul yang sama. Store root menyimpan logs/setLogs, fixture 12
 log dan catatan commitUpload. Model memfilter kalender/status/query dan sort;
@@ -155,7 +160,8 @@ riwayat dan monitor belum diimplementasikan dalam pekerjaan frontend ini.
 | `modules/student-files/models/fileDownloads.js` | Validasi file, penggabungan PDF/gambar, daftar unduhan dan ZIP |
 | `modules/student-files/controllers/StudentFilesStore.jsx` | State root berkas per studentId, status active/archived/trash |
 | `modules/student-files/controllers/useStudentFiles.js` | Interaksi, validasi sebelum mutasi, konfirmasi, pencarian navbar, peran dan transaksi pratinjau |
-| `modules/student-files/controllers/printStudentFiles.js` | DOM cetak aman melalui textContent; halaman yang terlihat dan nomor awal pagination |
+| `modules/student-files/controllers/printStudentFiles.js` | Checklist SI-MATSAMA: kop, konteks kelas/wali, tabel delapan kolom, badge dan tanda tangan; halaman terlihat dan nomor pagination |
+| `utils/printDocument.js` | CSS laporan, kop sekolah dan iframe cetak bersama Kleper; data melalui textContent, cleanup afterprint/fallback 60 detik |
 | `modules/student-files/components/` | Tabel, form unggah, konfirmasi dan tutorial; hanya merender state/callback |
 | `modules/student-files/views/StudentFilesView.jsx` | Komposisi halaman menggunakan komponen bersama |
 | `modules/shell/controllers/usePageSearch.js` | Pendaftaran sementara pencarian kontekstual; cleanup mengembalikan pencarian halaman |
@@ -252,7 +258,8 @@ Penyesuaian terbaru: indeks kartu tahun diganti daftar langsung melalui
 StudentFilesView archiveMode. Tabel, filter, pagination dan toolbar ZIP/cetak
 tetap tampil saat data kosong. archiveMode membatasi record berstatus archived
 tanpa mewajibkan satu tahun; archiveYear tetap dipakai route khusus tahun.
-Filter tahun dapat diubah pada indeks. Tidak ada record dummy yang ditambahkan.
+Filter tahun dapat diubah pada indeks. Fixture arsip berisi 12 snapshot dummy
+yang dijelaskan di atas; perubahan layout tidak membuat salinan fixture tambahan.
 
 Acuan WSL: `app/(dashboard)/berkas_siswa/arsip/page.jsx` menampilkan kartu tahun;
 `arsip/[tahun]/page.jsx` memakai BerkasSiswaClientPage readOnly. Remake menyediakan

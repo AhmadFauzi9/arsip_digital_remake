@@ -1,12 +1,14 @@
 "use client";
+import ClassSectionFilters from "@/components/ui/ClassSectionFilters";
 import PageSizeSelect from "@/components/ui/PageSizeSelect";
 
 import FilterSelect from "@/components/ui/FilterSelect";
 import DataToolbar from "@/components/ui/DataToolbar";
-import { WALI_LEVELS, WALI_PAGE_SIZES } from "../models/waliKelas";
+import { WALI_PAGE_SIZES } from "../models/waliKelas";
 import Icon from "@/components/ui/Icon";
 import InfoHint from "@/components/ui/InfoHint";
 import ClearableInput from "@/components/ui/ClearableInput";
+import { teacherBreadcrumbItems, teacherPageIconProps } from "@/utils/teacherNavigation";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Pagination from "@/components/ui/Pagination";
 import useWaliKelasController from "../controllers/useWaliKelasController";
@@ -18,8 +20,8 @@ import "@/styles/wali-kelas.css";
 export default function WaliKelasView() {
   const state = useWaliKelasController();
   return <section className="master-data-page wali-page">
-    <header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon src="/icons/toga.svg" /></span>
-      <div><div className="page-heading-title-row"><h1>Wali Kelas</h1><span className="page-heading-category">Master Data</span><InfoHint label="Informasi wali kelas" title="Penugasan wali kelas"><p>Satu kelas memiliki satu wali, dan satu guru memegang satu kelas pada tahun yang dipilih. Guru yang ditugaskan di kelas lain tidak dapat dipilih.</p><p>Daftar kelas/tahun mengikuti Pengaturan Master. Identitas dan nomor HP mengikuti Data Guru. Jabatan Wali Kelas saja belum menentukan kelas atau tahun penugasan. Penugasan tahun lain tidak ikut berubah.</p><p>Username dan sandi memakai akun contoh yang sama dengan Data Guru. Reset sandi/status akun berlaku pada guru tersebut; Hapus hanya melepas penugasan yang dipilih.</p><p>Data hanya sementara selama navigasi dalam tab ini. Reload atau logout mengembalikan data awal.</p></InfoHint></div><Breadcrumb items={[{ label: "Beranda", href: "/home", icon: "/icons/home-alt.svg" }, { label: "Wali Kelas" }]} /></div>
+    <header data-page-heading="ijazah"><span className="simatsama-page-icon"><Icon {...teacherPageIconProps("/wali-kelas")} /></span>
+      <div><div className="page-heading-title-row"><h1>Wali Kelas</h1><span className="page-heading-category">Master Data</span><InfoHint label="Informasi wali kelas" title="Penugasan wali kelas"><p>Satu kelas memiliki satu wali, dan satu guru memegang satu kelas pada tahun yang dipilih. Guru yang ditugaskan di kelas lain tidak dapat dipilih.</p><p>Daftar kelas/tahun mengikuti Pengaturan Master. Identitas dan nomor HP mengikuti Data Guru. Jabatan Wali Kelas saja belum menentukan kelas atau tahun penugasan. Penugasan tahun lain tidak ikut berubah.</p><p>Username dan sandi memakai akun contoh yang sama dengan Data Guru. Reset sandi/status akun berlaku pada guru tersebut; Akhiri menutup penugasan yang dipilih dan mempertahankan catatannya di Riwayat Penugasan.</p><p>Data hanya sementara selama navigasi dalam tab ini. Reload atau logout mengembalikan data awal.</p></InfoHint></div><Breadcrumb items={teacherBreadcrumbItems("/wali-kelas")} /></div>
 
     </header>
     <section className="data-card" aria-label="Penugasan wali kelas">
@@ -27,12 +29,11 @@ export default function WaliKelasView() {
         { id: "edit", icon: "pen-to-square", onClick: () => state.openToolbarAction("bulk-edit") },
         { id: "import", icon: "upload", onClick: () => state.openToolbarAction("import") },
         { id: "export", icon: "file-excel", onClick: () => state.openToolbarAction("export") },
-        { id: "delete", icon: "trash-can", onClick: () => state.openToolbarAction("bulk-remove") },
+        { id: "delete", label: "Akhiri Terpilih", icon: "trash-can", onClick: () => state.openToolbarAction("bulk-remove") },
       ]}>
         <PageSizeSelect value={state.pageSize} sizes={WALI_PAGE_SIZES} onChange={state.setPageSize} />
         <FilterSelect className="data-filter-sort" aria-label="Urutkan wali kelas" value={state.sort} onChange={event => state.setSort(event.target.value)}><option value="">Urutkan</option><option value="class">Kelas A → Z</option><option value="teacher">Nama A → Z</option></FilterSelect>
-        <FilterSelect className="data-filter-short" aria-label="Tingkat wali kelas" value={state.level} onChange={event => state.setLevel(event.target.value)}><option value="">Tingkat</option>{WALI_LEVELS.map(level => <option key={level.value} value={level.value}>{level.label}</option>)}</FilterSelect>
-        <FilterSelect className="data-filter-short" aria-label="Bagian kelas" value={state.section} onChange={event => state.setSection(event.target.value)}><option value="">Bagian</option>{state.sections.map(section => <option key={section}>{section}</option>)}</FilterSelect>
+        <ClassSectionFilters classes={state.filterClasses} grade={state.level} section={state.section} onChange={state.setClassFilter} />
         <FilterSelect className="data-filter-year" aria-label="Tahun pelajaran kelas" value={state.year} onChange={event => state.setYear(event.target.value)}><option value="">Pilih tahun ajaran</option>{state.years.map(year => <option key={year.id} value={year.name}>{year.name}</option>)}</FilterSelect>
 
       </DataToolbar>

@@ -11,11 +11,11 @@ export default function MasterDialog({ state }) {
   if (!dialog) return null;
   const editing = dialog.kind === "edit";
   const creating = dialog.kind === "create";
-  const title = `${creating ? "Tambah" : editing ? "Edit" : dialog.kind === "activate" ? "Aktifkan" : "Hapus"} ${config.singular}`;
+  const title = `${creating ? "Tambah" : editing ? "Edit" : "Hapus"} ${config.singular}`;
   return <FormDialog title={title} onClose={closeDialog} footer={<>
     <button type="button" onClick={closeDialog}>Batal</button>
     {editing || creating ? <button type="submit" form={formId} className="data-primary"><Icon name="floppy-disk" />Simpan</button>
-      : <button type="button" className={dialog.kind === "delete" ? "data-danger" : "data-primary"} onClick={confirm}>{dialog.kind === "delete" ? "Hapus" : "Aktifkan"}</button>}
+      : <button type="button" className={dialog.kind === "delete" ? "data-danger" : "data-primary"} onClick={confirm}>Hapus</button>}
   </>}>
     {creating ? <form id={formId} className="data-editor" onSubmit={state.add}>
       <div className="data-form-grid master-create-fields">
@@ -34,8 +34,8 @@ export default function MasterDialog({ state }) {
         <label>Tingkat<select aria-label="Tingkat" value={draft.level} onChange={event => change("level", event.target.value)}>{CLASS_LEVELS.map(level => <option key={level}>{level}</option>)}</select></label>
       </div>
       <p className="data-note">Kelas tersedia pada pilihan penugasan wali kelas.</p>
-    </form> : <div className="master-confirm"><p>{dialog.kind === "activate" ? <>Aktifkan tahun ajaran <strong>{dialog.row.name}</strong>?</> : <>Hapus {config.singular.toLocaleLowerCase("id-ID")} <strong>{dialog.row.name}</strong>?</>}</p>
-      <p className="data-note">{dialog.kind === "activate" ? "Tahun aktif sebelumnya menjadi nonaktif. Data dan penugasan tahun lain tetap tersimpan." : "Data yang dipakai penugasan tidak dapat dihapus. Tahun ajaran aktif juga dilindungi."}</p>
+    </form> : <div className="master-confirm"><p>Hapus {config.singular.toLocaleLowerCase("id-ID")} <strong>{dialog.row.name}</strong>?</p>
+      <p className="data-note">Data yang masih dirujuk tidak dapat dihapus. Tahun ajaran aktif juga dilindungi.</p>
     </div>}
   </FormDialog>;
 }

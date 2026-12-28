@@ -1,0 +1,35 @@
+// Sumber ikon menu yang dipakai bersama oleh navigasi dan header halaman.
+export const MENU_ICONS = {
+  reportSettings: { name: "gear", source: "fontawesome" },
+  reportPrinting: { name: "print", source: "fontawesome" },
+  ledger: { name: "table-cells", source: "fontawesome" },
+  gradeSubmission: { name: "file-excel", source: "fontawesome" },
+  subjectMaster: { name: "book-open", source: "fontawesome" },
+  teacherData: { name: "users", source: "fontawesome" },
+  teacherAssignments: { name: "clipboard-check", source: "fontawesome" },
+  teacherDirectory: { name: "address-card", source: "fontawesome" },
+  teacherInactive: { name: "user-lock", source: "fontawesome" },
+  teacherSubject: { name: "chalkboard-user", source: "fontawesome" },
+  teacherHomeroom: { name: "graduation-cap", source: "fontawesome" },
+  teacherPositions: { name: "sitemap", source: "fontawesome" },
+  teacherHistory: { name: "clock-rotate-left", source: "fontawesome" },
+  home: "/icons/home-alt.svg",
+  teacher: "/icons/add-profile-white.svg",
+  graduation: "/icons/toga.svg",
+  identity: "/icons/user-card.svg",
+  history: "/icons/log-white.svg",
+  studentFiles: "/icons/report.svg",
+  archive: "/icons/white-archive-bookfile.svg",
+  trash: "/icons/trash-white.svg",
+  information: "/icons/info-circle.svg",
+  sts: "/icons/layout-4-white.svg",
+  semester: "/icons/note.svg",
+  diploma: "/icons/file-certificate-white.svg",
+  calendar: "/icons/event-date-&-time.svg",
+  uploadLog: "/icons/double-document-white.svg",
+  skl: "/icons/list-check-2-white.svg",
+  kleper: "/icons/list.svg",
+};
+
+// Kontrak ikon menu menerima path SVG lama atau props Icon bernama.
+export const menuIconProps = icon => typeof icon === "string" ? { src: icon } : icon;

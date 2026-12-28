@@ -4,7 +4,7 @@ import { emptyStudent, STUDENT_FIELDS, STUDENT_PHOTOS, STUDENT_REQUIRED_CONDITIO
 export async function writeStudentWorkbook(rows, master, template = false) {
   const book = await newWorkbook(), sheet = book.addWorksheet("Data Siswa");
   sheet.columns = STUDENT_FIELDS.map(item => ({ key: item.key, header: item.label, width: item.key === "nama" ? 30 : 24, style: { numFmt: "@" } }));
-  rows.forEach(row => sheet.addRow({ ...row, classId: master.classes.find(item => item.id === row.classId)?.name || "" }));
+  rows.forEach(row => sheet.addRow({ ...row, classId: master.classes.find(item => item.id === row.classId)?.name || "", kelas_keluar_id: master.classes.find(item => item.id === row.kelas_keluar_id)?.name || "" }));
   styleWorkbookSheet(sheet);
   const reference = book.addWorksheet("Referensi");
   reference.columns = [{ header: "Kelas Saat Ini", width: 25 }, { header: "Tahun Ajaran Masuk", width: 25 }];
@@ -43,10 +43,10 @@ export async function readStudentWorkbook(file, master) {
       if (cell.value && typeof cell.value === "object" && ("formula" in cell.value || "sharedFormula" in cell.value)) throw new Error(`Baris ${number}, ${item.label}: gunakan nilai biasa, bukan rumus.`);
       draft[item.key] = cell.value instanceof Date ? cell.value.toISOString().slice(0, 10) : cell.text.trim();
     }
-    if (draft.classId) {
-      const found = master.classes.find(item => item.name.toLowerCase() === draft.classId.toLowerCase());
-      if (!found) throw new Error(`Baris ${number}: kelas ${draft.classId} tidak ditemukan.`);
-      draft.classId = found.id;
+    for (const key of ["classId", "kelas_keluar_id"]) if (draft[key]) {
+      const found = master.classes.find(item => item.name.toLowerCase() === draft[key].toLowerCase());
+      if (!found) throw new Error(`Baris ${number}: kelas ${draft[key]} tidak ditemukan.`);
+      draft[key] = found.id;
     }
     rows.push(draft);
   });

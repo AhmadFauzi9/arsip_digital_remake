@@ -21,14 +21,28 @@
   --table-row-selected-bg: #eef7f2;
   --table-row-selected-hover-bg: #e3f0e8;
   --table-row-selected-divider: #d5e5db;
-  --radius-card: 24px; /* Kartu/container utama */
+  --radius-card: 12px; /* Kartu/container utama seluruh modul aplikasi */
   --radius-container: var(--radius-card);
-  --radius-inset: 16px; /* Panel di dalam kartu */
+  --radius-inset: 10px; /* Panel di dalam kartu seluruh modul aplikasi */
   --radius-popover: 12px; /* Dropdown */
   --radius-control: 12px; /* Tombol dan kontrol lainnya */
   --radius-input: 12px; /* Input, textarea, select, pencarian; termasuk modal */
   --radius-menu: 10px; /* Menu navigasi */
   --radius-toast: 18px; /* Toast */
+
+  /* Token radius khusus menu akun (Profil Saya, Riwayat Akun, Keamanan Akun). */
+  --account-radius-card: 24px;
+  --account-radius-inset: 16px;
+  --account-radius-control: 12px;
+  --account-radius-input: 12px;
+}
+
+.account-page {
+  --radius-card: var(--account-radius-card);
+  --radius-container: var(--account-radius-card);
+  --radius-inset: var(--account-radius-inset);
+  --radius-control: var(--account-radius-control);
+  --radius-input: var(--account-radius-input);
 }
 
 .ui-card,

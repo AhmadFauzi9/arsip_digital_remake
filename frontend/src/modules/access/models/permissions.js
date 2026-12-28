@@ -9,23 +9,30 @@ export function permissionEditIssue(actorRole, targetRole) {
 
 export const ACCESS_GROUPS = [
   { id: "master", label: "Master Data" },
+  { id: "nilai", label: "Penilaian" },
   { id: "arsip", label: "Arsip Akademik" },
   { id: "akses", label: "Administrasi" },
 ];
 export const ACCESS_ACTIONS = {
-  read: "Lihat", create: "Tambah", update: "Edit", delete: "Hapus",
+  submit: "Kirim", read: "Lihat", create: "Tambah", update: "Edit", delete: "Hapus",
   import: "Impor", export: "Ekspor", upload: "Unggah", download: "Unduh",
   reset: "Reset Sandi", status: "Status Akun", manage: "Kelola", activate: "Aktifkan",
 };
 export const ACCESS_FEATURES = [
+  { id: "report_settings", label: "Pengaturan Raport", group: "nilai", ready: true, actions: ["read", "update"] },
+  { id: "report_print", label: "Cetak Raport", group: "nilai", ready: true, actions: ["read", "export"] },
+  { id: "ledger", label: "Leger Nilai", group: "nilai", ready: true, actions: ["read", "update", "export", "manage"] },
+  { id: "grades", label: "Setor Nilai", group: "nilai", ready: true, actions: ["read", "update", "import", "export", "submit"] },
+  { id: "subject", label: "Mata Pelajaran", group: "master", ready: true, actions: ["read", "create", "update", "delete"] },
   { id: "teacher", label: "Data Guru", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export", "reset", "status"] },
+  { id: "subject_teacher", label: "Guru Mapel", group: "master", ready: true, actions: ["read", "manage", "import", "export"] },
   { id: "wali", label: "Wali Kelas", group: "master", ready: true, actions: ["read", "manage"] },
   { id: "coordinator", label: "Master Jabatan", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export"] },
   { id: "assignment_history", label: "Riwayat Penugasan", group: "master", ready: true, actions: ["read", "export", "manage"] },
   { id: "student", label: "Data Siswa", group: "master", ready: true, actions: ["read", "create", "update", "delete", "import", "export"] },
   { id: "student_fields", label: "Master Data Siswa", group: "master", ready: true, actions: ["read", "update"] },
   { id: "class", label: "Master Kelas", group: "master", ready: true, actions: ["read", "create", "update", "delete"] },
-  { id: "year", label: "Master Tahun Ajaran", group: "master", ready: true, actions: ["read", "create", "update", "delete", "activate"] },
+  { id: "year", label: "Periode Akademik", group: "master", ready: true, actions: ["read", "create", "update", "delete", "activate"] },
   { id: "berkas", label: "Berkas Siswa", group: "arsip", ready: true, actions: ["read", "upload", "update", "delete", "download"] },
   { id: "raport", label: "Arsip Raport", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
   { id: "ijazah", label: "Arsip Ijazah", group: "arsip", ready: false, actions: ["read", "upload", "update", "delete", "download"] },
@@ -46,8 +53,8 @@ export function normalizePermissions(values) {
   return [...result].sort();
 }
 export function presetPermissions(preset) {
-  const base = ["student.read", "berkas.read", "raport.read", "ijazah.read", "skl.read", "induk.read"];
-  if (preset === "wali") base.push("student.update", "berkas.upload", "berkas.download", "raport.upload", "raport.download");
+  const base = ["grades.read", "grades.update", "grades.import", "grades.export", "grades.submit", "student.read", "berkas.read", "raport.read", "ijazah.read", "skl.read", "induk.read"];
+  if (preset === "wali") base.push("report_settings.read", "report_settings.update", "report_print.read", "report_print.export", "ledger.read", "ledger.update", "ledger.export", "ledger.manage", "student.update", "berkas.upload", "berkas.download", "raport.upload", "raport.download");
   if (preset === "staf") base.push("class.read", "year.read", "berkas.upload", "berkas.download", "ijazah.upload", "ijazah.download", "skl.upload", "skl.download", "induk.download");
   return normalizePermissions(base);
 }

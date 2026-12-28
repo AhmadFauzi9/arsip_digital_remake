@@ -43,3 +43,9 @@
  .dashboard-compact [data-page-heading="ijazah"] > .ui-page-add { width:38px; padding:0; }
  .ui-page-add > span { display:none; }
 }
+
+/* Ikon judul halaman lebih ringkas pada ponsel; seluruh fitur berbagi aturan ini. */
+@media(max-width:640px) {
+ .dashboard-compact [data-page-heading="ijazah"] :is(.simatsama-page-icon,.ijazah-page-icon,.w-10,.overview-home-icon) > .icon-mask { width:18px !important; height:18px !important; }
+ .dashboard-compact [data-page-heading="ijazah"] .simatsama-page-icon img { width:20px; height:20px; }
+}

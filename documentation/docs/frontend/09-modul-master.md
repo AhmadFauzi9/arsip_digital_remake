@@ -1,101 +1,111 @@
 ---
-title: 09. Modul master
+title: 09. Modul master dan periode akademik
 sidebar_position: 9
 ---
 
-## Struktur dan dependensi
+## Sumber dan struktur
 
-Modul `frontend/src/modules/master/` menyediakan dua halaman dengan satu pola
-controller dengan panel kelas/tahun terpisah. Route hanya mengimpor `MasterView` dari indeks publik:
+Route /settings/master/kelas dan /settings/master/tahun tetap mengimpor MasterView
+melalui index publik modul master. Nama halaman tahun sekarang Periode Akademik.
+MasterDataProvider tetap berada di layout dashboard sebelum provider konsumen.
+State masih memori portal, bukan konfigurasi yang tersimpan di server.
 
 | File | Tanggung jawab |
 | --- | --- |
-| `models/master.js` | Fixture kelas/tahun, konfigurasi halaman, urutan tingkat, normalisasi, validasi duplikat dan perlindungan referensi |
-| `controllers/MasterDataProvider.jsx` | State kelas, tahun, ID tahun aktif dan penugasan sementara; mutasi memeriksa aturan model |
-| `controllers/useMasterController.js` | Draft tambah/edit terpisah, editor baris tahun, modal dan feedback |
-| `views/MasterView.jsx` | Heading sumber dan pemilihan panel kelas/tahun melalui prop `kind` |
-| `components/MasterDialog.jsx` | Tambah kelas/tahun, edit kelas serta konfirmasi hapus/aktifkan melalui FormDialog |
-| `components/MasterClassesPanel.jsx` | Tiga tabel tingkat 7/8/9 |
-| `components/MasterYearsPanel.jsx` | Kartu tahun aktif, tabel dan editor tahun di dalam baris |
-| `components/MasterRowActions.jsx` | Tombol ikon langsung untuk kedua panel master |
-| `index.js` | Ekspor provider, hook dan view untuk routing/modul konsumen |
+| models/master.js | Kelas/tahun awal, konfigurasi halaman, normalisasi, validasi dan proteksi referensi |
+| utils/academicPeriod.js | Daftar semester bersama, pasangan ID tahun/semester, status per pasangan, revisi dan transisi murni |
+| controllers/MasterDataProvider.jsx | Satu state periode aktif atomik, kelas/tahun, registry referensi, relasi wali dan mutasi periode dengan pemeriksaan peran |
+| controllers/useMasterController.js | Draft CRUD dan draft pengaturan periode terpisah, konfirmasi serta useFeedback |
+| controllers/useYearReferences.js | Registrasi nama tahun dengan dependency berdasarkan isi agar array turunan tidak menyebabkan render berulang |
+| components/AcademicPeriodDialog.jsx | Pilihan tahun/semester dan konfirmasi buka/tutup nilai |
+| components/MasterDialog.jsx | Form tambah kelas/tahun, edit kelas dan konfirmasi hapus |
+| components/MasterYearsPanel.jsx | Kartu periode aktif dan daftar/editor tahun |
+| components/MasterClassesPanel.jsx | Tiga tabel kelas tingkat VII/VIII/IX |
+| components/MasterRowActions.jsx | Tombol ikon langsung khusus master kelas/tahun |
+| views/MasterView.jsx | Header, tombol tambah bersama dan pemilihan panel |
 
-Layout dashboard memasang `AccountProvider → MasterDataProvider →
-TeachersProvider → DashboardShell`. Provider master tidak bergantung pada modul
-guru. Modul guru membaca master melalui ekspor publik, sedangkan komponen UI
-bersama tidak mengimpor modul fitur. Tidak ada state master lain di shell.
+Sumber layout awal tetap SI-MATSAMA WSL; [manifest layout](/evidence/master-layout-source.json)
+menyimpan bukti sumber. Perluasan periode bukan klaim kesamaan piksel halaman sumber.
+Radius, input, tabel dan modal memakai token/komponen bersama. CSS master hanya
+mengatur susunan kartu dan kontrol. Tidak ada palet tabel atau fokus input baru.
 
-Route tersedia: `/settings/master/kelas`, `/settings/master/tahun`.
-`/settings/master` mengarah ke Master Kelas. Dropdown pengaturan dan pencarian
-navbar menuju route nyata; Hak Akses Pengguna juga tersedia di `/settings/access`; Register dan notifikasi tetap pratinjau.
+## Kontrak periode
 
-## Alur state
+academicPeriod berisi yearId, semester, open (status per pasangan) dan revision.
+activeYearId/activeYear/activeSemester diturunkan dari state yang sama.
+Hanya satu pasangan aktif; tidak ada flag aktif terpisah pada setiap tahun.
+Tahun dirujuk melalui ID stabil untuk status periode. Label tahun yang dipakai
+record prototipe tetap string dan dilindungi registry referensi.
 
-`saveMaster` memanggil normalisasi dan validasi sebelum menambah/mengubah record.
-ID kelas/tahun stabil; tahun aktif disimpan sebagai ID sehingga edit tahun aktif
-tanpa referensi tidak memutus status aktif. `activateYear` mengganti satu ID,
-bukan menambah flag aktif di setiap baris. `deleteMaster` menolak tahun aktif
-serta kelas/tahun yang dirujuk penugasan. Edit nama/tingkat yang sudah dirujuk
-juga ditolak, untuk menjaga referensi string pada prototipe guru.
+saveAcademicPeriod memeriksa Admin/Superuser, ID tahun, semester dan revisi draft.
+setGradeEntryOpen memeriksa syarat yang sama serta tipe boolean. Ref state terkini
+diperbarui sinkron bersama state React agar konfirmasi kedua dengan revisi lama
+ditolak. Buka/tutup tidak mengubah tahun/semester atau data fitur lain.
+Perubahan status untuk pasangan sebelumnya tetap disimpan saat beralih periode.
+Pasangan yang belum diatur berstatus Ditutup; aktivasi tidak otomatis membuka nilai.
 
-Penugasan dipindahkan dari state privat TeachersProvider ke MasterDataProvider.
-TeachersProvider tetap menangani guru dan jabatan, lalu memanggil
-`upsertAssignment`/`removeClassAssignment`/`removeTeacherAssignments` saat
-penugasan dilepas atau guru diubah/dihapus. Validasi bersama berada pada mutasi
-TeachersProvider; upsert menegakkan satu relasi guru/tahun dan kelas/tahun.
-Validator penugasan membaca kelas/tahun master terkini; daftar hardcode lama
-dihapus. Satu guru hanya memegang satu kelas pada satu tahun, dan satu kelas
-hanya memiliki satu wali pada tahun itu. Perubahan tahun aktif tidak mengubah
-penugasan yang sudah disimpan.
+Provider menyediakan gradeEntryOpen untuk tampilan dan canEnterGrades(yearId,
+semester) yang dipakai GradeSubmissionsProvider pada setiap mutasi Setor Nilai.
+Helper hanya mengizinkan pasangan aktif yang Dibuka. Penguncian ini berjalan
+di frontend, bukan keamanan server. Leger belum dibuat.
 
-Dashboard membaca jumlah kelas, jumlah tahun dan tahun aktif dari provider
-master. Statistik siswa/guru serta grafik tetap contoh awal; belum ada data
-siswa atau perpindahan siswa antarperiode.
+## Konsumen dan perlindungan data
 
-## UI dan pesan
+Pengguna tahun aktif yang sudah ada (wali, jabatan, penugasan awal guru, detail,
+salin penugasan, siswa, alumni, upload berkas/ijazah/SKL dan dashboard) tetap membaca
+provider yang sama. Guru Mapel serta Raport Semester/STS kini memulai semester
+dari activeSemester, bukan literal Ganjil atau isian kosong. REPORT_TERMS dan
+SUBJECT_SEMESTERS memakai ACADEMIC_SEMESTERS bersama.
 
-Caption tabel tetap hijau tua dan badge jumlah hijau transparan. Header, zebra
-dan hover tabel mengikuti --table-* dari design-tokens.css melalui table-theme.css,
-bersama Data Guru, Wali Kelas dan tabel lain. Master-settings.css hanya mengatur
-susunan/ukuran; tidak lagi memiliki palet header atau latar zebra/hover sendiri.
+Filter lokal tetap terpisah dari pengaturan global. Halaman fitur dibuka ulang
+setelah berpindah dari pengaturan, sehingga default memakai periode terbaru.
+Filter historis tidak dipaksa kembali ke periode aktif, dan draft yang ditentukan
+pengguna tetap mempertahankan periodenya. Riwayat, trash, log, Kleper dan tahun
+masuk/keluar yang sudah tersimpan tidak direlabel ketika tahun aktif berubah.
+Penugasan wali/jabatan tahunan; mapel berdasarkan tahun/semester.
 
-Layout disalin dari CSS SI-MATSAMA WSL `src/styles/master-settings.css`,
-dengan grid kontrol kelas dari `master-kelas.css`. Markup panel mengacu pada
-`MasterKelasTable.jsx` dan `MasterTahunTable.jsx` di sumber. Radius utama/inset
-dipetakan ke token desain remake, tanpa mengubah token global. Ikon memakai
-komponen lokal dan tooltip, sedangkan ClearableInput tetap dipakai. Label input
-aksesibel kini memakai clearLabel saat tersedia agar nama tidak berubah setelah
-silang muncul di dalam label.
+Registry tahun melindungi biodata siswa, history jabatan/mapel (history wali
+langsung di master), antrean raport, record nilai Setor Nilai serta arsip ijazah/SKL. StudentFilesMasterReferences
+berada di bawah MasterDataProvider untuk meregistrasikan tahun berkas dari store
+root; store tidak dipindah dan tidak bergantung ke master. Registry aktif sepanjang
+portal, termasuk saat halaman fitur tidak sedang dibuka. Tahun berkas yang masih
+kosong adalah konteks calon upload, bukan record arsip yang dipindahkan.
 
-Tab dan tabel generik lama dihapus. Kelas memakai tiga tabel per tingkat.
-Filter dan pencarian kelas tidak ditampilkan. Tahun memakai kartu aktif di kiri
-dan tabel di kanan. Tombol tambah kedua halaman memakai PageAddButton di kanan
-header; modal MasterDialog berisi Tingkat/Bagian/Pratinjau atau Tahun Mulai/Format.
-Form submit tetap memakai state.add dan createDraft yang sama. Edit tahun di baris tabel, edit kelas
-tetap modal. Khusus kedua menu master, aksi memakai tombol ikon langsung:
-Edit/Hapus pada kelas, Aktifkan/Edit/Hapus pada tahun. Simpan/Batal
-editor tahun tetap langsung agar submit form dapat dijalankan. Daftar digulir tanpa pagination.
+Proteksi kelas mengikuti aturan yang sudah ada: history mapel menahan penghapusan
+kelas, sedangkan validasi kelas wali membaca relasi operasional. Perlindungan kelas
+historis penuh lintas semua arsip masih memerlukan pekerjaan lanjutan.
 
-`createDraft` dan `draft` terpisah agar form tambah tidak menimpa editor. Model,
-provider, relasi penugasan, satu tahun aktif dan perlindungan hapus tidak diubah.
-Konfirmasi/validasi tetap memakai FormDialog/useFeedback. API, autentikasi,
-impor dan penanganan data legacy sumber tidak disalin. Ini adopsi layout dari
-source code, belum merupakan pembuktian kesamaan piksel aplikasi sumber berjalan.
-Hash sumber tersedia pada [manifest layout](/evidence/master-layout-source.json).
+Modul tanpa dimensi akademik (akun, biodata pribadi, akses, log) tidak diberi filter
+semester atau dibuat salinannya. Daftar hubungan lengkap tersedia pada
+[panduan periode](../panduan-menu/09-master-tahun-ajaran.md#hubungan-dengan-seluruh-modul).
+State dan batas reset provider dijelaskan pada
+[arsitektur modular](../pengembangan/01-arsitektur-modular.md).
 
-## Verifikasi dan batas
+## Rencana backend dan penyatuan aplikasi
 
-Periksa lint/build frontend dan build Docusaurus. Coba CRUD, normalisasi nama,
-duplikat, penampilan seluruh kelompok kelas, editor tahun, aktifkan tahun serta perlindungan
-tahun aktif. Simpan penugasan lalu pastikan kelas/tahun yang dipakai tidak dapat
-dihapus/diubah. Uji sinkronisasi dashboard, pilihan modal guru, navigasi internal,
-reload/logout, keyboard modal dan tampilan ponsel tanpa overflow halaman.
-Hasil aktual dicatat pada riwayat perubahan.
+Belum dikerjakan dalam batch frontend ini:
 
-Semua state hanya memori. Tidak ada API Go, database, login atau izin nyata.
-Master kelas merupakan daftar global lintas tahun; relasi rombel/siswa dan arsip
-per tahun menunggu tahap berikutnya. Jangan menganggap perlindungan frontend
-ini sebagai validasi server.
+1. Simpan tahun dan periode semester dengan ID; unik pasangan tahun_id/semester,
+   satu periode aktif sekolah serta status pengisian nilai per pasangan.
+2. Endpoint konfigurasi bersama untuk seluruh modul/remake. Source RADISTER atau
+   aplikasi SI-MATSAMA lain tidak otomatis membaca state React ini. Integrasinya
+   harus memakai layanan/data sekolah yang sama setelah backend disetujui.
+3. Perubahan periode/status harus memeriksa kewenangan di server, transaksi dan
+   versi/revisi. Catat pelaku/waktu/perubahan untuk audit. Antisipasi dua admin
+   mengganti periode bersamaan dan retry perintah yang sama secara idempoten.
+4. Record nilai/leger dan tugas mapel menyimpan period_id; wali/jabatan tetap
+   tahun_id. Validasi server wajib menolak penulisan nilai di periode yang ditutup,
+   termasuk impor/batch/worker, tanpa mengunci upload arsip dan akun.
+5. Migrasi label tahun lama ke ID dengan pemeriksaan duplikat/referensi; jangan
+   membuat ulang siswa/guru atau memindahkan penugasan lama karena pergantian aktif.
+6. Atur sinkronisasi konfigurasi lintas pengguna/perangkat dan kebijakan refresh
+   draft yang sedang dibuka. Tetap pertahankan periode asal suatu operasi.
 
-Panduan pengguna: [Master Kelas](../panduan-menu/08-master-kelas.md) dan
-[Master Tahun Ajaran](../panduan-menu/09-master-tahun-ajaran.md).
+## Verifikasi
+
+Jalankan node frontend/scripts/verify-academic-period.mjs, lint/build frontend dan
+build dokumentasi. Uji browser mengganti tahun/semester, status per pasangan,
+membuka modul konsumen, memilih periode historis, proteksi tahun yang dirujuk,
+serta reload/logout. Periksa desktop, tablet dan ponsel beserta keyboard modal.
+Hasil pemeriksaan aktual dan batasnya ada di catatan perubahan; daftar langkah
+ini bukan pernyataan bahwa semuanya sudah diuji.

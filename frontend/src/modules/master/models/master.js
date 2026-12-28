@@ -2,7 +2,7 @@ export const CLASS_LEVELS = ["VII", "VIII", "IX"];
 export const CLASS_SECTIONS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export const MASTER_PAGES = {
   kelas: { title: "Master Kelas", singular: "Kelas", icon: "school", href: "/settings/master/kelas" },
-  tahun: { title: "Master Tahun Ajaran", singular: "Tahun Ajaran", icon: "calendar-days", href: "/settings/master/tahun" },
+  tahun: { title: "Periode Akademik", singular: "Tahun Ajaran", icon: "calendar-days", href: "/settings/master/tahun" },
 };
 export const INITIAL_CLASSES = CLASS_LEVELS.flatMap((level, index) => ["A", "B"].map((suffix, offset) => ({ id: `class-${index * 2 + offset + 1}`, name: `${level} ${suffix}`, level })));
 export const INITIAL_YEARS = [2024, 2025, 2026, 2027].map(start => ({ id: `year-${start}`, start, name: `${start}/${start + 1}` }));

@@ -3,11 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShell } from "./ShellProvider";
+import { useMasterData } from "@/modules/master";
 import { isAdminRole } from "@/utils/previewRoles";
 
 export default function useNavbarController() {
   const pathname = usePathname();
   const { isCollapsed, toggleSidebar, user, role, showPreview, requestLogout } = useShell();
+  const master = useMasterData();
+  const periodYear = master.activeYear?.name || "Belum diatur";
+  const periodSemester = master.activeSemester || "";
   const [openDropdown, setOpenDropdown] = useState(null);
   const headerRef = useRef(null);
   const settingsButtonRef = useRef(null);
@@ -33,8 +37,9 @@ export default function useNavbarController() {
 
   return {
     pathname, isCollapsed, toggleSidebar, role, username: user.display_name, avatarSrc: user.photo_url,
+    periodYear, periodSemester,
     openDropdown, setOpenDropdown, headerRef, settingsButtonRef, accountButtonRef,
-    canShowSettings: isAdminRole(role), canOpenSettingsPage: isAdminRole(role), canRegister: false,
+    canShowSettings: isAdminRole(role) || role === "wali_kelas", canOpenSettingsPage: isAdminRole(role), canRegister: false,
     isRegisterOpen: false,
     openRegister() {
       setOpenDropdown(null);

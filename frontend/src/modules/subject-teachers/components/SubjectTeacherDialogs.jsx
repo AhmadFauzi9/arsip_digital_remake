@@ -1,0 +1,38 @@
+import { teacherChoiceLabel } from "@/utils/teacherCode";
+import { useId, useState } from "react";
+import FormDialog from "@/components/ui/FormDialog";
+import StaticField from "@/components/ui/StaticField";
+import Icon from "@/components/ui/Icon";
+import InfoHint from "@/components/ui/InfoHint";
+import TeacherAccountDialog from "@/modules/teachers/components/TeacherAccountDialog";
+import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
+import { subjectAssignmentKey } from "../models/subjectTeachers";
+
+function SubjectDetail({ state }) {
+  const [checked, setChecked] = useState([]), teacher = state.detailTeacher;
+  if (!teacher) return null;
+  return <FormDialog title="Detail Penugasan Mapel" subtitle={teacherChoiceLabel(teacher)} onClose={state.close} footer={<><button type="button" onClick={state.close}>Tutup</button><button type="button" className="data-danger" onClick={() => state.endDetail(checked)}>Akhiri Terpilih</button></>}>
+    <div className="data-detail-grid"><StaticField label="NIP/NIY" value={teacher.nip_niy} /><StaticField label="Periode" value={`${state.dialog.period.year} · ${state.dialog.period.semester}`} /></div>
+    <div className="data-table-scroll subject-detail-table"><table className="data-table"><thead><tr><th><input type="checkbox" aria-label="Pilih semua tugas mapel" checked={state.detailItems.length > 0 && state.detailItems.every(row => checked.includes(subjectAssignmentKey(row)))} onChange={event => setChecked(event.target.checked ? state.detailItems.map(subjectAssignmentKey) : [])} /></th><th>Kelas</th><th>Mata Pelajaran</th></tr></thead><tbody>{state.detailItems.map(row => { const key = subjectAssignmentKey(row); return <tr key={key}><td><input type="checkbox" aria-label={`Pilih tugas ${state.subjects.find(item => item.id === row.subjectId)?.name} ${state.master.classes.find(item => item.id === row.classId)?.name}`} checked={checked.includes(key)} onChange={event => setChecked(old => event.target.checked ? [...old, key] : old.filter(item => item !== key))} /></td><td>{state.master.classes.find(item => item.id === row.classId)?.name}</td><td>{state.subjects.find(item => item.id === row.subjectId)?.name}</td></tr>; })}{!state.detailItems.length && <tr><td colSpan={3}>Belum ada penugasan pada periode ini.</td></tr>}</tbody></table></div>
+  </FormDialog>;
+}
+
+export default function SubjectTeacherDialogs({ state }) {
+  const formId = useId(), dialog = state.dialog;
+  if (!dialog) return null;
+  if (["status", "password"].includes(dialog.kind)) return <TeacherAccountDialog kind={dialog.kind} teacher={dialog.teacher} onClose={state.close} onConfirm={state.confirmAccount} />;
+  if (dialog.kind === "detail") return <SubjectDetail state={state} />;
+  if (["end", "end-detail"].includes(dialog.kind)) return <FormDialog title="Akhiri Penugasan Mapel" onClose={state.close} footer={<><button type="button" onClick={state.close}>Batal</button><button type="button" className="data-danger" onClick={state.save}>Akhiri Penugasan</button></>}><p className="data-note">Akhiri {dialog.kind === "end-detail" ? `${dialog.keys.length} tugas yang dipilih` : `seluruh tugas dari ${dialog.ids.length} guru yang dipilih`} pada {dialog.period.year} · {dialog.period.semester}?</p><p className="data-note">Tugas di luar filter kelas/mapel pada periode ini juga termasuk jika mengakhiri seluruh tugas guru. Akun, kepegawaian, tugas wali/jabatan dan periode lain tidak berubah. Catatan tugas lama tetap tersedia di Riwayat Penugasan.</p></FormDialog>;
+  if (dialog.kind === "import") return <FormDialog title="Impor Penugasan Mapel" onClose={state.close} closeDisabled={state.busy} footer={<><button type="button" disabled={state.busy} onClick={state.close}>Batal</button><button type="button" className="data-primary" onClick={state.commitImport}>Impor</button></>}><div className="data-editor"><p className="data-note">Periode: {dialog.period.year} · {dialog.period.semester}. Impor menambah tugas ke guru Data Guru, bukan membuat akun baru.</p><button type="button" className="data-secondary" onClick={() => state.excel(true)}>Unduh Template</button><label className="subject-file-label">File Excel<input type="file" aria-label="File penugasan mapel" accept=".xlsx" disabled={state.busy} onChange={event => { state.read(event.target.files?.[0]); event.target.value = ""; }} /></label><p className="data-note">{state.busy ? "Memeriksa file..." : `${state.imported.length} baris siap diimpor. Maksimal 500 baris, 2 MB.`}</p></div></FormDialog>;
+  const adding = dialog.kind === "add";
+  return <FormDialog title={adding ? "Tambah Penugasan Mapel" : "Edit Penugasan Mapel"} className="subject-editor-dialog" subtitle={`${dialog.period.year} · ${dialog.period.semester}`} onClose={state.close} footer={<><button type="button" onClick={state.close}>Batal</button><button type="submit" form={formId} className="data-primary">Simpan Penugasan</button></>}>
+    <form id={formId} className="data-editor" noValidate onSubmit={state.save}>
+      {adding && <label>Guru<select aria-label="Guru penugasan mapel" value={state.addingTeacherId} onChange={event => state.chooseTeacher(event.target.value)}><option value="">Pilih guru dari Data Guru</option>{state.teachers.map(teacher => <option key={teacher.id} value={teacher.id} disabled={Boolean(teacherAssignmentUnavailableReason(teacher))}>{teacherChoiceLabel(teacher)}{teacherAssignmentUnavailableReason(teacher) ? " — Tidak tersedia" : ""}</option>)}</select></label>}
+      {state.drafts.map((draft, index) => <section key={draft.teacherId} className="subject-draft ui-inset"><div className="subject-draft-heading"><strong>{state.teachers.find(teacher => teacher.id === draft.teacherId)?.nama || "Pilih guru"}</strong><InfoHint label="Informasi editor mapel" title="Pasangan kelas dan mapel"><p>Satu guru dapat menerima beberapa pasangan kelas–mapel. Satu pasangan pada tahun/semester yang sama hanya boleh dipegang satu guru.</p><p>Editor memuat seluruh tugas guru pada periode ini, termasuk yang tersembunyi filter. Menghapus pasangan mengakhiri tugas lama setelah Simpan. Biodata dan akun dikelola melalui Data Guru.</p></InfoHint></div>
+        {draft.items.map((item, j) => <div className="subject-draft-row" key={j}><label><span>Kelas</span><select aria-label={`Kelas tugas ${index + 1}-${j + 1}`} value={item.classId} onChange={event => state.changeItem(index, j, "classId", event.target.value)}><option value="">Pilih kelas</option>{state.master.classes.map(klass => <option key={klass.id} value={klass.id}>{klass.name}</option>)}</select></label><label><span>Mata Pelajaran</span><select aria-label={`Mapel tugas ${index + 1}-${j + 1}`} value={item.subjectId} onChange={event => state.changeItem(index, j, "subjectId", event.target.value)}><option value="">Pilih mapel</option>{state.subjects.filter(subject => !subject.removed || subject.id === item.subjectId).map(subject => <option key={subject.id} value={subject.id} disabled={!subject.active}>{subject.name}{subject.removed ? " — Dihapus" : !subject.active ? " — Nonaktif" : ""}</option>)}</select></label><button type="button" className="data-reset subject-remove" aria-label={`Lepas pasangan ${index + 1}-${j + 1}`} onClick={() => state.removeItem(index, j)}><Icon name="xmark" /></button></div>)}
+        {!draft.items.length && <p className="data-note">Tanpa tugas. Simpan akan mengakhiri seluruh tugas lama guru ini pada periode tersebut.</p>}
+        <button type="button" className="data-secondary" onClick={() => state.addItem(index)}>Tambah Pasangan</button>
+      </section>)}
+    </form>
+  </FormDialog>;
+}
