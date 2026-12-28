@@ -13,7 +13,7 @@ tersambung. Perubahan bertahan selama perpindahan halaman dalam portal,
 tetapi kembali ke contoh awal ketika halaman dimuat ulang, logout atau akun
 portal berganti. Provider penugasan masih berada di layout dashboard.
 
-Tersedia 12 guru dan 5 contoh penugasan pada 2026/2027 Ganjil. Ahmad Fauzi
+Tersedia 12 guru dan 5 contoh penugasan pada 2027/2028 Ganjil. Ahmad Fauzi
 mengajar Matematika VII A dan VII B. Kelas dan tahun berasal dari master yang
 sama dengan Wali Kelas. Daftar mapel berasal dari
 [Mata Pelajaran](31-master-mata-pelajaran.md), diawali 19 mapel bawaan source RADISTER (16 aktif)

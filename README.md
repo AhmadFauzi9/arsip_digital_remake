@@ -11,7 +11,13 @@ Backend dan penerbitan raport RADISTER belum dihubungkan.
 Siapkan [Pengaturan Raport](documentation/docs/panduan-menu/35-pengaturan-raport.md)
 terlebih dahulu: kop lembaga, tanggal, tenggat pengiriman, aturan kelengkapan dan
 tanda tangan dipakai bersama oleh Leger serta Cetak Raport. Tahun/semester tetap
-mengikuti Periode Akademik. Pengaturan masih sementara selama sesi frontend.
+mengikuti Periode Akademik; pilihan Tahun Pelajaran/Semester pada form raport
+mengaktifkan periode bersama saat Simpan Pengaturan. Pengaturan masih sementara
+selama sesi frontend.
+
+Nilai awal [Pengaturan Raport](documentation/docs/panduan-menu/35-pengaturan-raport.md#data-awal-dari-radister)
+memakai data lembaga dan logo RADISTER sesuai permintaan pengguna. Periode awal
+bersama 2027/2028 Ganjil; tanggal/tenggat mengikuti gambar. Tanda tangan kosong.
 
 [Cetak Raport](documentation/docs/panduan-menu/34-cetak-raport.md) menyediakan
 daftar siswa, filter Kelas/Bagian, ekspor leger dan pratinjau/cetak PDF dari

@@ -1,4 +1,4 @@
-import { PRINT_SCHOOL_NAME } from "@/utils/printDocument";
+import { DEFAULT_ACADEMIC_YEAR, ACADEMIC_SEMESTERS } from "@/utils/academicPeriod";
 import { isAdminRole } from "@/utils/previewRoles";
 import { assignmentClassKey } from "@/utils/assignments";
 
@@ -28,12 +28,22 @@ export const REPORT_SUPPORT_RULES = [
   { key: "wajibAbsensi", label: "Ketidakhadiran", fields: ["sakit", "izin", "alpa"].map(key => ({ key, label: key })) },
   { key: "wajibCatatanWali", label: "Catatan Wali", fields: [{ key: "note", label: "catatan wali" }] },
 ];
-export const DEFAULT_REPORT_SCHOOL = { yayasan: "", namaMadrasah: PRINT_SCHOOL_NAME, nsm: "", npsn: "", alamatKop: "", alamatLengkap: "", logoKop: "", kepalaMadrasah: "", nipyKepala: "", ttdKepala: "" };
+export const DEFAULT_REPORT_LOGO = "/logos/madrasah-report-default.png";
+export const DEFAULT_REPORT_SCHOOL = {
+  yayasan: "YAYASAN PONDOK PESANTREN DARUSSALAM", namaMadrasah: "MTs AL AMIRIYYAH", nsm: "121235100017", npsn: "20581701",
+  alamatKop: "Blokagung Tegalsari Banyuwangi",
+  alamatLengkap: "Jl. PP Darussalam Blokagung Karangdoro Tegalsari Banyuwangi Jawa Timur | Telp : 0333-845973 | web: blokagung.net | e-mail : mts.alamiriyyah@ymail.com",
+  logoKop: DEFAULT_REPORT_LOGO, kepalaMadrasah: "AHMADI, M.Pd.I", nipyKepala: "51005980040021", ttdKepala: "",
+};
 export const DEFAULT_REPORT_PERIOD = { judulRaport: "LAPORAN HASIL (STS) SUMATIF TENGAH SEMESTER", tglRaport: "", titimangsa: "", deadlineSetor: "", ...Object.fromEntries(REPORT_SUPPORT_RULES.map(rule => [rule.key, false])) };
 export const reportPeriodKey = period => JSON.stringify([period.year, period.semester]);
-export const initialReportSettings = () => ({ school: { ...DEFAULT_REPORT_SCHOOL }, periods: {}, wali: {}, version: 0 });
+export const initialReportSettings = () => ({ school: { ...DEFAULT_REPORT_SCHOOL },
+  periods: { [reportPeriodKey({ year: DEFAULT_ACADEMIC_YEAR, semester: ACADEMIC_SEMESTERS[0] })]: { ...DEFAULT_REPORT_PERIOD, tglRaport: "30 Desember 2026", titimangsa: "Blokagung", deadlineSetor: "2026-12-28" } },
+  wali: {}, version: 0 });
 const filled = value => value !== null && value !== undefined && String(value).trim() !== "";
 export const reportForm = (state, period) => ({ ...state.school, ...DEFAULT_REPORT_PERIOD, ...state.periods[reportPeriodKey(period)] });
+// Keep unsaved school details while loading the selected period's own fields.
+export const withReportPeriod = (form, selectedForm) => ({ ...form, ...Object.fromEntries(Object.keys(DEFAULT_REPORT_PERIOD).map(key => [key, selectedForm[key]])) });
 
 export function reportWali(klass, year, assignments, teachers) {
   const assignment = assignments.find(row => row.year === year && assignmentClassKey(row.className) === assignmentClassKey(klass?.name));
@@ -45,7 +55,7 @@ export function reportSettingsClasses(user, classes, year, assignments) {
 export function reportImageIssue(file) {
   return !REPORT_IMAGE_TYPES.includes(file?.type) || !file.size || file.size > REPORT_IMAGE_LIMIT ? "Gunakan gambar PNG, JPEG, atau WebP maksimal 1 MB." : "";
 }
-const imageValueValid = value => !value || /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value) && value.split(",")[1].length * 0.75 <= REPORT_IMAGE_LIMIT + 2;
+const imageValueValid = (value, builtInLogo = false) => !value || builtInLogo && value === DEFAULT_REPORT_LOGO || /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value) && value.split(",")[1].length * 0.75 <= REPORT_IMAGE_LIMIT + 2;
 
 export function schoolSettingsIssue(form) {
   for (const field of [...REPORT_SCHOOL_FIELDS, ...REPORT_PERIOD_FIELDS, ...REPORT_HEAD_FIELDS]) {
@@ -56,7 +66,7 @@ export function schoolSettingsIssue(form) {
   if (form.nsm && !/^\d{12}$/.test(form.nsm)) return "NSM harus terdiri dari 12 digit angka.";
   if (form.npsn && !/^\d{8}$/.test(form.npsn)) return "NPSN harus terdiri dari 8 digit angka.";
   if (form.deadlineSetor && (!/^\d{4}-\d{2}-\d{2}$/.test(form.deadlineSetor) || !Number.isFinite(Date.parse(form.deadlineSetor)) || new Date(form.deadlineSetor).toISOString().slice(0, 10) !== form.deadlineSetor)) return "Batas pengiriman nilai harus berupa tanggal yang valid.";
-  for (const key of ["logoKop", "ttdKepala"]) if (!imageValueValid(form[key])) return "Gambar kop atau tanda tangan tidak valid. Pilih ulang gambar maksimal 1 MB.";
+  for (const key of ["logoKop", "ttdKepala"]) if (!imageValueValid(form[key], key === "logoKop")) return "Gambar kop atau tanda tangan tidak valid. Pilih ulang gambar maksimal 1 MB.";
   if (REPORT_SUPPORT_RULES.some(rule => typeof form[rule.key] !== "boolean")) return "Pilihan kewajiban data pendukung tidak valid.";
   return "";
 }

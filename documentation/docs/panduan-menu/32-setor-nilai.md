@@ -29,7 +29,7 @@ dibaca setelah login sebagai Admin. Sinkronisasi antar pengguna adalah tahap bac
 ## Mencoba sebagai guru
 
 1. Login `guru` dengan sandi contoh `contoh123` (Muhammad Yusuf, ID guru 3).
-2. Buka Setor Nilai. Pada periode awal 2026/2027 Ganjil tersedia IPA kelas VIII A.
+2. Buka Setor Nilai. Pada periode awal 2027/2028 Ganjil tersedia IPA kelas VIII A.
    Login `wali` dengan sandi yang sama memiliki tugas Bahasa Indonesia VII A.
    Wali yang tidak mendapat tugas mapel tidak otomatis mendapat akses isi semua mapel.
 3. Pilih Kelas, Bagian dan Penugasan bila memiliki lebih dari satu tugas.

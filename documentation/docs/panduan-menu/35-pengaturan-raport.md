@@ -16,6 +16,42 @@ dan siswa tidak dapat menyimpan pengaturan. Pembatas ini simulasi frontend.
 
 ## Admin: kop dan dokumen
 
+### Data awal dari RADISTER
+
+Data awal mengikuti gambar dan data RADISTER lokal yang diberikan pengguna:
+
+| Isian | Nilai awal |
+| --- | --- |
+| Yayasan / Naungan | YAYASAN PONDOK PESANTREN DARUSSALAM |
+| Nama Madrasah | MTs AL AMIRIYYAH |
+| NSM | 121235100017 |
+| NPSN | 20581701 |
+| Alamat Singkat Kop | Blokagung Tegalsari Banyuwangi |
+| Tahun Pelajaran / Semester | 2027/2028 / Ganjil |
+| Judul | LAPORAN HASIL (STS) SUMATIF TENGAH SEMESTER |
+| Batas Pengiriman Nilai | 28 Desember 2026 |
+| Tanggal Pembagian Raport | 30 Desember 2026 |
+| Tempat Titimangsa | Blokagung |
+| Kepala Madrasah | AHMADI, M.Pd.I |
+| NIPY Kepala | 51005980040021 |
+| Logo | Logo madrasah yang sama dengan RADISTER |
+| Tanda tangan kepala dan wali | Kosong |
+
+Alamat lengkap: Jl. PP Darussalam Blokagung Karangdoro Tegalsari Banyuwangi Jawa
+Timur; Telp: 0333-845973; web: blokagung.net; e-mail: mts.alamiriyyah@ymail.com.
+
+Tahun dan tanggal di atas disalin sesuai sumber, tidak dihitung ulang otomatis.
+Tanggal/tenggat tersebut hanya menjadi nilai awal periode **2027/2028 Ganjil**;
+periode lain tetap membaca pengaturannya sendiri atau isian kosong. Setelah batas
+tanggal berlalu, ubah/hapus tenggat untuk membuka kembali pengisian nilai guru.
+Semua tanda tangan tetap kosong sesuai permintaan pengguna.
+
+Jika halaman sudah terbuka sebelum pembaruan, muat ulang untuk memuat nilai awal.
+Data contoh Guru Mapel dan nilai leger mengikuti periode awal yang sama sehingga
+tetap dapat diperiksa pada 2027/2028 Ganjil. Riwayat penugasan lama tidak dipindah.
+
+### Mengubah pengaturan
+
 1. Lengkapi **Kop Surat Lembaga**: yayasan, nama sekolah, NSM, NPSN, alamat singkat,
    alamat lengkap/kontak dan logo. Nama sekolah wajib diisi. NSM opsional tetapi
    jika diisi harus 12 digit; NPSN opsional tetapi harus 8 digit.
@@ -23,6 +59,9 @@ dan siswa tidak dapat menyimpan pengaturan. Pembatas ini simulasi frontend.
    tanggal pembagian, tempat titimangsa, nama/NIPY kepala dan tanda tangan.
    Judul wajib. Tanggal pembagian berupa teks, misalnya **10 Oktober 2026**,
    mengikuti format kertas RADISTER. Batas pengiriman memakai kalender.
+   Pilihan **Tahun Pelajaran** berasal dari Master Tahun Ajaran dan **Semester**
+   mengikuti pilihan Ganjil/Genap aplikasi. Keduanya baru menjadi periode aktif
+   bersama saat **Simpan Pengaturan**, mengikuti alur form RADISTER.
 3. Centang bagian pada **Kelengkapan Data Pendukung** yang wajib sebelum cetak:
    Pengembangan Diri, Akhlak & Kepribadian, Ketidakhadiran atau Catatan Wali.
 4. Tekan **Simpan Pengaturan**. Pesan sukses berarti tersimpan sementara pada
@@ -55,8 +94,17 @@ Jika belum ada penugasan atau akun guru tidak tersedia, form tidak ditampilkan.
 
 ## Periode dan hubungan antarmenu
 
-Tahun/semester hanya diubah melalui **Periode Akademik**, bukan dipilih ulang
-di form ini. Badge periode menunjukkan konteks yang sedang diatur.
+Admin dapat memilih Tahun Pelajaran dan Semester pada form Pengaturan Raport,
+atau mengubahnya melalui Periode Akademik. Keduanya memakai state periode yang
+sama. Memilih pada form hanya mengubah draft; **Simpan Pengaturan** menyimpan
+konfigurasi ke periode pilihan sekaligus mengaktifkannya untuk Leger, Cetak Raport
+dan Setor Nilai. Jika validasi gagal, periode aktif tidak berubah.
+
+Saat memilih periode lain, tanggal/tenggat/aturan memuat data tersimpan periode
+tujuan atau nilai awalnya. Draft kop sekolah tetap dipertahankan. Berpindah
+kembali sebelum simpan mengembalikan draft periode yang tadi diedit. Hanya
+periode yang sedang dipilih disimpan; **Muat Ulang Isian** kembali ke konfigurasi
+dan periode aktif terakhir. Wali tetap melihat periode sebagai teks.
 
 | Pengaturan | Berlaku untuk |
 | --- | --- |

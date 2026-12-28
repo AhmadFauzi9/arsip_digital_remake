@@ -3,6 +3,65 @@ title: 01. Riwayat perubahan dan verifikasi
 sidebar_position: 1
 ---
 
+## Data RADISTER menjadi nilai awal Pengaturan Raport, tanpa tanda tangan
+
+Sesuai permintaan pengguna, data lembaga pada gambar RADISTER menjadi default:
+yayasan/sekolah, NSM/NPSN, alamat/kontak, nama/NIPY kepala, judul, tanggal,
+tempat dan tenggat. Logo yang sama disalin ke
+`frontend/public/logos/madrasah-report-default.png` (447.853 byte). Hanya field
+referensi yang dibutuhkan dibaca dari RADISTER secara read-only; tidak ada
+tanda tangan, kredensial atau kode koneksi sumber yang dimasukkan ke aplikasi.
+Tanda tangan kepala kosong dan konfigurasi wali awal kosong.
+
+Periode awal bersama menjadi 2027/2028 Ganjil sesuai gambar. Konstanta pada
+utils/academicPeriod.js dipakai initialAcademicPeriod, contoh penugasan Guru
+Mapel dan contoh leger agar 22 siswa bernilai tetap tersedia pada periode awal.
+Riwayat penugasan tidak dimigrasi. Tanggal 30 Desember 2026, tenggat 28 Desember
+2026 dan tempat Blokagung ditanam hanya pada periode awal tersebut; periode
+lain tetap terpisah. Identitas lembaga dipakai lintas periode.
+
+Model menerima path logo bawaan secara khusus; URL/path gambar lain tetap
+ditolak dan logo bawaan tidak dapat dipakai sebagai nilai tanda tangan lewat
+validator. Upload gambar pengguna tetap melalui validasi MIME/ukuran/decode
+yang sama. Default hanya membentuk sesi awal baru, tidak menimpa state yang
+sedang dibuka melalui hot reload. Muat ulang halaman untuk memuat nilai awal.
+
+Pemeriksaan: verify-report-settings, verify-academic-period dan verify-ledger
+lulus; termasuk identitas persis sumber, PNG valid di bawah 1 MB, tanda tangan
+kosong, tanggal tidak bocor ke periode lain dan contoh nilai pada periode baru.
+Lint serta build frontend berhasil (50 halaman). Browser Chrome memeriksa
+isian awal, logo, simpan default, tampilan 390/768/1440px dan 22 siswa bernilai.
+Pratinjau/PDF memuat kop serta logo yang benar, tanpa gambar tanda tangan;
+hasil satu siswa/satu kelas tetap 1/22 halaman A4 tanpa runtime error.
+Build dokumentasi juga dijalankan. Backend remake tidak diaktifkan; data tetap
+sementara. Perubahan lokal sebelumnya dipertahankan.
+
+## Tahun Pelajaran dan Semester pada form Pengaturan Raport
+
+Form Admin pada Dokumen & Tanda Tangan kini menyediakan pilihan **Tahun
+Pelajaran** dari Master Tahun Ajaran dan **Semester** Ganjil/Genap, mengikuti
+RADISTER lokal. Pilihan hanya menjadi draft sampai Simpan Pengaturan. Simpan
+memvalidasi seluruh konfigurasi dan target periode sebelum mengaktifkan periode
+melalui saveAcademicPeriod yang juga digunakan Periode Akademik. Leger, Cetak
+Raport dan Setor Nilai tetap memakai satu state periode bersama.
+
+Tanggal/tenggat/aturan memuat konfigurasi periode pilihan. Draft kop dan draft
+periode yang ditinggalkan tetap dipertahankan saat berpindah pilihan sebelum
+simpan. Form tidak membawa tanggal periode sebelumnya secara otomatis.
+Muat Ulang Isian mengembalikan nilai serta pilihan periode aktif terakhir.
+Wali tetap melihat periode sebagai teks.
+
+Unit model/provider diperluas untuk memeriksa target tidak tersedia, semester
+tidak valid, penolakan master dan validasi konfigurasi tanpa perubahan parsial,
+serta keberhasilan aktivasi dan penyimpanan pada periode tujuan. Unit/provider,
+lint dan build frontend (50 halaman) berhasil. Chrome headless memeriksa pilihan
+tahun dari master, cache draft tahun/semester, reset, kegagalan validasi tanpa
+aktivasi, simpan ke periode tujuan dan sinkronisasi ke Periode Akademik/Cetak
+Raport. Kontrol diperiksa pada 320/390/768/1024/1440px tanpa overflow halaman atau
+runtime error. Panduan menu, catatan teknis dan README diperbarui. Build
+dokumentasi juga dijalankan. Perubahan CSS lokal yang sudah ada tetap
+dipertahankan; tidak ada perubahan backend atau push otomatis pada pekerjaan ini.
+
 ## Pemisahan token border-radius untuk menu akun dan modul aplikasi
 
 Menambahkan token khusus menu akun (`--account-radius-card`,

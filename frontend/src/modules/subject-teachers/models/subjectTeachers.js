@@ -1,5 +1,5 @@
 import { matchesClassId } from "@/utils/classFilters";
-import { ACADEMIC_SEMESTERS } from "@/utils/academicPeriod";
+import { ACADEMIC_SEMESTERS, DEFAULT_ACADEMIC_YEAR } from "@/utils/academicPeriod";
 import { teacherCodeIssue } from "@/utils/teacherCode";
 import { teacherAssignmentUnavailableReason } from "@/utils/teacherEmployment";
 
@@ -16,7 +16,7 @@ export function createSubjectAssignmentExamples() {
     { teacherId: 2, classId: "class-1", subjectId: "subject-7" },
     { teacherId: 3, classId: "class-3", subjectId: "subject-9" },
     { teacherId: 4, classId: "class-5", subjectId: "subject-11" },
-  ].map(row => ({ ...row, year: "2026/2027", semester: "Ganjil" }));
+  ].map(row => ({ ...row, year: DEFAULT_ACADEMIC_YEAR, semester: ACADEMIC_SEMESTERS[0] }));
 }
 
 export function planSubjectAssignments(assignments, changes, period, teachers, classes, years, subjects) {

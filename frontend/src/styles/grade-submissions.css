@@ -1,4 +1,9 @@
-.grade-period,.grade-context { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; color:#49695d; font-size:12px; }
+.grade-deadline-badge { display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; min-height:36px; padding:7px 12px; border:1px solid #cde2d7; border-radius:var(--radius-control); background:#edf6f1; color:#075443; font-size:12px; white-space:nowrap; }
+.grade-deadline-badge .icon-mask { width:14px; height:14px; flex-shrink:0; }
+.grade-context { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:12px 0 14px; color:#49695d; font-size:12px; }
+.grade-kkm-note { margin-left:auto; font-size:11px; font-weight:500; color:#52675d; }
+.grade-score-input.is-below-kkm { border-color:#fda4af; background:#fff1f2; color:#be123c; }
+.grade-assignment-count { font-weight:600; color:#075443; }
 .grade-period > :last-child { margin-left:auto; color:#70877c; }
 .grade-context { margin-top:12px; }
 .grade-blocked { width:100%; color:#9b4129; }

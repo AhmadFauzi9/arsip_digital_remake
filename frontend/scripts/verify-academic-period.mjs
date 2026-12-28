@@ -7,9 +7,10 @@ const { initialAcademicPeriod, academicPeriodIssue, changeAcademicPeriod, change
 const years = [{ id: "year-2026" }, { id: "year-2027" }];
 const initial = initialAcademicPeriod();
 const initialCopy = structuredClone(initial);
-assert.equal(canEnterGrades(initial, "year-2026", "Ganjil"), true);
-assert.equal(canEnterGrades(initial, "year-2026", "Genap"), false);
-assert.equal(canEnterGrades(initial, "year-2027", "Ganjil"), false);
+assert.equal(initial.yearId, "year-2027");
+assert.equal(canEnterGrades(initial, initial.yearId, "Ganjil"), true);
+assert.equal(canEnterGrades(initial, initial.yearId, "Genap"), false);
+assert.equal(canEnterGrades(initial, "year-2026", "Ganjil"), false);
 for (const draft of [{ yearId: "missing", semester: "Ganjil" }, { yearId: "year-2026", semester: "Semester 3" }]) {
   assert.ok(academicPeriodIssue(initial, years, draft, 0));
 }
@@ -17,7 +18,7 @@ const next = changeAcademicPeriod(initial, { yearId: "year-2027", semester: "Gen
 assert.equal(academicPeriodIssue(next, years, { yearId: "year-2026", semester: "Ganjil" }, 0).includes("Periode berubah"), true);
 assert.equal(next.revision, 1);
 assert.equal(isGradeEntryOpen(next, "year-2027", "Genap"), false, "Activation must not open grade entry");
-assert.equal(canEnterGrades(next, "year-2026", "Ganjil"), false, "An open historical period is not the active entry period");
+assert.equal(canEnterGrades(next, initial.yearId, initial.semester), false, "An open historical period is not the active entry period");
 const opened = changeGradeEntry(next, true);
 assert.equal(canEnterGrades(opened, "year-2027", "Genap"), true);
 const returned = changeAcademicPeriod(opened, { yearId: "year-2026", semester: "Ganjil" });

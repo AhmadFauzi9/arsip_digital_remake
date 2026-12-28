@@ -152,7 +152,8 @@ const { createStudentExamples } = await import(await load(path.join(root, "modul
 const { createSubjectExamples } = await import(await load(path.join(root, "modules/subjects/models/subjects.js")));
 const { createLedgerExamples } = await import(await load(path.join(root, "modules/ledger/models/ledgerExamples.js")));
 const exampleStudents = createStudentExamples(), exampleSubjects = createSubjectExamples(), examples = createLedgerExamples(exampleStudents, exampleSubjects);
-const examplePeriod = { year: "2026/2027", semester: "Ganjil", classId: "class-1" }, example = examples[model.ledgerKey(examplePeriod)];
+const academicDefaults = await import(await load(path.join(root, "utils/academicPeriod.js")));
+const examplePeriod = { year: academicDefaults.DEFAULT_ACADEMIC_YEAR, semester: academicDefaults.ACADEMIC_SEMESTERS[0], classId: "class-1" }, example = examples[model.ledgerKey(examplePeriod)];
 const exampleData = model.buildLedger({ students: exampleStudents, subjects: exampleSubjects, assignments: [], entries: {}, period: examplePeriod, corrections: example.corrections, support: example.support });
 assert.equal(exampleStudents.length, 32); assert.equal(exampleData.rows.length, 22); assert.equal(exampleData.complete, 22);
 for (const key of ["id", "nis", "nisn"]) assert.equal(new Set(exampleStudents.map(row => row[key])).size, exampleStudents.length);

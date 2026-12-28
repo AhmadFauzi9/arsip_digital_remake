@@ -33,10 +33,12 @@
 .ledger-table :is(.ledger-support-activity,.ledger-support-note) input { text-align:left; text-overflow:ellipsis; }
 .ledger-rank { display:inline-block; padding:3px 8px; border-radius:var(--radius-inset); color:#765109; background:#fff1c9; }
 .ledger-rank-mark { color:#b58521; }
-.ledger-table-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:10px 12px; background:#edf6f1; color:#075443; font-size:12px; border-radius:var(--radius-inset); }
-.ledger-table-heading > span:last-child { display:flex; align-items:center; gap:6px; font-size:11px; }
-.ledger-tabs { display:flex; gap:4px; padding:12px 0; flex-wrap:wrap; }
-.ledger-tabs button { border:0; border-radius:var(--radius-input); padding:8px 12px; font-size:12px; background:#f1f5f3; color:#647d73; }
-.ledger-tabs button[aria-selected=true] { color:#075443; background:#dcf0e6; }
+.ledger-table-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 14px; margin-bottom:12px; padding:8px 12px; background:#edf6f1; color:#075443; font-size:12px; border-radius:var(--radius-inset); }
+.ledger-table-status { display:inline-flex; align-items:center; gap:6px; margin-left:auto; font-size:11.5px; font-weight:500; color:#2b5c4a; white-space:nowrap; }
+.ledger-tabs { display:inline-flex; align-items:center; gap:3px; padding:3px; border-radius:var(--radius-input); background:#dcebe3; flex-wrap:wrap; }
+.ledger-tabs button { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:calc(var(--radius-input) - 3px); padding:6px 11px; font-size:11.5px; font-weight:500; background:transparent; color:#46695b; cursor:pointer; transition:background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.ledger-tabs button .icon-mask { width:12px; height:12px; font-size:12px; flex-shrink:0; }
+.ledger-tabs button:hover { color:#075443; }
+.ledger-tabs button[aria-selected=true] { color:#075443; font-weight:600; background:#fff; box-shadow:0 1px 3px rgba(7,84,67,.12); }
 @media(max-width:767px) { .ledger-table .ledger-identity-2 { position:static; } }
 .ledger-below { color:#c3384b; }

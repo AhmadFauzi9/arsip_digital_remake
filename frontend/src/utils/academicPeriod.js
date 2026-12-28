@@ -1,9 +1,12 @@
 export const ACADEMIC_SEMESTERS = ["Ganjil", "Genap"];
+export const DEFAULT_ACADEMIC_YEAR_START = 2027;
+export const DEFAULT_ACADEMIC_YEAR = `${DEFAULT_ACADEMIC_YEAR_START}/${DEFAULT_ACADEMIC_YEAR_START + 1}`;
 
 export const academicPeriodKey = (yearId, semester) => JSON.stringify([yearId, semester]);
 
 export function initialAcademicPeriod() {
-  return { yearId: "year-2026", semester: ACADEMIC_SEMESTERS[0], open: { [academicPeriodKey("year-2026", ACADEMIC_SEMESTERS[0])]: true }, revision: 0 };
+  const yearId = `year-${DEFAULT_ACADEMIC_YEAR_START}`, semester = ACADEMIC_SEMESTERS[0];
+  return { yearId, semester, open: { [academicPeriodKey(yearId, semester)]: true }, revision: 0 };
 }
 
 // A missing status is closed: adding or activating a period never opens grade entry.

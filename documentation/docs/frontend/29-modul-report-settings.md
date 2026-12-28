@@ -8,8 +8,9 @@ sidebar_position: 29
 Acuan dibaca langsung dari RADISTER lokal: `app/pengaturan/page.jsx`,
 `components/raport/RaportImageInput.jsx`, `lib/reportCompleteness.mjs` dan renderer
 PrintableRaport. Form dibagi menjadi kop, dokumen/tanda tangan, kewajiban pendukung
-untuk Admin; NIPY/tanda tangan sendiri untuk Wali. Periode tidak diduplikasi sebagai
-editor kedua: sumber tahun/semester tetap MasterDataProvider.
+untuk Admin; NIPY/tanda tangan sendiri untuk Wali. Form Admin menyediakan Tahun
+Pelajaran/Semester seperti RADISTER. Pilihannya membaca MasterDataProvider dan
+Simpan Pengaturan mengaktifkan periode melalui saveAcademicPeriod yang sama.
 
 | File di frontend/src | Tanggung jawab |
 | --- | --- |
@@ -29,8 +30,25 @@ file-selector-button modal-theme.css; palet tombol tidak disalin ke CSS fitur.
 Provider ditempatkan di dashboard setelah master/guru dan sebelum
 GradeSubmissionsProvider. Dependensi: MasterDataProvider memberi periode/penugasan,
 TeachersProvider memberi biodata, PreviewSessionProvider memberi aktor. Tidak ada
-dependensi API, file privat RADISTER atau backend. Nilai sekolah awal hanya nama
-yang sudah dipakai aplikasi; nomor, tanggal dan gambar tidak diisi data rekaan.
+dependensi API atau backend pada aplikasi. Default lembaga, tanggal, tenggat dan
+logo memakai data RADISTER yang diminta pengguna. Data referensi dibaca satu kali
+secara read-only; koneksi/kredensial tidak dimasukkan ke aplikasi dan database
+sumber tidak diubah. Tanda tangan tidak disalin.
+
+DEFAULT_REPORT_SCHOOL berisi identitas lembaga; initialReportSettings menanam
+tanggal/tenggat hanya untuk 2027/2028 Ganjil. DEFAULT_REPORT_PERIOD tetap menyediakan
+nilai kosong untuk periode lain agar tanggal lama tidak terbawa. Logo lokal berada
+di public/logos/madrasah-report-default.png. Validator menerima tepat path bawaan
+tersebut untuk logo, di samping data URL hasil upload; path/URL lain ditolak.
+Path logo bawaan tidak diterima sebagai tanda tangan. ttdKepala kosong dan wali
+dimulai dengan objek kosong.
+
+DEFAULT_ACADEMIC_YEAR_START/DEFAULT_ACADEMIC_YEAR pada utils/academicPeriod.js
+menetapkan periode awal bersama 2027/2028. initialAcademicPeriod, contoh Guru
+Mapel dan ledgerExamples memakai konstanta tersebut. Tidak ada penggandaan
+konfigurasi tahun atau perubahan riwayat; data contoh nilai tetap tersedia pada
+periode aktif awal. Default tidak menimpa draft yang sedang terbuka saat hot reload;
+reload penuh membentuk sesi awal baru.
 
 State berisi school global, periods dengan key JSON tahun/semester, wali dengan
 key ID guru, dan version. Metadata model menjadi sumber field/validasi/pemisahan
@@ -39,6 +57,14 @@ memuat akun/version/periode/revisi master. Simpan Wali memeriksa ulang tugas kel
 status guru dan kepemilikan aktor, bukan hanya menyembunyikan form. NIPY cetak
 mempunyai fallback master; override tidak mengubah biodata guru. Referensi tahun
 diregistrasikan agar periode berkonfigurasi tidak dihapus selama sesi.
+
+Draft controller menyimpan pilihan yearId/semester dan cache draft perperiode.
+withReportPeriod memuat field periode tujuan tanpa membuang draft kop global.
+Pilihan belum mengubah state master sampai save. saveSchool memvalidasi token,
+seluruh field dan academicPeriodIssue, menyiapkan state berikutnya, kemudian
+memanggil saveAcademicPeriod bila pilihan berubah. Jika master menolak, state
+pengaturan tidak dimutasi. Kedua update sinkron dibatch React pada satu event;
+ini belum transaksi backend. Tidak ada salinan daftar tahun/semester.
 
 Kelas baru dengan wali lain membaca konfigurasi guru baru. Tidak ada tanda tangan
 yang disimpan berdasarkan nama atau kelas saja. Image MIME/ukuran diperiksa

@@ -1,5 +1,6 @@
 import { ledgerKey, ledgerSubjectList } from "./ledger";
 import { gradeRoster } from "../../grade-submissions/models/grades";
+import { DEFAULT_ACADEMIC_YEAR, ACADEMIC_SEMESTERS } from "@/utils/academicPeriod";
 
 // Deterministic preview fixture; never generates assignments/submissions or reseeds edits.
 export function createLedgerExamples(students, subjects) {
@@ -17,6 +18,6 @@ export function createLedgerExamples(students, subjects) {
       sakit: String(index % 4), izin: String(index % 3), alpa: String(index % 7 === 0 ? 1 : 0),
       note: index % 6 === 2 || index % 6 === 5 ? "Tingkatkan latihan dan ikuti pendampingan mapel yang belum tuntas." : "Pertahankan semangat belajar dan kedisiplinan." };
   });
-  const period = { year: "2026/2027", semester: "Ganjil", classId: "class-1" };
+  const period = { year: DEFAULT_ACADEMIC_YEAR, semester: ACADEMIC_SEMESTERS[0], classId: "class-1" };
   return { [ledgerKey(period)]: { period, corrections, support, locked: false, version: 0, example: true } };
 }

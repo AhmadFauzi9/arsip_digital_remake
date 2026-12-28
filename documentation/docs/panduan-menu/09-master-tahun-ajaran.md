@@ -10,7 +10,7 @@ Pengaturan pada navbar → **Periode Akademik**, atau cari tahun/semester/period
 Alamat tetap "/settings/master/tahun" agar tautan lama tetap berlaku.
 
 Satu periode aktif adalah pasangan **tahun ajaran dan semester** yang menjadi
-pilihan awal modul akademik dalam portal ini. Data awal: 2026/2027 Ganjil,
+pilihan awal modul akademik dalam portal ini. Data awal: 2027/2028 Ganjil,
 pengisian nilai Dibuka. Tahun contoh tersedia dari 2024/2025 sampai 2027/2028.
 Pasangan lain diawali Ditutup. Seluruh perubahan masih pratinjau frontend.
 

@@ -27,7 +27,26 @@ export default function useGradeSubmissionsController() {
   }).filter(row => matchesClassFilter(row.className, { grade: level, section }));
   const selected = rows.find(row => row.key === choice) || rows[0], context = selected?.context;
   const filtered = rows.filter(row => (!status || status === row.status) && `${row.teacherCode} ${row.teacherName} ${row.subjectName} ${row.className}`.toLocaleLowerCase("id-ID").includes(query.trim().toLocaleLowerCase("id-ID")));
-  const data = admin ? filtered : context?.roster || [], pages = Math.max(1, Math.ceil(data.length / pageSize)), currentPage = Math.min(page, pages), start = (currentPage - 1) * pageSize, shown = data.slice(start, start + pageSize);
+  const teacherGroups = [];
+  const groupMap = new Map();
+  for (const row of filtered) {
+    let group = groupMap.get(row.teacherId);
+    if (!group) {
+      group = { key: `teacher-${row.teacherId}`, teacherId: row.teacherId, teacherCode: row.teacherCode, teacherName: row.teacherName, assignments: [], context: row.context };
+      groupMap.set(row.teacherId, group);
+      teacherGroups.push(group);
+    }
+    group.assignments.push(row);
+  }
+  const groupedAdminRows = teacherGroups.map(group => {
+    const classCount = new Set(group.assignments.map(a => a.className)).size;
+    const subjectsText = [...new Set(group.assignments.map(a => a.subjectName))].join(", ");
+    const sentCount = group.assignments.filter(a => a.status === "Sudah mengirim").length;
+    const totalCount = group.assignments.length;
+    const allSent = totalCount > 0 && sentCount === totalCount;
+    return { ...group, classCount, subjectsText, allSent, status: allSent ? "Sudah mengirim" : sentCount === 0 ? "Belum mengirim" : `${sentCount}/${totalCount} terkirim` };
+  });
+  const data = admin ? groupedAdminRows : context?.roster || [], pages = Math.max(1, Math.ceil(data.length / pageSize)), currentPage = Math.min(page, pages), start = (currentPage - 1) * pageSize, shown = data.slice(start, start + pageSize);
   function result(issue, message) { if (issue) { notify(issue, "validation"); return false; } if (message) notify(message, "success"); return true; }
   function open(kind, row = selected) {
     if (!row) return notify("Belum ada penugasan mengajar pada periode ini.", "validation");

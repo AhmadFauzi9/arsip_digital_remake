@@ -123,7 +123,8 @@ remake. Sticky identitas/aksi dan header serta scroll lokal menjaga tabel lebar.
 
 ## Batas frontend dan pemeriksaan
 
-models/ledgerExamples.js membentuk fixture deterministik 2026/2027 Ganjil kelas
+models/ledgerExamples.js membentuk fixture deterministik pada periode awal bersama
+(DEFAULT_ACADEMIC_YEAR, sekarang 2027/2028 Ganjil) kelas
 class-1 (VII A). createStudentExamples pada master menambahkan 20 identitas
 fiktif, sehingga VII A memiliki 22 siswa, total siswa aktif contoh menjadi 32.
 ID/NIS/NISN dan nomor absen unik; 12 identitas lama tetap dipertahankan.

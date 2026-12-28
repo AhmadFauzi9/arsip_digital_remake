@@ -20,6 +20,19 @@ const period = { year: "2026/2027", semester: "Ganjil" }, klass = { id: "c1", na
 const teachers = [{ id: 1, nama: "Guru Satu", nip_niy: "NIY-1", active: true }, { id: 2, nama: "Guru Dua", nip_niy: "NIY-2", active: true }];
 const assignments = [{ teacherId: 1, year: period.year, className: klass.name }];
 let state = m.initialReportSettings(), form = m.reportForm(state, period);
+const defaults = m.reportForm(state, { year: "2027/2028", semester: "Ganjil" });
+assert.equal(defaults.yayasan, "YAYASAN PONDOK PESANTREN DARUSSALAM");
+assert.equal(defaults.namaMadrasah, "MTs AL AMIRIYYAH");
+assert.equal(defaults.nsm, "121235100017"); assert.equal(defaults.npsn, "20581701");
+assert.equal(defaults.nipyKepala, "51005980040021"); assert.equal(defaults.kepalaMadrasah, "AHMADI, M.Pd.I");
+assert.equal(defaults.tglRaport, "30 Desember 2026"); assert.equal(defaults.deadlineSetor, "2026-12-28");
+assert.equal(defaults.titimangsa, "Blokagung"); assert.equal(defaults.logoKop, m.DEFAULT_REPORT_LOGO);
+assert.equal(defaults.ttdKepala, ""); assert.deepEqual(state.wali, {});
+const logo = await readFile(new URL(`../public${m.DEFAULT_REPORT_LOGO}`, import.meta.url));
+assert.deepEqual([...logo.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]); assert.ok(logo.length <= m.REPORT_IMAGE_LIMIT);
+assert.equal(m.schoolSettingsIssue(defaults), "");
+assert.match(m.schoolSettingsIssue({ ...defaults, logoKop: "/logos/unknown.png" }), /tidak valid/);
+assert.match(m.schoolSettingsIssue({ ...defaults, ttdKepala: m.DEFAULT_REPORT_LOGO }), /tidak valid/);
 assert.equal(m.schoolSettingsIssue(form), "");
 assert.match(m.schoolSettingsIssue({ ...form, namaMadrasah: " " }), /wajib/);
 assert.match(m.schoolSettingsIssue({ ...form, npsn: "123" }), /8 digit/);
@@ -33,6 +46,8 @@ state = m.applySchoolSettings(state, period, { ...form, namaMadrasah: "Sekolah C
 assert.equal(m.reportForm(state, period).tglRaport, "10 Oktober 2026");
 const other = m.reportForm(state, { ...period, semester: "Genap" });
 assert.equal(other.namaMadrasah, "Sekolah Contoh"); assert.equal(other.tglRaport, ""); assert.equal(other.deadlineSetor, ""); assert.equal(other.wajibAbsensi, false);
+const switched = m.withReportPeriod({ ...form, namaMadrasah: "Draft sekolah", tglRaport: "Tanggal lama" }, other);
+assert.equal(switched.namaMadrasah, "Draft sekolah"); assert.equal(switched.tglRaport, "");
 assert.equal(m.reportSubmissionIssue(state, period, new Date("2026-10-10T16:59:59Z")), "");
 assert.match(m.reportSubmissionIssue(state, period, new Date("2026-10-10T17:00:00Z")), /Batas pengiriman/);
 state = m.applyWaliSettings(state, 1, { nipy: "OVERRIDE-1", signature: "data:image/png;base64,YQ==" });
@@ -50,7 +65,15 @@ assert.equal(m.reportWali(klass, period.year, assignments, teachers).id, 1);
 
 // Check actual provider guards, atomic mutations and synchronous read-after-save.
 const env = { slots: [], cursor: 0, user: { id: "admin", role: "admin" }, teachers,
-  master: { classes: [klass], assignments, activeYear: { name: period.year }, activeSemester: period.semester, academicPeriod: { revision: 0 } } };
+  master: { classes: [klass], assignments, years: [{ id: "y1", name: period.year }, { id: "y2", name: "2027/2028" }], activeYear: { id: "y1", name: period.year }, activeYearId: "y1", activeSemester: period.semester, academicPeriod: { yearId: "y1", semester: period.semester, revision: 0 } } };
+const academic = await import(await load(path.join(root, "utils/academicPeriod.js")));
+env.master.saveAcademicPeriod = (selection, revision) => {
+  const error = env.periodError || academic.academicPeriodIssue(env.master.academicPeriod, env.master.years, selection, revision);
+  if (error) return error;
+  env.master.academicPeriod = academic.changeAcademicPeriod(env.master.academicPeriod, selection);
+  env.master.activeYearId = selection.yearId; env.master.activeYear = env.master.years.find(year => year.id === selection.yearId); env.master.activeSemester = selection.semester;
+  return "";
+};
 globalThis.__reportSettingsTest = env;
 const hooks = encode(`const e=globalThis.__reportSettingsTest; export const createContext=()=>({}), useContext=()=>null;
 export function useState(initial){const i=e.cursor++;if(!(i in e.slots))e.slots[i]=typeof initial==='function'?initial():initial;return [e.slots[i],next=>{e.slots[i]=typeof next==='function'?next(e.slots[i]):next}];}
@@ -73,6 +96,19 @@ assert.equal(store.readForm().namaMadrasah, "Tersimpan");
 assert.match(store.saveSchool(oldToken, form), /berubah/);
 store = render(); const before = store.state;
 assert.match(store.saveSchool(store.token(), { ...store.form, npsn: "1" }), /8 digit/); assert.equal(store.state, before);
+const target = { yearId: "y2", semester: "Genap" };
+assert.match(store.saveSchool(store.token(), { ...store.form, namaMadrasah: "" }, target), /wajib/);
+assert.equal(env.master.activeYearId, "y1"); assert.equal(store.state, before);
+assert.match(store.saveSchool(store.token(), store.form, { ...target, yearId: "missing" }), /Tahun ajaran/);
+assert.match(store.saveSchool(store.token(), store.form, { ...target, semester: "Ketiga" }), /semester/);
+env.periodError = "Periode berubah";
+assert.match(store.saveSchool(store.token(), store.form, target), /Periode berubah/); assert.equal(store.state, before); assert.equal(env.master.activeYearId, "y1");
+env.periodError = "";
+assert.equal(store.saveSchool(store.token(), { ...store.readForm(target), tglRaport: "20 Februari 2028" }, target), "");
+assert.equal(env.master.activeYearId, "y2"); assert.equal(env.master.activeSemester, "Genap"); store = render();
+assert.equal(store.readForm().tglRaport, "20 Februari 2028");
+assert.equal(store.readForm({ yearId: "y1", semester: "Ganjil" }).tglRaport, "");
+env.master.saveAcademicPeriod({ yearId: "y1", semester: "Ganjil" }, env.master.academicPeriod.revision); store = render();
 const reportToken = store.reportToken(context);
 env.master.assignments = [{ ...assignments[0], teacherId: 2 }]; store = render(); assert.notEqual(store.reportToken(context), reportToken);
 env.user = { id: "wali", role: "wali_kelas", teacherId: 1 }; store = render();

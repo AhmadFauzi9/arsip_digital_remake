@@ -137,7 +137,7 @@ Terbuka yang sebelumnya kurang jelas tidak lagi dipakai pada halaman.
 
 ## Contoh
 
-Login `superuser` / `contoh123`, pilih 7/A pada 2026/2027 Ganjil. Tersedia **22
+Login `superuser` / `contoh123`, pilih 7/A pada 2027/2028 Ganjil. Tersedia **22
 siswa dummy** (dua lama dan 20 tambahan) dengan seluruh mapel aktif berisi nilai
 bervariasi, termasuk di bawah KKM 70. Kegiatan, akhlak, absensi dan catatan juga
 terisi. Gunakan filter Remidi untuk melihat siswa dengan minimal satu nilai di
